@@ -1,0 +1,2 @@
+filas_origen,filas_nuevas,claves_solo_origen,claves_solo_nuevas,wis_nan_discrepantes,max_abs_q10,max_abs_q50,max_abs_q90,max_abs_wis,tolerancia,paridad
+19200,19200,0,0,0,0.0,0.0,0.0,0.0,1e-08,PASA

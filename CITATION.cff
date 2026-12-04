@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below. The MIT licence covers the code only; the data in data/derived/ remain under the terms of each publisher (see DATA_SOURCES.md)."
+title: "Does Climate Information Improve Inflation Risk Forecasts? Evidence and Limits from Paraguay"
+type: software
+authors:
+  - family-names: "Gonzalez Masulli"
+    given-names: "Juan Manuel"
+repository-code: "https://github.com/Juan-Gonzalez-M/paraguay-climate-inflation"
+version: 1.1.6
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - inflation at risk
+  - density forecasts
+  - quantile regression
+  - ENSO
+  - drought
+  - Paraguay

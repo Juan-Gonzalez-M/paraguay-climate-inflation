@@ -1,0 +1,37 @@
+{
+  "estado": "ejecutada",
+  "fecha_utc": "2026-11-29T12:39:35.906100+00:00",
+  "segundos": 12.177266208,
+  "rss_max_bytes": 394493952,
+  "inputs": {
+    "results/robustness/A/spei_prior_acotado/_cal_input/resultados/pronosticos_cuantiles.csv": "2ed1c8d9133eb77684d053d5d79cec9fe699cc02941a64122fde10dd7cb88b0f",
+    "results/robustness/A/spei_prior_acotado/_cal_input/resultados/pronosticos_colas.csv": "84a42222a0ef6904c3fc55956e6bc016e4608a7343d2078654557b8880712890"
+  },
+  "codigo": {
+    "code/curves12.py": "6c9334454becfdd100dc5bf53df42f33bebed481bc20c101b8ecc89c69675545",
+    "code/calibration12.py": "531969d4074da4b7e6934293272ad10462ff6c5e1e4f1617dbe34318a01e6cf8",
+    "code/common12.py": "20b3d94b5ae9bc902abb1c988af45898ffe2bf94bbe98384bb9ae739b5b91d2d",
+    "code/cotas_cuantiles.py": "57012b62dd63de44047768ea9f4d795b87e3d15db7b8963a0f5d632586e14d9c",
+    "code/check_parity.py": "7adb38107404a41aee94c83a789ba05b0b034bd188fa213d99f15126562c171f",
+    "code/check_outputs.py": "cc59448195ca59cecbdf7a3a8322580b2ce3392b241013ffef5278ce54f015f7",
+    "code/tails_stability12.py": "4c31b5cf818e7de14841e332a048a5b1ff82decd00e989484bbc42acde901f74",
+    "code/collect_tables.py": "cf2508229f5d629c025663ac195335743d29740ccd8f80ef18a21c6fd102799e",
+    "code/collect_robustness.py": "7957fbc08acd53fc330aea8e7095bf6872d6751e11a44ffd7f479c12589b2352",
+    "code/descomponer_wis.py": "8aecc10724bf170b9f0608383ecb0d70be57f0cfd205b929b916bdd1818c6a3d"
+  },
+  "outputs": {
+    "CONTRASTES_WIS.csv": "d4b09c6ea776b8fb565ad75cdd82bb7303266549967c3bbd463d9804665fda39",
+    "BLOQUES_CUANTILES.csv": "178c6695b0aacbe0e7a1e3cdf64f7e279e3fdd93ed8f08302aa718b57775ca61",
+    "CONTRASTES_BRIER.csv": "6633a58f368be33e334f7210562053d49f5efb61e0b9660810e8208128ceb1df",
+    "METRICAS_CUANTILES.csv": "26d6c0374980f21395829a002073bc22deab7257fc27d2b3d1c9708142daa062",
+    "CUANTILES_RECALIBRADOS.csv": "45ac353db152e9dcf498266c1376abfb2cd8d2c3a9fe97a521d70b65f3c3ed69",
+    "PROBABILIDADES_RECALIBRADAS.csv": "5d24aeb4d014f03a964bb474f5ded1ff73dc04e9d92b511742e87473225228b4",
+    "METRICAS_COLAS.csv": "57814178aa2294ea92034ca9614af14c4033202ddb260118cf75c808ec0c2dd0",
+    "RESUMEN.json": "f7d916fc1d0a6861d3c0faf3ec38ad1808fad9d500218e6de061dde47d364ec4",
+    "INTENTOS_CALIBRACION_COLAS.csv": "dddca00c0af6e4771e4af22aa6eb1ea29b288292c207e523aa866e750b0892f0",
+    "CALIBRACION_CUANTILES.csv": "19e176ce5c3c11d6a89775cf17d7b0daa0cf10e535ae78b3ce5660a9d52e110e"
+  },
+  "duckdb": "no_abierta",
+  "privacidad": "local",
+  "revision_humana": "no_atribuida"
+}

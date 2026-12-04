@@ -1,0 +1,15 @@
+{
+  "fecha_utc": "2026-11-29T01:32:19.306751+00:00",
+  "proyecto": "12",
+  "insumo": "results/_runs/p1verif_20261128T2231/ta/calibration12/CUANTILES_RECALIBRADOS.csv",
+  "sha256": "5e21c229337690d4ad3cd185f7de6f1963b2126ac8b20a18ca1d1a8d1ebc0ffb",
+  "bytes": 51631676,
+  "emisiones_pareadas": 2416,
+  "filas_mensuales": 2416,
+  "grupos": 16,
+  "max_error_wis": 3.552713678800501e-15,
+  "maxrss_bytes": 220200960,
+  "python": "3.9.6 (default, Apr 17 2026, 18:15:52) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3"
+}

@@ -1,0 +1,13 @@
+referencia,columna,filas,max_abs,tolerancia,estado
+results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv,eventos_mensuales_media,144,9.020562075079397e-17,1e-12,PASS
+results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv,delta_min,144,9.71445146547012e-17,1e-12,PASS
+results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv,delta_max,144,8.326672684688674e-17,1e-12,PASS
+results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv,delta_cola0,144,9.71445146547012e-17,1e-12,PASS
+results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv,delta_cola1,144,9.71445146547012e-17,1e-12,PASS
+results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv,delta_cola2,144,9.71445146547012e-17,1e-12,PASS
+results/tables/E01_COMPARACIONES.csv,eventos_mensuales_media,144,9.020562075079397e-17,1e-12,PASS
+results/tables/E01_COMPARACIONES.csv,delta_min,144,9.71445146547012e-17,1e-12,PASS
+results/tables/E01_COMPARACIONES.csv,delta_max,144,8.326672684688674e-17,1e-12,PASS
+results/tables/E01_COMPARACIONES.csv,delta_cola0,144,9.71445146547012e-17,1e-12,PASS
+results/tables/E01_COMPARACIONES.csv,delta_cola1,144,9.71445146547012e-17,1e-12,PASS
+results/tables/E01_COMPARACIONES.csv,delta_cola2,144,9.71445146547012e-17,1e-12,PASS

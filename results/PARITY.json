@@ -1,0 +1,888 @@
+{
+  "run": "results/_runs/p1verif_20261128T2231",
+  "expediente": "EXP (12_d4_inflacion_climatica, solo lectura)",
+  "python": "3.9.6",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "T-A": {
+    "tolerancia": "exact keys/strings/ints; floats |d|<=1e-12 abs or rel",
+    "archivos": {
+      "calibration12/CUANTILES_RECALIBRADOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 159600,
+        "filas_ref": 159600,
+        "max_abs": 0.0,
+        "celdas_numericas": 2358000,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/METRICAS_CUANTILES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 5520,
+        "filas_ref": 5520,
+        "max_abs": 0.0,
+        "celdas_numericas": 44160,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/CONTRASTES_WIS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 6172,
+        "filas_ref": 6172,
+        "max_abs": 0.0,
+        "celdas_numericas": 30860,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/CALIBRACION_CUANTILES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 3600,
+        "filas_ref": 3600,
+        "max_abs": 0.0,
+        "celdas_numericas": 20408,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/BLOQUES_CUANTILES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 90,
+        "filas_ref": 90,
+        "max_abs": 0.0,
+        "celdas_numericas": 270,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/PROBABILIDADES_RECALIBRADAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 16260,
+        "filas_ref": 16260,
+        "max_abs": 0.0,
+        "celdas_numericas": 130080,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/INTENTOS_CALIBRACION_COLAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 2010,
+        "filas_ref": 2010,
+        "max_abs": 0.0,
+        "celdas_numericas": 2010,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/METRICAS_COLAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 1018,
+        "filas_ref": 1018,
+        "max_abs": 0.0,
+        "celdas_numericas": 4072,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/CONTRASTES_BRIER.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 788,
+        "filas_ref": 788,
+        "max_abs": 0.0,
+        "celdas_numericas": 3940,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/PROBABILIDADES_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 26952,
+        "filas_ref": 26952,
+        "max_abs": 0.0,
+        "celdas_numericas": 105288,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/METRICAS_COLAS_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 504,
+        "filas_ref": 504,
+        "max_abs": 0.0,
+        "celdas_numericas": 2016,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/CONTRASTES_COLAS_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 504,
+        "filas_ref": 504,
+        "max_abs": 0.0,
+        "celdas_numericas": 2520,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/CALIBRACION_COLAS_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 504,
+        "filas_ref": 504,
+        "max_abs": 0.0,
+        "celdas_numericas": 2520,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/CUANTILES_EXCLUSION_ANUAL.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 1200,
+        "filas_ref": 1200,
+        "max_abs": 0.0,
+        "celdas_numericas": 3600,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/CASOS_SINTETICOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 6,
+        "filas_ref": 6,
+        "max_abs": 0.0,
+        "celdas_numericas": 54,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/COTAS_POR_PRONOSTICO.csv.gz": {
+        "sha_identico": false,
+        "filas_nuevo": 7152,
+        "filas_ref": 7152,
+        "max_abs": 0.0,
+        "celdas_numericas": 128736,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/COTAS_POR_MES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 7152,
+        "filas_ref": 7152,
+        "max_abs": 0.0,
+        "celdas_numericas": 78672,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/EXCLUSIONES_SOPORTE.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 0,
+        "filas_ref": 0,
+        "max_abs": 0.0,
+        "celdas_numericas": 0,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/METRICAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 48,
+        "filas_ref": 48,
+        "max_abs": 0.0,
+        "celdas_numericas": 480,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/COMPARACIONES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 144,
+        "filas_ref": 144,
+        "max_abs": 0.0,
+        "celdas_numericas": 864,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/DESCOMPOSICION_POR_PRONOSTICO.csv.gz": {
+        "sha_identico": false,
+        "filas_nuevo": 2416,
+        "filas_ref": 2416,
+        "max_abs": 0.0,
+        "celdas_numericas": 62816,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/DESCOMPOSICION_POR_MES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 2416,
+        "filas_ref": 2416,
+        "max_abs": 0.0,
+        "celdas_numericas": 45904,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/EXCLUSIONES_SOPORTE.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 0,
+        "filas_ref": 0,
+        "max_abs": 0.0,
+        "celdas_numericas": 0,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/DESCOMPOSICION_MEDIA.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 16,
+        "filas_ref": 16,
+        "max_abs": 0.0,
+        "celdas_numericas": 288,
+        "columnas_fuera": {},
+        "status": "PASS"
+      }
+    },
+    "dictamen": {
+      "WIS_h12_base": {
+        "sin_cal": 1.61978402127462,
+        "cal60": 1.4861618829819563,
+        "cobertura_sin_cal": 0.7391304347826086,
+        "cobertura_cal60": 0.7536231884057971,
+        "n": 138
+      },
+      "WIS_h12_enso_clima": {
+        "sin_cal": 2.084912705627653,
+        "cal60": 1.8961881429804317,
+        "cobertura_sin_cal": 0.5652173913043478,
+        "cobertura_cal60": 0.7101449275362319,
+        "n": 138
+      },
+      "WIS_h12_climatologia": {
+        "sin_cal": 1.6965575419182928,
+        "cal60": 1.37296894025529,
+        "cobertura_sin_cal": 0.6884057971014492,
+        "cobertura_cal60": 0.7391304347826086,
+        "n": 138
+      },
+      "E01_h1_clima_menos_base": {
+        "n": 160.0,
+        "delta_min": -0.10837500000000003,
+        "delta_max": 0.122125,
+        "delta_cola0": 0.01422881952344597,
+        "delta_cola1": 0.013089985386069087,
+        "delta_cola2": 0.013289851052444578,
+        "signo": "no_identificado"
+      },
+      "E01_h6_clima_menos_base": {
+        "n": 150.0,
+        "delta_min": -0.13626666666666665,
+        "delta_max": 0.2619333333333333,
+        "delta_cola0": 0.052673183940520306,
+        "delta_cola1": 0.05176089905578491,
+        "delta_cola2": 0.05121796348094954,
+        "signo": "no_identificado"
+      },
+      "E01_h12_clima_menos_base": {
+        "n": 138.0,
+        "delta_min": -0.12072463768115942,
+        "delta_max": 0.21673913043478257,
+        "delta_cola0": 0.043904327181715844,
+        "delta_cola1": 0.04188724447690315,
+        "delta_cola2": 0.04303394980660637,
+        "signo": "no_identificado"
+      },
+      "E01_Brier_h12_base": {
+        "n": 138.0,
+        "brier_min": 0.1117391304347826,
+        "brier_max": 0.24753623188405793,
+        "brier_cola0": 0.17544088412612072,
+        "brier_cola1": 0.1753615069371499,
+        "brier_cola2": 0.1735212466504125
+      },
+      "E01_Brier_h12_enso_clima": {
+        "n": 138.0,
+        "brier_min": 0.12681159420289856,
+        "brier_max": 0.3284782608695652,
+        "brier_cola0": 0.21934521130783657,
+        "brier_cola1": 0.21724875141405306,
+        "brier_cola2": 0.21655519645701887
+      },
+      "E02_h12_base": {
+        "n": 138.0,
+        "delta_wis": -0.1336221382926639,
+        "delta_mediana": -0.22266963320493713,
+        "delta_anchura": -0.2801590388994208,
+        "delta_inferior": -0.0801447985890644,
+        "delta_superior": 0.44935133240075836
+      },
+      "E02_h12_enso_clima": {
+        "n": 138.0,
+        "delta_wis": -0.1887245626472212,
+        "delta_mediana": -0.2463639440427106,
+        "delta_anchura": -0.08566786095619018,
+        "delta_inferior": -0.25933342310138735,
+        "delta_superior": 0.4026406654530668
+      },
+      "LP_FyV_h4": {
+        "n": 374.0,
+        "beta_sequia": 4.206780344456677,
+        "se": 1.4956123987789889,
+        "inferior": 1.2654342275592372,
+        "superior": 7.148126461354116,
+        "supt_inferior": 0.40720678493191587,
+        "supt_superior": 8.006353903981438,
+        "supt_crit": 2.540480115454188
+      }
+    },
+    "dictamen_publicado": [
+      {
+        "numero": "WIS_h12_base.sin_cal",
+        "publicado": 1.62,
+        "port": 1.61978402127462,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_base.cal60",
+        "publicado": 1.486,
+        "port": 1.4861618829819563,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.sin_cal",
+        "publicado": 2.085,
+        "port": 2.084912705627653,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.cal60",
+        "publicado": 1.896,
+        "port": 1.8961881429804317,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_climatologia.cal60",
+        "publicado": 1.373,
+        "port": 1.37296894025529,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_base.cobertura_sin_cal_pct",
+        "publicado": 73.9,
+        "port": 73.91304347826086,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_base.cobertura_cal60_pct",
+        "publicado": 75.4,
+        "port": 75.36231884057972,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.cobertura_sin_cal_pct",
+        "publicado": 56.5,
+        "port": 56.52173913043478,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.cobertura_cal60_pct",
+        "publicado": 71.0,
+        "port": 71.01449275362319,
+        "ok": true
+      },
+      {
+        "numero": "LP_FyV_h4.beta_sequia",
+        "publicado": 4.207,
+        "port": 4.206780344456677,
+        "ok": true
+      },
+      {
+        "numero": "LP_FyV_h4.inferior",
+        "publicado": 1.265,
+        "port": 1.2654342275592372,
+        "ok": true
+      },
+      {
+        "numero": "LP_FyV_h4.superior",
+        "publicado": 7.148,
+        "port": 7.148126461354116,
+        "ok": true
+      },
+      {
+        "numero": "LP_FyV_h4.supt_inferior",
+        "publicado": 0.407,
+        "port": 0.40720678493191587,
+        "ok": true
+      },
+      {
+        "numero": "LP_FyV_h4.supt_superior",
+        "publicado": 8.006,
+        "port": 8.006353903981438,
+        "ok": true
+      }
+    ]
+  },
+  "T-C": {
+    "tolerancia": "|d|<=1e-8 abs (numpy 2.0.2)",
+    "archivos": {
+      "EPISODIOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 6,
+        "filas_ref": 6,
+        "max_abs": 0.0,
+        "celdas_numericas": 6,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "CURVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 624,
+        "filas_ref": 624,
+        "max_abs": 0.0,
+        "celdas_numericas": 4992,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "RETIRAR_EPISODIOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 234,
+        "filas_ref": 234,
+        "max_abs": 0.0,
+        "celdas_numericas": 1872,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "MUESTRAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 186277,
+        "filas_ref": 186277,
+        "max_abs": 0.0,
+        "celdas_numericas": 0,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "COVARIANZAS_CURVA.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 11154,
+        "filas_ref": 11154,
+        "max_abs": 0.0,
+        "celdas_numericas": 11154,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "DIAGNOSTICOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 66,
+        "filas_ref": 66,
+        "max_abs": 0.0,
+        "celdas_numericas": 66,
+        "columnas_fuera": {},
+        "status": "PASS"
+      }
+    }
+  },
+  "T-0": {
+    "sha_identico": true,
+    "sha256": "d81cb8917418859c38d893fdf2a0d2f07cd0a14ee7ea585c725a2a14dac41e35",
+    "status": "PASS"
+  },
+  "T-B": {
+    "tolerancia": "floats |d|<=1e-8 abs; flags exact unless quantile within 1e-8 of threshold; colas/metricas per notas",
+    "archivos": {
+      "pronosticos_cuantiles.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 105900,
+        "filas_ref": 105900,
+        "max_abs": 0.0,
+        "celdas_numericas": 1243800,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "pronosticos_colas.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 48036,
+        "filas_ref": 48036,
+        "max_abs": 0.0,
+        "celdas_numericas": 142128,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "metricas_cuantiles.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 1200,
+        "filas_ref": 1200,
+        "max_abs": 0.0,
+        "celdas_numericas": 10800,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "metricas_colas.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 264,
+        "filas_ref": 264,
+        "max_abs": 0.0,
+        "celdas_numericas": 1320,
+        "columnas_fuera": {},
+        "status": "PASS"
+      }
+    }
+  },
+  "T-A_cascada": {
+    "tolerancia": "T-A",
+    "archivos": {
+      "calibration12/CUANTILES_RECALIBRADOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 159600,
+        "filas_ref": 159600,
+        "max_abs": 0.0,
+        "celdas_numericas": 2358000,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/METRICAS_CUANTILES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 5520,
+        "filas_ref": 5520,
+        "max_abs": 0.0,
+        "celdas_numericas": 44160,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/CONTRASTES_WIS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 6172,
+        "filas_ref": 6172,
+        "max_abs": 0.0,
+        "celdas_numericas": 30860,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/CALIBRACION_CUANTILES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 3600,
+        "filas_ref": 3600,
+        "max_abs": 0.0,
+        "celdas_numericas": 20408,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/BLOQUES_CUANTILES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 90,
+        "filas_ref": 90,
+        "max_abs": 0.0,
+        "celdas_numericas": 270,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/PROBABILIDADES_RECALIBRADAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 16260,
+        "filas_ref": 16260,
+        "max_abs": 0.0,
+        "celdas_numericas": 130080,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/INTENTOS_CALIBRACION_COLAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 2010,
+        "filas_ref": 2010,
+        "max_abs": 0.0,
+        "celdas_numericas": 2010,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/METRICAS_COLAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 1018,
+        "filas_ref": 1018,
+        "max_abs": 0.0,
+        "celdas_numericas": 4072,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "calibration12/CONTRASTES_BRIER.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 788,
+        "filas_ref": 788,
+        "max_abs": 0.0,
+        "celdas_numericas": 3940,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/PROBABILIDADES_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 26952,
+        "filas_ref": 26952,
+        "max_abs": 0.0,
+        "celdas_numericas": 105288,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/METRICAS_COLAS_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 504,
+        "filas_ref": 504,
+        "max_abs": 0.0,
+        "celdas_numericas": 2016,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/CONTRASTES_COLAS_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 504,
+        "filas_ref": 504,
+        "max_abs": 0.0,
+        "celdas_numericas": 2520,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/CALIBRACION_COLAS_ALTERNATIVAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 504,
+        "filas_ref": 504,
+        "max_abs": 0.0,
+        "celdas_numericas": 2520,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "colas_estabilidad/CUANTILES_EXCLUSION_ANUAL.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 1200,
+        "filas_ref": 1200,
+        "max_abs": 0.0,
+        "celdas_numericas": 3600,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/CASOS_SINTETICOS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 6,
+        "filas_ref": 6,
+        "max_abs": 0.0,
+        "celdas_numericas": 54,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/COTAS_POR_PRONOSTICO.csv.gz": {
+        "sha_identico": false,
+        "filas_nuevo": 7152,
+        "filas_ref": 7152,
+        "max_abs": 0.0,
+        "celdas_numericas": 128736,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/COTAS_POR_MES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 7152,
+        "filas_ref": 7152,
+        "max_abs": 0.0,
+        "celdas_numericas": 78672,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/EXCLUSIONES_SOPORTE.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 0,
+        "filas_ref": 0,
+        "max_abs": 0.0,
+        "celdas_numericas": 0,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/METRICAS.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 48,
+        "filas_ref": 48,
+        "max_abs": 0.0,
+        "celdas_numericas": 480,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E01/COMPARACIONES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 144,
+        "filas_ref": 144,
+        "max_abs": 0.0,
+        "celdas_numericas": 864,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/DESCOMPOSICION_POR_PRONOSTICO.csv.gz": {
+        "sha_identico": false,
+        "filas_nuevo": 2416,
+        "filas_ref": 2416,
+        "max_abs": 0.0,
+        "celdas_numericas": 62816,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/DESCOMPOSICION_POR_MES.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 2416,
+        "filas_ref": 2416,
+        "max_abs": 0.0,
+        "celdas_numericas": 45904,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/EXCLUSIONES_SOPORTE.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 0,
+        "filas_ref": 0,
+        "max_abs": 0.0,
+        "celdas_numericas": 0,
+        "columnas_fuera": {},
+        "status": "PASS"
+      },
+      "E02/DESCOMPOSICION_MEDIA.csv": {
+        "sha_identico": true,
+        "filas_nuevo": 16,
+        "filas_ref": 16,
+        "max_abs": 0.0,
+        "celdas_numericas": 288,
+        "columnas_fuera": {},
+        "status": "PASS"
+      }
+    },
+    "dictamen": {
+      "WIS_h12_base": {
+        "sin_cal": 1.61978402127462,
+        "cal60": 1.4861618829819563,
+        "cobertura_sin_cal": 0.7391304347826086,
+        "cobertura_cal60": 0.7536231884057971,
+        "n": 138
+      },
+      "WIS_h12_enso_clima": {
+        "sin_cal": 2.084912705627653,
+        "cal60": 1.8961881429804317,
+        "cobertura_sin_cal": 0.5652173913043478,
+        "cobertura_cal60": 0.7101449275362319,
+        "n": 138
+      },
+      "WIS_h12_climatologia": {
+        "sin_cal": 1.6965575419182928,
+        "cal60": 1.37296894025529,
+        "cobertura_sin_cal": 0.6884057971014492,
+        "cobertura_cal60": 0.7391304347826086,
+        "n": 138
+      },
+      "E01_h1_clima_menos_base": {
+        "n": 160.0,
+        "delta_min": -0.10837500000000003,
+        "delta_max": 0.122125,
+        "delta_cola0": 0.01422881952344597,
+        "delta_cola1": 0.013089985386069087,
+        "delta_cola2": 0.013289851052444578,
+        "signo": "no_identificado"
+      },
+      "E01_h6_clima_menos_base": {
+        "n": 150.0,
+        "delta_min": -0.13626666666666665,
+        "delta_max": 0.2619333333333333,
+        "delta_cola0": 0.052673183940520306,
+        "delta_cola1": 0.05176089905578491,
+        "delta_cola2": 0.05121796348094954,
+        "signo": "no_identificado"
+      },
+      "E01_h12_clima_menos_base": {
+        "n": 138.0,
+        "delta_min": -0.12072463768115942,
+        "delta_max": 0.21673913043478257,
+        "delta_cola0": 0.043904327181715844,
+        "delta_cola1": 0.04188724447690315,
+        "delta_cola2": 0.04303394980660637,
+        "signo": "no_identificado"
+      },
+      "E01_Brier_h12_base": {
+        "n": 138.0,
+        "brier_min": 0.1117391304347826,
+        "brier_max": 0.24753623188405793,
+        "brier_cola0": 0.17544088412612072,
+        "brier_cola1": 0.1753615069371499,
+        "brier_cola2": 0.1735212466504125
+      },
+      "E01_Brier_h12_enso_clima": {
+        "n": 138.0,
+        "brier_min": 0.12681159420289856,
+        "brier_max": 0.3284782608695652,
+        "brier_cola0": 0.21934521130783657,
+        "brier_cola1": 0.21724875141405306,
+        "brier_cola2": 0.21655519645701887
+      },
+      "E02_h12_base": {
+        "n": 138.0,
+        "delta_wis": -0.1336221382926639,
+        "delta_mediana": -0.22266963320493713,
+        "delta_anchura": -0.2801590388994208,
+        "delta_inferior": -0.0801447985890644,
+        "delta_superior": 0.44935133240075836
+      },
+      "E02_h12_enso_clima": {
+        "n": 138.0,
+        "delta_wis": -0.1887245626472212,
+        "delta_mediana": -0.2463639440427106,
+        "delta_anchura": -0.08566786095619018,
+        "delta_inferior": -0.25933342310138735,
+        "delta_superior": 0.4026406654530668
+      }
+    },
+    "dictamen_publicado": [
+      {
+        "numero": "WIS_h12_base.sin_cal",
+        "publicado": 1.62,
+        "port": 1.61978402127462,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_base.cal60",
+        "publicado": 1.486,
+        "port": 1.4861618829819563,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.sin_cal",
+        "publicado": 2.085,
+        "port": 2.084912705627653,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.cal60",
+        "publicado": 1.896,
+        "port": 1.8961881429804317,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_climatologia.cal60",
+        "publicado": 1.373,
+        "port": 1.37296894025529,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_base.cobertura_sin_cal_pct",
+        "publicado": 73.9,
+        "port": 73.91304347826086,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_base.cobertura_cal60_pct",
+        "publicado": 75.4,
+        "port": 75.36231884057972,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.cobertura_sin_cal_pct",
+        "publicado": 56.5,
+        "port": 56.52173913043478,
+        "ok": true
+      },
+      {
+        "numero": "WIS_h12_enso_clima.cobertura_cal60_pct",
+        "publicado": 71.0,
+        "port": 71.01449275362319,
+        "ok": true
+      }
+    ]
+  },
+  "controles_negativos": {
+    "perturbar_wis_1e-6": {
+      "status_comparador": "FAIL",
+      "control_ok": true
+    },
+    "borrar_fila": {
+      "status_comparador": "FAIL",
+      "control_ok": true
+    },
+    "cambiar_cadena": {
+      "status_comparador": "FAIL",
+      "control_ok": true
+    },
+    "dictamen_wis_mas_0.001": {
+      "control_ok": true
+    }
+  },
+  "veredicto": "PASS"
+}

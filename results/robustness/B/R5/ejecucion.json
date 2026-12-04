@@ -1,0 +1,32 @@
+{
+  "estado": "ejecutada",
+  "fecha_utc": "2026-11-29T13:18:31.017840+00:00",
+  "segundos": 0.8591574169999999,
+  "rss_max_bytes": 160137216,
+  "inputs": {
+    "results/_runs/p1verif_20261128T2231/r/resultados/panel_mensual.csv": "ceb143e9bd09cf837d7a5624e4b8e607682ab93da5bff7725ed357de059a1ca6",
+    "results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv": "5da903e0f486ffcb64db0500e46d639343a4c40dbc794a78b0c509a4314f7642",
+    "results/tables/LP_CURVAS.csv": "5da903e0f486ffcb64db0500e46d639343a4c40dbc794a78b0c509a4314f7642"
+  },
+  "codigo": {
+    "code/curves12.py": "6c9334454becfdd100dc5bf53df42f33bebed481bc20c101b8ecc89c69675545",
+    "code/calibration12.py": "531969d4074da4b7e6934293272ad10462ff6c5e1e4f1617dbe34318a01e6cf8",
+    "code/common12.py": "20b3d94b5ae9bc902abb1c988af45898ffe2bf94bbe98384bb9ae739b5b91d2d",
+    "code/cotas_cuantiles.py": "57012b62dd63de44047768ea9f4d795b87e3d15db7b8963a0f5d632586e14d9c",
+    "code/check_parity.py": "7adb38107404a41aee94c83a789ba05b0b034bd188fa213d99f15126562c171f",
+    "code/check_outputs.py": "cc59448195ca59cecbdf7a3a8322580b2ce3392b241013ffef5278ce54f015f7",
+    "code/tails_stability12.py": "4c31b5cf818e7de14841e332a048a5b1ff82decd00e989484bbc42acde901f74",
+    "code/collect_tables.py": "cf2508229f5d629c025663ac195335743d29740ccd8f80ef18a21c6fd102799e",
+    "code/collect_robustness.py": "444f619b8e6948747d120b66513ffedb488d8be43e55e286a1fb5c1d5472d477",
+    "code/descomponer_wis.py": "8aecc10724bf170b9f0608383ecb0d70be57f0cfd205b929b916bdd1818c6a3d"
+  },
+  "outputs": {
+    "CURVAS_B.csv": "001f9e386de1b932f2a3eabe4f3b2a96a12d9288f2ec1dc482dc253b8ed0e719",
+    "PARIDAD_R5.csv": "91bd1f54ae221b6402aa75b83461b2aea6a51a2fedfdcf07f7f999d23d574b4f",
+    "RESUMEN.json": "1d8e6960c2c8b53e5e237817b499618e6f0b0a9f0f4c05e132eddbda33e70f5f",
+    "TABLA_R5_h4.csv": "eed1bf1e403debc25a6d7e6ed45f60236ff83ac3f18fd11065421171b80b0f2f"
+  },
+  "duckdb": "no_abierta",
+  "privacidad": "local",
+  "revision_humana": "no_atribuida"
+}

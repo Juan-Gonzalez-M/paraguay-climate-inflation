@@ -1,0 +1,658 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[authoryear,round]{natbib}
+\usepackage{style/pubnote}
+\usepackage{threeparttable}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Does Climate Information Improve Inflation Risk Forecasts? Evidence and Limits from Paraguay},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfsubject={Inflation risk; quantile forecasts; ENSO; drought; Paraguay},
+  pdfkeywords={inflation, quantile regression, weighted interval score, ENSO, SPEI, local projections, Paraguay},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\input{numbers.tex}
+\newcommand{\Base}{Base}
+\newcommand{\Enso}{ENSO}
+\newcommand{\EC}{ENSO+climate}
+\newcommand{\calsixty}{\texttt{cal60}}
+\newcommand{\rolling}{\texttt{last120}}
+
+\renewcommand{\pubtitle}{Does Climate Information Improve\\ Inflation Risk Forecasts?\\[0.3ex] Evidence and Limits from Paraguay}
+\renewcommand{\pubshorttitle}{Climate information and inflation-risk forecasts in Paraguay}
+\renewcommand{\pubauthor}{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\renewcommand{\pubaffiliation}{Asunción, Paraguay}
+\renewcommand{\pubdate}{Working Paper, December 2026}
+\renewcommand{\pubjel}{C22, C53, E31, E37, Q54}
+\renewcommand{\pubkeywords}{inflation at risk; quantile regression; weighted interval score; forecast evaluation; ENSO; drought; Paraguay}
+\renewcommand{\pubdisclaimer}{The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.}
+
+\begin{document}
+\pubabstract{Central banks increasingly ask whether climate shocks raise the risk of high inflation, not just its average. In commodity-exporting economies where food takes a large share of the consumer basket, weather is a usual suspect when inflation overshoots, and Paraguay, exposed to drought and El Niño, makes the question concrete. Adding climate information to the models that forecast inflation risk seems natural. Does it help? In a retrospective (pseudo out-of-sample) evaluation on final, revised data, it does not: El Niño and national climate indicators do not systematically improve quantile forecasts of inflation, even with one or two climate parameters, and for headline inflation the climate models score worse than the baseline in all \RtwoPos{} comparisons, though not always significantly. Nor can the tail settle the question: three quantiles do not identify the probability of high inflation, and the sample holds essentially one such episode. The verdict concerns these specifications, not the information content of climate; a sharper test needs real-time vintages and more independent episodes of drought and high inflation.}
+\makepubcover
+
+\section{Question}
+
+Weather shocks can move food prices, and food weighs heavily in the consumer baskets of lower-income economies. A growing literature documents effects of temperature extremes on prices in large samples of countries \citep{Faccia2021,Kotz2024}, and of El Niño on commodity prices and macroeconomic outcomes \citep{Brunner2002,CashinMohaddesRaissi2017}; world food commodity prices pass through to consumer inflation \citep{Peersman2022}. For Paraguay, earlier work identified food and supply factors among the determinants of inflation \citep{MonfortPena2008}. A central bank with an inflation target cares less about average effects than about risk: the probability that inflation exceeds the target by a wide margin some months ahead. Quantile regressions have become a standard tool for such inflation-at-risk forecasts \citep{ManzanZerom2013,AdrianBoyarchenkoGiannone2019,LopezSalidoLoria2024}; \citet{FrantaVlcek2025} discuss their use at a central bank with a short sample, with non-crossing quantile regressions on monthly Czech data evaluated in and out of sample. The practical question is therefore whether climate information, observed before the forecast is made, improves forecasts of the \emph{distribution} of future inflation.
+
+This working paper is a systematic evaluation for a small, agro-exporting economy, with negative evidence documented, not a new method. It compares quantile forecasts with and without ENSO and climate terms under a common protocol, reports where the comparison is negative and how far the negative conclusion extends, and adds two diagnostics. The first (E01) asks what can be said about event probabilities when a forecast consists of only three quantiles, building on bounds from partially reported distributions \citep{EngelbergManskiWilliams2009}. The second (E02) applies the standard decomposition of the weighted interval score (WIS) \citep{Bracher2021} to the change produced by recalibration. A secondary, exploratory section reports local projections that describe the association between dryness and sectoral price indices; these estimates are descriptive and are not used to motivate the forecasting models ex post.
+
+The evaluation is retrospective (pseudo out-of-sample) on final, revised data, not a real-time evaluation: all forecasts are produced on a frozen data panel. The ONI is revised, and the climate series are reanalysis or final products, not real-time vintages; data revisions are not modeled. Section~\ref{sec:data} distinguishes the month to which each predictor is dated from the date on which it became available.
+
+Within those limits, the answer is negative, and most of what follows is about how far it extends. Without recalibration, no climate model improves on the baseline's WIS even at nominal 5\%, and the same holds when the climate block shrinks to one or two parameters (Section~\ref{sec:results}). For headline inflation the climate models never have a lower mean score than the baseline, although whether they are significantly worse depends on the test and the window. The tail diagnostics then show why a sharper verdict on the risk of high inflation is out of reach with three quantiles and essentially one episode of tail events (Sections~\ref{sec:e01}--\ref{sec:v11}), and the local projections show why the association between dryness and food prices cannot carry a forecasting claim (Section~\ref{sec:lp}).
+
+\section{Data}\label{sec:data}
+
+The analysis uses only publicly released data; article-level CPI weights and restricted survey microdata are not used. Data, sources and their terms are in the repository \citep{gonzalezmasulli2026repo}.
+
+The outcomes come from the official consumer price index. Its components are the published indices for the Asunción metropolitan area (base December 2017), the coverage of the official index used here. Five measures are forecast: headline inflation, food (the published food division), core inflation, the X1 core measure, and CPI excluding food and energy (SAE, its Spanish acronym). The local projections use two other published indices: a fruit and vegetable price index for the Asunción metropolitan area, which is not reconstructed from item weights, and a ``food goods'' index. Food goods and the food division of the forecasts are two distinct published series. Because the climate aggregates are national, the results measure the predictive value of national climate aggregates for this metropolitan index, not for prices in other regions.
+
+Three external variables complete the macroeconomic block: the official exchange rate (guaraní per US dollar, monthly average selling rate); an index of world food commodity prices; and, for ENSO, the Oceanic Niño Index (ONI).
+
+On the climate side, precipitation comes from satellite-based estimates; temperature and the number of days with maximum temperature at or above 35\,°C come from a climate reanalysis.\footnote{Hot days are counted from the hourly reanalysis on complete local days (UTC$-3$).} Standardized precipitation (SPI) and precipitation--evapotranspiration (SPEI) indices are built on these data with a 1991--2020 normal; the SPEI6 forecasting model of Section~\ref{sec:spei6} uses a 1991--2008 normal instead. All are aggregated to national monthly series over the official departmental boundaries.
+
+One more series is needed to define the tail events studied later: the inflation target in force at each forecast origin, taken from public monetary policy documents. It is defined from \TargetStart{} onward. The initial level and start date are set by the author, because the announcement that fixes them could not be retrieved and the documents that corroborate them do so only indirectly. The tail event used below (inflation above the target plus 2 points) is not defined before that month.
+
+For a forecasting evaluation, however, what each series measures matters less than when it was known. Each predictor enters with the value dated a fixed number of months before the origin (next section). That date is the month to which the value refers, not the date on which it was published: the evaluation is retrospective on final data and does not establish that these values were available to a forecaster at each origin. The ONI is a revised, centered three-month mean, so the value dated $t-3$ uses data through $t-2$. The climate series are final products, not the estimates available at the time. Prices come from a single recent edition of the official price tables, which carry no publication date for each observation; the exchange rate and world food prices each come from a single retrieval. For none of these series are revisions or actual release lags reproduced. Finally, the 1991--2020 normal of the SPI and SPEI postdates the early origins; the SPEI6 sensitivity of Section~\ref{sec:spei6} refits it on 1991--2008, before the first origin.
+
+\section{Forecasting design}
+
+The target is twelve-month inflation $\pi_{t+h}$ for $h=1,\dots,12$. Predictors enter with the values dated two months before the origin (ONI three months before), whatever their actual release dates, and the training sample at origin $t$ contains only outcomes realized by $t-2$. The horizon is counted from the origin, so $h=12$ lies fourteen months beyond the last observed outcome. Forecasts are produced with two estimation windows: an expanding window and a rolling window of the last 120 eligible observations (those whose outcome is realized by $t-2$), which in these data are the last 120 months.
+
+With that information set, each model is a linear quantile regression \citep{KoenkerBassett1978} estimated separately for $\tau\in\{0.1,0.5,0.9\}$, with the three predicted quantiles rearranged to be monotone \citep{Chernozhukov2010}.\footnote{The regressions are solved on standardized regressors with the Frisch--Newton interior-point algorithm. In a few rolling-window origins the solution is not unique; in separate checks with other linear-programming solvers, the recalibrated rolling-window difference between \EC{} and \Base{} at $h=12$ was not sensitive to the solver. Those checks are not among the published results.} The \Base{} model includes own twelve-month inflation at $t-2$, its change, the monthly log changes of world food prices and of the exchange rate at $t-2$, and seasonal harmonics. The harmonics are kept because twelve-month inflation inherits residual seasonality when the seasonal pattern of prices changes. The \Enso{} model adds warm- and cold-phase terms in the ONI (piecewise linear with knots at 0 and 0.5). The \EC{} model further adds national precipitation, mean temperature and hot days at $t-2$. Two benchmarks complete the set: climatology, the empirical quantiles of the outcomes in the training sample, and a random walk, which adds to the last observed twelve-month inflation ($\pi_{t-2}$) the empirical quantiles of the horizon-specific changes $\pi_{s+h}-\pi_{s-2}$ in the training sample. To check whether the result depends on the number of estimated climate coefficients, four parsimonious climate models add one or two parameters to \Base{}: the ONI at $t-3$; the mean ONI from $t-3$ to $t-12$; the first principal component of precipitation, temperature and hot days at $t-2$, with standardization and loadings estimated on each origin's training sample only; and dryness and wetness from SPEI6 at $t-2$, the indicator of the local projections. They use the same origins and training samples as \Base{}.
+
+The forecasts are then scored with the weighted interval score of \citet{Bracher2021}, a proper scoring rule \citep{GneitingRaftery2007} that here combines the median and the central 80\% interval. With one interval, the score of a forecast $(\ell,m,u)$ for outcome $y$ is
+\begin{equation}\label{eq:wis}
+\mathrm{WIS} = \tfrac{1}{3}|y-m| + \tfrac{1}{15}(u-\ell) + \tfrac{1}{1.5}\big[(\ell-y)_+ + (y-u)_+\big],
+\end{equation}
+an exact identity used in Section~\ref{sec:e02}. The second loss is the continuous ranked probability score \citep[CRPS;][]{GneitingRaftery2007} of the distribution whose quantile function interpolates the three issued quantiles linearly and extends each tail by a stated fraction of the adjacent inter-quantile distance (tail factor~1 by default; 0 and 2 as sensitivities). It is the full CRPS of that completed distribution, not a quantile-weighted score.
+
+Comparing those scores across models requires tests, and here the nesting of the models matters. Model differences are tested on common origins with Diebold--Mariano statistics \citep{DieboldMariano1995} using HAC standard errors (Bartlett kernel).\footnote{The bandwidth is $\max(12,h+1)$ in the evaluation of the full grid and $\max(12,h+2)$ in the recalibration contrasts.} Two refinements are reported for the headline comparisons: the small-sample correction of \citet{HarveyLeybourneNewbold1997} (HLN) and the fixed-$b$ equal-weighted cosine test of \citet{LazarusLewisStockWatson2018} (EWC), with \RtwoBmin--\RtwoBmax{} cosines and Student-$t$ critical values, which \citet{CoroneoIacone2020} recommend for Diebold--Mariano tests in small samples. The models are nested (\Base{} $\subset$ \Enso{} $\subset$ \EC{}). For nested linear models evaluated by squared error with an expanding window, \citet{ClarkMcCracken2001} show that the Diebold--Mariano statistic does not have its usual distribution under the null of equal population predictive ability. No corresponding result is available for the WIS of quantile regressions, so their result is taken as a warning, not as the distribution of these statistics, and expanding-window $p$-values are treated as descriptive. With the rolling window, the same statistic is an unconditional test in the sense of \citet{GiacominiWhite2006} for the null of equal expected loss of the \emph{estimated} forecasting procedures, including recalibration where it applies, under their conditions (weak dependence and a non-degenerate long-run variance of the loss differential). Conclusions are therefore stated about the estimated specifications, not about the information content of climate. The Clark--West adjustment is not computed: it is defined for the mean squared error of point forecasts, not for the WIS of quantiles. Multiple testing is handled with the Holm correction, which controls multiplicity but does not make descriptive $p$-values valid; Appendix~\ref{app:specs} lists every family and its size.
+
+Finally, every forecast is also reported after recalibration.\label{sec:recal} The procedure shifts each quantile by the corresponding empirical quantile of the last 36 to 60 forecast errors realized by $t-2$ (the 60-month calibration window), and then rearranges. It uses no information beyond the forecast origin.
+
+\section{Forecast results}\label{sec:results}
+
+\subsection{Climate terms across the grid}
+
+The first answer comes from the full grid. Without recalibration, climate terms rarely lower the WIS and never significantly. In the expanding window, \EC{} has a lower mean WIS than \Base{} in \RoneECExpBetter{} of \RoneECExpN{} outcome--horizon cells and \Enso{} in \RoneENExpBetter{}, all for SAE, whose sample is the shortest and starts in 2008. None of these improvements has even a nominal $p<0.05$, whereas both models are worse at that level in several cells; the rolling window shows the same pattern (Appendix Table~\ref{tab:rone}). After the Holm correction no difference of \Enso{} or \EC{} is significant in either direction. Across all models, losses and both windows, only \RoneHolmImpN{} improvements survive Holm, the WIS and the CRPS of a single cell, and neither involves climate: climatology minus \Base{} for SAE at $h=\RoneHolmImpH$ in the expanding window (note to Table~\ref{tab:rone}).
+
+A natural objection is that seven climate coefficients are too many for these samples. The four models with one or two climate parameters, however, do not change the picture (Appendix Table~\ref{tab:rthree}). For headline and food, \GridHorizons{} horizons and both windows, with SPEI6 on its 1991--2020 normal, only \RthreeNeg{} of \RthreeCells{} cells have a lower mean WIS than \Base{}, none improves at nominal 5\%, and \RthreePworse{} are worse at that level. After recalibration, more cells have a lower mean WIS and one improves at nominal 5\%, but it does not survive the Holm correction. For headline at $h=12$ in the expanding window, every parsimonious model has a higher mean WIS than \Base{}. Without recalibration, the negative result therefore does not depend on estimating seven climate coefficients: it holds with one- and two-parameter specifications. Whether another estimator could extract information from the climate block is not tested; a penalized quantile regression on the climate block was not estimated.
+
+One of those parsimonious models raises a timing issue of its own.\label{sec:spei6} The SPEI series used elsewhere fits its log-logistic normal on 1991--2020, so the parameters of the transformation use data that postdate the early forecast origins (the evaluation starts in 2010); the two-month information delay protects the water balance, not those parameters. The SPEI6 forecasting variant reported here therefore refits the same transformation on 1991--2008, which ends before the first origin, and applies it forward. Under that normal one month, \SpeipOutMonth{}, lies outside the support of the fitted distribution and is set to missing, so the model cannot be estimated at origins whose training sample contains it. Two treatments are compared with \Base{}: (a)~the common origins at which the variant can be estimated, and (b)~all origins, with that month bounded at the driest finite value observed before the first origin.\footnote{Each treatment is a Holm family of \SpeipPCCells{} cells (headline and food, \GridHorizons{} horizons, both windows). Recalibration is computed only for (b), because it requires contiguous origins. Both treatments were fixed before any score of the variant was examined.} No cell improves at nominal 5\% in (a), in (b), or in (b) after recalibration, while several are worse at that level (Appendix Table~\ref{tab:rthree}, which also gives the counts with the 1991--2020 normal).
+
+\subsection{Headline inflation twelve months ahead}
+
+The grid summarizes many cells; headline inflation twelve months ahead gives a closer view. Table~\ref{tab:h12} and Figure~\ref{fig:wis} report the \HtwelveN{} common origins at which recalibration can be computed. Recalibration lowers the mean WIS of both \Base{} and \EC{} and brings the coverage of the 80\% interval of \EC{} closer to its nominal level. Even so, \EC{} remains worse than \Base{} by \DECBA{} WIS points after recalibration, with a 95\% HAC interval that excludes zero, and \Enso{} is also worse (note to Table~\ref{tab:h12}); without recalibration \EC{} is also worse on the larger grid sample, but not significantly (Appendix Table~\ref{tab:rtwoEC}). Recalibration also worsens the random walk, and recalibrated climatology has the lowest mean score, although its difference from \Base{} is not significant.
+
+How robust is that unfavorable sign?\label{sec:robsign} The difference from \Base{} is positive in all \RtwoPos{} of the \RtwoN{} headline cells (both climate models, \GridHorizons{} horizons, two windows, with and without recalibration; Appendix Tables~\ref{tab:rtwoEC}--\ref{tab:rtwoEN}). Its significance depends on the test and the window (Appendix Table~\ref{tab:rtwocount}). After recalibration in the expanding window, \EC{} is worse at $p<0.05$ in \RtwoECCalExpHac{} of \GridHorizons{} horizons with HAC errors, and in fewer with the small-sample tests. In the rolling window, where the test is valid for the estimated procedures under its assumptions (weak dependence, non-degenerate long-run variance), the counts are lower, and at $h=12$ the difference of \RtwoECCalRollDtw{} WIS points has an EWC $p$ of \RtwoECCalRollPtwEwc. In these headline cells the climate models never have a lower mean WIS than \Base{}. That they are significantly worse rests on descriptive expanding-window tests or on rolling-window tests that are nominal and per horizon, without an adjustment for multiplicity across horizons; at $h=12$ in the rolling window, the EWC test does not reject, and the interval for the expected WIS difference contains both improvements and deteriorations. The same holds without recalibration: in the rolling window at $h=12$, \EC{} is worse than \Base{} by \RoneECRollTwD{} WIS points, with a 95\% HAC interval of [\RoneECRollTwLo, \RoneECRollTwHi]. Its favorable end is an improvement equal to about \RoneECRollTwLoPctBase\% of the mean WIS of \Base{} on the same origins, so improvements of that size are compatible with the data. A block bootstrap of the model comparisons was not run.
+
+\begin{table}[t]
+\centering
+\caption{Headline inflation, $h=12$: mean WIS and 80\% coverage on \HtwelveN{} common origins}
+\label{tab:h12}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Mean WIS} & \multicolumn{2}{c}{80\% coverage (\%)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Original & Recalibrated & Original & Recalibrated \\
+\midrule
+\Base{}        & \WisBAorig & \WisBAcal & \CovBAorig & \CovBAcal \\
+\Enso{}        & \WisENorig & \WisENcal & \CovENorig & \CovENcal \\
+\EC{}          & \WisECorig & \WisECcal & \CovECorig & \CovECcal \\
+Climatology    & \WisCLorig & \WisCLcal & \CovCLorig & \CovCLcal \\
+Random walk    & \WisRWorig & \WisRWcal & \CovRWorig & \CovRWcal \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Expanding window; recalibrated: Section~\ref{sec:recal}; origins for which recalibration is feasible, from \EvTwelveFirstOrigin{} to \EvTwelveLastOrigin{} (the full grid uses \RtwoECOrigExpNtw{} origins at $h=12$). Lower WIS is better. Differences from \Base{} after recalibration (95\% HAC interval; descriptive for nested models): \Enso{} \DENBA{} [\DENBAlo, \DENBAhi]; \EC{} \DECBA{} [\DECBAlo, \DECBAhi]; climatology \DCLBA{} [\DCLBAlo, \DCLBAhi]; random walk \DRWBA{} [\DRWBAlo, \DRWBAhi].
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_wis_h12.pdf}
+\caption{Mean WIS for headline inflation at $h=12$, original and recalibrated forecasts, \HtwelveN{} common origins, expanding window. Hollow circles: original; filled: recalibrated; blue: \Base, orange: \EC.}
+\label{fig:wis}
+\end{figure}
+
+Recalibration, which lowered the mean WIS of both models in Table~\ref{tab:h12}, is not robust across periods either. Over the full sample, the improvement in the baseline from recalibration is not significant. Recalibration helps in 2010--19 and in a sample that drops origins whose information or target window overlaps 2020--22, and it hurts in 2020--22, by \CalBACovid{} WIS points; in 2023--26 the change is not significant (Appendix Table~\ref{tab:calsub}). These subsamples overlap, were examined after the full-sample results and are not adjusted for multiplicity, so they are exploratory. They suggest that a correction based on recent errors arrives late to a change in regime.\footnote{The restricted sample is a selection of evaluation origins, not a pandemic-free information set: lagged regressors, training samples and the recalibration window of retained origins can still contain 2020--22 data (details in the note to Appendix Table~\ref{tab:calsub}).}
+
+\subsection{Few, clustered tail events}
+
+The next two sections move from the whole distribution to its upper tail, where events are few and clustered. The tail event used below is that twelve-month inflation exceeds the target in force at the origin by more than 2 percentage points. At $h=12$ it occurs for \EvTwelve{} of \HtwelveN{} origins, all in a single run from \EvTwelveRunStart{} to \EvTwelveRunEnd. At $h=1$, 3 and 6 the same episode is joined by one isolated event, for the same target month at all three horizons, and no origin from 2023 onward is followed by an event at $h=6$ or $h=12$ (Appendix Table~\ref{tab:events}). Any tail evaluation therefore rests effectively on one episode.
+
+\section{What three quantiles can say about tail events (E01)}\label{sec:e01}
+
+A forecast of $(q_{0.1},q_{0.5},q_{0.9})$ does not identify the predictive distribution $F$, and hence does not identify $\Pr(\pi_{t+h}>z)$ for a threshold $z$. It does restrict it \citep[as in][]{EngelbergManskiWilliams2009}: $F(q_\tau^-)\le\tau\le F(q_\tau)$ for each issued quantile, so
+\begin{equation}\label{eq:e01}
+F(z)\in\Big[\max\big(\{\tau: q_\tau\le z\}\cup\{0\}\big),\ \min\big(\{\tau: q_\tau>z\}\cup\{1\}\big)\Big].
+\end{equation}
+For the event $\pi_{t+h}>z$, with $z$ the target at the origin plus 2 points, equation~\eqref{eq:e01} yields bounds on the event probability and on the realized Brier score of each recalibrated forecast. Each forecast is also completed with three tail factors (0, 1 and 2), which gives three probabilities per forecast, not independent evidence. Completions interpolate $F$ linearly between the quantiles; a tail factor $k$ extends each tail by $k/4$ of the adjacent inter-quantile distance. A support check and the pairing with \Base{} rows precede the comparison (counts in the note to Appendix Table~\ref{tab:e01x}); these checks do not by themselves establish that every model is present at every expected origin.
+
+The simplest use of these bounds is the worst-case envelope for a pair of models, which combines the most favorable completion for one with the least favorable for the other, chosen separately. It is a bound under adverse, \emph{non-common} completions. Every envelope that compares two different models contains both signs (Figure~\ref{fig:e01}), which with independent adverse completions is close to mechanical. Most of that width comes from the location of the probability mass between adjacent quantiles, not from the tails: holding the tails at factor~1 and freeing the interior accounts for \RfourECInt\% of the width of the \EC{} envelope at $h=12$ (Appendix Table~\ref{tab:e01x}). When the threshold falls between two issued quantiles, nothing in the forecast fixes how much of the mass between them lies below it.
+
+Concrete completions, applied in the same way to both models, change the picture. With concrete tail completions, the mean Brier difference is stable: at $h=12$, \EC{} minus \Base{} barely moves across tail factors 0, 1 and 2, and the sign favors \Base{} under all three factors in every comparison--horizon cell of the full sample and in all but one subsample cell (Appendix Table~\ref{tab:e01x}). Imposing the same completion on both models at each origin, but choosing it adversarially, gives two envelopes. A common tail factor, which multiplies each model's own inter-quantile distances, so that tail lengths still differ across models, excludes zero at every horizon. A common position, the fraction of the probability mass of the segment that contains the threshold lying below it, excludes zero from $h=\RfourECTfirst$ for \EC{} and from $h=\RfourENTfirst$ for \Enso{}, but not at $h=1$--\RfourTnoMax.\footnote{Both statements refer to these two families of completions and their grids (tail factor from 0 to 3 in steps of 0.25; position from 0 to 1 in steps of 0.1, applied to interior and tail segments alike), with the common parameter chosen adversarially at each origin.} Under either family the baseline wins for both models from $h=\RfourTfirst$.
+
+These are pointwise, in-sample bounds, conditional on the issued quantiles. They are not confidence intervals and say nothing about sampling uncertainty, which with essentially one episode of events is large. The ranking is indeterminate at every horizon under adverse, non-common completions, and at $h=1$--\RfourTnoMax{} also under a common position. Under the two common grids, a forecaster who commits to the same completion for both models ranks \Base{} first at every horizon if the common choice is the tail factor, and from $h=\RfourECTfirst$ against \EC{} and $h=\RfourENTfirst$ against \Enso{} if it is the position within the segment. Tail probabilities can also be estimated directly, for example with penalized logit regressions on the event; such probabilities were also estimated (Appendix~\ref{app:specs}) but are not part of E01, because they do not come from the three issued quantiles, which are the object of E01. Section~\ref{sec:v11} compares them with the bounds derived here.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_e01_bounds.pdf}
+\caption{E01, selected horizons; \EC{} minus \Base{} only: difference in mean Brier score for the event ``inflation above target $+2$ points'', recalibrated forecasts. Bars show the worst-case envelope with adverse completions chosen separately for each model; dots show the factor-1 completion. Expanding window, common origins at each horizon (\HtwelveN{} at $h=12$). Positive values favor \Base.}
+\label{fig:e01}
+\end{figure}
+
+\section{Direct tail probabilities versus three quantiles}\label{sec:v11}
+
+Ridge logit regressions for the tail event of Section~\ref{sec:e01} (Appendix~\ref{app:specs}) offer a direct alternative to the three quantiles. This section, under a specification fixed before any score was computed, asks two questions. On the same origins, does a direct forecast of the probability of the event score better or worse than the probability implied by the three issued quantiles? And does climate information improve the direct forecast, given that it did not improve the quantiles? The event is the one of E01: twelve-month inflation at $t+h$ exceeds the target in force at the origin by more than 2 points. The logit is estimated at $h=1$, 3, 6 and 12, and the comparison is made at those four horizons. The logit probabilities ($\lambda=1$; \Base, \Enso{} and \EC{} terms), the historical frequency and persistence are those of the forecasting exercise, not re-estimated; the quantile-implied probabilities come from the recalibrated quantiles compared in E01. The common sample contains the origins with an observed outcome at which every competitor exists (Table~\ref{tab:v11}); the expanding window is the main one and the rolling window is secondary (Appendix Table~\ref{tab:v11roll}).
+
+The first question needs a precise meaning of ``dominates'', and equation~\eqref{eq:e01} supplies it: the inclusions $F(q_\tau^-)\le\tau\le F(q_\tau)$ give, at each origin, an interval of event probabilities compatible with the issued quantiles, and hence a lower and an upper bound for the mean realized Brier score over the common sample. The rules were written before estimation. The logit \emph{dominates} every probability compatible with the three quantiles if its mean Brier score is below the lower bound, and \emph{is dominated} if it is above the upper bound; both refer to the realized Brier score in this sample, conditional on the issued quantiles, not to the forecasters' unknown distributions. Otherwise the comparison is \emph{indeterminate with three quantiles}, and two descriptive figures are added: the position of the logit within the bounds, $(B_{\text{logit}}-B_{\text{low}})/(B_{\text{high}}-B_{\text{low}})$, and the number $k$ of the three piecewise-linear completions of E01 (tail factors 0, 1 and 2) that the logit beats. That count is ``$k$ of 3 within the piecewise-linear family''; it is not evidence about the probability implied by the quantiles, which the family does not exhaust.
+
+\begin{table}[t]
+\centering
+\caption{Tail event, expanding window: mean Brier score of direct and quantile-implied probabilities on common origins}
+\label{tab:v11}
+\begin{threeparttable}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrrcrrl}
+\toprule
+ & & & & & \multicolumn{2}{c}{Logit} & \multicolumn{2}{c}{Three quantiles, \Base} & & \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$h$ & $n$ & Ev. & Runs & Freq. & \Base & \EC & Bounds & Factor 1 & Pos. & Verdict \\
+\midrule
+1  & \VOneOneNOne    & \VOneOneEvOne    & \VOneOneRunsOne    & \VOneOneBrierFreqOne    & \VOneOneBrierLogitBAOne    & \VOneOneBrierLogitECOne    & [\VOneOneEnvOnelo, \VOneOneEnvOnehi]       & \VOneOneBrierCdfBAOne    & \VOneOnePosOne    & \VOneOneVerdictOne \\
+3  & \VOneOneNThree  & \VOneOneEvThree  & \VOneOneRunsThree  & \VOneOneBrierFreqThree  & \VOneOneBrierLogitBAThree  & \VOneOneBrierLogitECThree  & [\VOneOneEnvThreelo, \VOneOneEnvThreehi]   & \VOneOneBrierCdfBAThree  & \VOneOnePosThree  & \VOneOneVerdictThree \\
+6  & \VOneOneNSix    & \VOneOneEvSix    & \VOneOneRunsSix    & \VOneOneBrierFreqSix    & \VOneOneBrierLogitBASix    & \VOneOneBrierLogitECSix    & [\VOneOneEnvSixlo, \VOneOneEnvSixhi]       & \VOneOneBrierCdfBASix    & \VOneOnePosSix    & \VOneOneVerdictSix \\
+12 & \VOneOneNTwelve & \VOneOneEvTwelve & \VOneOneRunsTwelve & \VOneOneBrierFreqTwelve & \VOneOneBrierLogitBATwelve & \VOneOneBrierLogitECTwelve & [\VOneOneEnvTwelvelo, \VOneOneEnvTwelvehi] & \VOneOneBrierCdfBATwelve & \VOneOnePosTwelve & \VOneOneVerdictTwelve \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Event: twelve-month inflation at $t+h$ above the target in force at the origin plus 2 points. Ev.: events; Runs: runs of consecutive origins with an event. Freq.: historical frequency; logit: ridge, $\lambda=1$, not recalibrated; three quantiles: recalibrated quantiles of \Base. Bounds: lower and upper bounds of the mean Brier score over all probabilities compatible with the three quantiles (pointwise, conditional on the issued quantiles; not confidence intervals). Factor 1: piecewise-linear completion with tail factor 1. Bounds and factor 1 refer to the \Base{} quantiles and are the benchmark of the \Base{} logit; each logit is compared with the bounds of the quantiles of its own model, so the \EC{} logit is judged against the \EC{} quantiles (not shown), within whose bounds it also falls (at $h=12$, [\VOneOneEnvECTwelvelo, \VOneOneEnvECTwelvehi]). Pos.: position of the \Base{} logit within the bounds (0 = lower, 1 = upper). Verdict: rule fixed before estimation (text). Lower is better.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Under that rule, the verdict is indeterminate in every cell of both windows (four horizons, three models, quantiles with and without recalibration): the mean Brier score of no logit falls outside the bounds that the three quantiles leave open. Within that range the \Base{} logit lies near the upper bound at $h=12$ (Table~\ref{tab:v11}); it beats \VOneOneKthreeTwelve{} of the 3 piecewise-linear completions at every horizon in the expanding window and \VOneOneRollKthreeTwelve{} of 3 in the rolling window (Appendix Table~\ref{tab:v11roll}). The comparison inherited from E01 pairs a raw logit with recalibrated quantiles, so it was repeated with both raw and with both recalibrated, the logit through a ridge-intercept recalibration. Recalibration moves the contrast within the linear family, not the verdict of the rule: on identical origins, the verdict is the same in the three designs in all model--horizon cells but one in each window. Both exceptions are at $h=12$, in a small sample with a single event, because the recalibrated logit exists only where its 60-month window contains enough events and non-events (Appendix Table~\ref{tab:v11x}).
+
+Indeterminate bounds still leave room for the two scoring rules to disagree, and at $h=12$ they do: against the \Base{} logit, the factor-1 completion of the quantiles has a lower Brier score and a higher log score (Appendix Table~\ref{tab:v11x}). All \VOneOneEvTwelve{} events at $h=12$ belong to one run, and the decomposition separates that run, the origins that anticipate it, and the rest, which has no events: outside the episode, both scores measure only false alarms. Within the run the log score favors the logit, because the quantiles put very low probability on events that occurred (lowest probability bin of Figure~\ref{fig:v11}). Without the run and its anticipation it favors the quantiles, because the logit raises false alarms (its most populated bin in Figure~\ref{fig:v11}). By the rule fixed in advance, the log-score ranking of the quantiles against the logit at $h=12$ depends on the episode in \VOneOneLogDepCells{} of \VOneOneLogCells{} comparisons (three completions of \Base{} and the factor-1 completion of \EC); the Brier ranking depends on it in \VOneOneBrierDepCells. The log-score advantage of the logit at $h=12$ is therefore a statement about one episode.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_v11_reliability.pdf}
+\caption{Reliability of tail-event probabilities at $h=12$, expanding window, \VOneOneNTwelve{} common origins with \VOneOneEvTwelve{} events in \VOneOneRunsTwelve{} run. Five bins of width 0.2; each marker is the mean forecast probability and the observed frequency in a bin, with area proportional to the number of forecasts; empty bins are omitted; \EC{} markers are hollow so that overlapping \Base{} markers stay visible. Points on the dashed line would be calibrated.}
+\label{fig:v11}
+\end{figure}
+
+The second question, whether climate improves the direct forecast, also had a rule fixed in advance: a model improves on \Base{} only if it has a lower Brier score and a lower log score at all four horizons of the expanding window. Neither \Enso{} nor \EC{} meets it in either forecast family: the \EC{} logit has a lower Brier score than the \Base{} logit at \VOneOneClimLogitBrierBetter{} of four horizons and a lower log score at \VOneOneClimLogitLogBetter, and the quantile family gives the same answer (Appendix Table~\ref{tab:v11x}). Coverage is measured over the origins at which the three recalibrated quantiles (60-month calibration window) and the outcome are all available. In the expanding window the logit is issued at every such origin; in the rolling window, the requirement of enough events and non-events in training leaves five of them without a logit at each horizon, all of them event origins, so at $h=12$ it covers \VOneOneRollNTwelve{} of those \VOneOneNTwelve{} origins and \VOneOneRollEvTwelve{} of their \VOneOneEvTwelve{} events (Appendix Table~\ref{tab:v11roll}). In the rolling window the \EC{} and \Enso{} logits are better than the \Base{} logit on both scores at $h=\VOneOneRollClimBothH$ only. That advantage is not specific to one penalty, and with the largest penalty it extends to shorter horizons, but it remains descriptive, on one window, and outside the rule, which concerns the expanding window. The four horizons describe the same episode; they are not four confirmations. Finally, the \Base{} logit has a lower Brier score than the historical frequency at every horizon in each window, but persistence, reported only as a reference, has a lower Brier score than the \Base{} logit at every horizon in the expanding window and at one in the rolling window.
+
+What these comparisons can bear is limited, and the inference reflects it. Paired differences use HAC errors (bandwidth $\max(12,h+1)$) and nominal per-cell $p$-values; comparisons between nested models (climate against \Base{} logits, frequency against the logit, \EC{} against \Base{} quantiles) are descriptive. With the events in essentially one run, no $p$-value is read as evidence; the statements above come from the rules. The exercise also inherits the limits of the forecasting evaluation. It is pseudo out of sample on the final panel: the $t-2$ cut-off is by month, not by publication date, the ONI and the climate series are releases later than many origins, and no vintages are reconstructed. The event, in turn, keeps unchanged the target convention of the forecasting exercise (Section~\ref{sec:data}). Paired contrasts of the completed quantile probabilities against the \Base{} logit are not new; what this section adds is the comparison with the identified bounds, the evaluation of climate in the logit, the raw/recalibrated design and the decomposition by episode. The specification and the reading rules were set before any score was computed; no external record dates that order, and no result of the forecasting exercise changes.
+
+\section{Where recalibration acts (E02)}\label{sec:e02}
+
+Equation~\eqref{eq:wis} is the standard decomposition of the WIS of \citet{Bracher2021} into dispersion and over- and under-prediction penalties, with the median term kept separate. It splits any WIS change exactly into four terms: median error, interval width, and the penalties for outcomes below the lower or above the upper quantile. Applied to the difference between recalibrated and original forecasts, it shows how recalibration achieves its gains (Figure~\ref{fig:e02}).
+
+At $h=12$ the median term is large for both \Base{} and \EC{}. In both, recalibration lowers the intervals and pays with larger upper-tail penalties, the side that matters for inflation risk. The penalty terms measure magnitudes, and the frequencies tell the same story: for \Base{} the share of outcomes above $q_{0.9}$ rises from \ExcBATwelveUppOrig\% to \ExcBATwelveUppCal\%, against a nominal 10\%. The effect is not uniform across horizons (Appendix Table~\ref{tab:e02x}). For \EC{} the width term rises at $h=3$ and $h=6$, and the WIS rises at $h=3$. For \Base{} at $h=1$ the WIS falls and the coverage of the 80\% interval moves closer to its nominal level, while the upper exceedance share rises. A lower average score can coexist with a heavier upper tail of misses.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_e02_h12.pdf}
+\caption{E02: components of the change in mean WIS (recalibrated minus original), headline inflation, $h=12$, expanding window, \HtwelveN{} common origins. Components add up to the total; negative values: lower (better) score after recalibration.}
+\label{fig:e02}
+\end{figure}
+
+\section{Dryness and sectoral prices: local projections}\label{sec:lp}
+
+If climate does not improve the forecasts, does it leave a trace in sectoral prices? This section looks for one, descriptively. For each price index $I$ and horizon $h=0,\dots,12$, a local projection \citep{Jorda2005} regresses $y_{t,h}=100[\log I_{t+h}-\log I_{t-1}]$ on dryness, $-\min(\mathrm{SPEI6}_t,0)$, and wetness, $\max(\mathrm{SPEI6}_t,0)$, with lags of the index's own monthly log change, contemporaneous monthly log changes in world food prices and the exchange rate, and month dummies. The response is the cumulative log change of the index from $t-1$ to $t+h$ (approximately the cumulative percentage change) per unit of standardized dryness; at $h=12$ it cumulates thirteen monthly changes and is not twelve-month inflation. Standard errors are HAC, and a Gaussian sup-$t$ band \citep{MontielOlea2019} covers the whole curve.\footnote{The specification has two lags of the own change and eleven month dummies. HAC errors use a Bartlett kernel with a bandwidth of 13 months (24 in a sensitivity check); the joint covariance across horizons is obtained by stacking scores. Sample periods and the critical value of the band are in the note to Appendix Table~\ref{tab:lpx}; every comparison with SAE uses the SAE sample.}
+
+What this regression measures needs care. SPEI6 measures persistent, backward-looking water deficit, not a surprise; it is correlated with ENSO and with other conditions. The external controls may themselves transmit part of a climate shock, so conditioning on them changes the question rather than removing bias. The estimates are associations. The sup-$t$ band controls for the thirteen horizons of a curve; it does not correct for the choice of SPEI6, of the price components, or of the variants reported. SPEI6 was retained after results from an earlier version had been seen.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_lp_curves.pdf}
+\caption{Local projections, baseline specification: $100\times$ cumulative log change of each index from $t-1$ to $t+h$ per unit of standardized dryness (SPEI6). Dark band: pointwise 95\% interval; light band: 95\% sup-$t$ band over $h=0,\dots,12$. Vertical scales differ across panels.}
+\label{fig:lp}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Fruit and vegetables, $h=4$: dryness coefficient across specifications}
+\label{tab:lp}
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+Specification & $\hat\beta$ & pointwise 95\% & sup-$t$ 95\% & $h$: band excl.\ 0 \\
+\midrule
+Baseline (HAC 13)                     & \LPfyvFourB        & [\LPfyvFourBcilo, \LPfyvFourBcihi] & [\LPfyvFourBstlo, \LPfyvFourBsthi] & \LPfyvFourBExcl{} \\
+HAC bandwidth 24                      & \LPfyvFourHACB     & [\LPfyvFourHACBcilo, \LPfyvFourHACBcihi] & [\LPfyvFourHACBstlo, \LPfyvFourHACBsthi] & \LPfyvFourHACBExcl{} \\
+Without external controls             & \LPfyvFourNoGlobB  & [\LPfyvFourNoGlobBcilo, \LPfyvFourNoGlobBcihi] & [\LPfyvFourNoGlobBstlo, \LPfyvFourNoGlobBsthi] & \LPfyvFourNoGlobBExcl{} \\
+Controls lagged one month             & \LPfyvFourGlobLag  & [\LPfyvFourGlobLagcilo, \LPfyvFourGlobLagcihi] & [\LPfyvFourGlobLagstlo, \LPfyvFourGlobLagsthi] & \LPfyvFourGlobLagExcl{} \\
+Sample from 2008                      & \LPfyvFourFrom     & [\LPfyvFourFromcilo, \LPfyvFourFromcihi] & [\LPfyvFourFromstlo, \LPfyvFourFromsthi] & \LPfyvFourFromExcl{} \\
+Windows $[t-3,t+h]$ in 2020--22 excluded & \LPfyvFourNoCovidB & [\LPfyvFourNoCovidBcilo, \LPfyvFourNoCovidBcihi] & [\LPfyvFourNoCovidBstlo, \LPfyvFourNoCovidBsthi] & \LPfyvFourNoCovidBExcl{} \\
+Excluding 2020--22 origins$^{a}$      & \LPfyvFourNoOrig   & [\LPfyvFourNoOrigcilo, \LPfyvFourNoOrigcihi] & [\LPfyvFourNoOrigstlo, \LPfyvFourNoOrigsthi] & \LPfyvFourNoOrigExcl{} \\
+\midrule
+Lag-augmented shock, HAC 13$^{a}$     & \LPfyvFourLagaug   & [\LPfyvFourLagaugcilo, \LPfyvFourLagaugcihi] & [\LPfyvFourLagaugstlo, \LPfyvFourLagaugsthi] & \LPfyvFourLagaugExcl{} \\
+Lag-augmented shock, EHW$^{a}$        & \LPfyvFourLagaugEHW & [\LPfyvFourLagaugEHWcilo, \LPfyvFourLagaugEHWcihi] & [\LPfyvFourLagaugEHWstlo, \LPfyvFourLagaugEHWsthi] & \LPfyvFourLagaugEHWExcl{} \\
+Dynamic (shock and controls), HAC 13  & \LPfyvFourDynB     & [\LPfyvFourDynBcilo, \LPfyvFourDynBcihi] & [\LPfyvFourDynBstlo, \LPfyvFourDynBsthi] & \LPfyvFourDynBExcl{} \\
+Dynamic, EHW$^{a}$                    & \LPfyvFourDynEHW   & [\LPfyvFourDynEHWcilo, \LPfyvFourDynEHWcihi] & [\LPfyvFourDynEHWstlo, \LPfyvFourDynEHWsthi] & \LPfyvFourDynEHWExcl{} \\
+Baseline, EHW (contrast only)$^{a}$   & \LPfyvFourEHW      & [\LPfyvFourEHWcilo, \LPfyvFourEHWcihi] & [\LPfyvFourEHWstlo, \LPfyvFourEHWsthi] & \LPfyvFourEHWExcl{} \\
+\midrule
+One episode removed (range)  & \multicolumn{4}{l}{\LPepBetaMin{} to \LPepBetaMax; band excludes zero at $h=4$ in \LPepExclZero{} of \LPepisodes} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] $100\times$ cumulative log change of the index from $t-1$ to $t+4$ (approximately cumulative percent) per unit of standardized dryness (SPEI6). Last column: horizons $h\in\{0,\dots,12\}$ at which the sup-$t$ band excludes zero. $^{a}$~Estimated separately with the design of the baseline, whose curves it reproduces. EHW errors without lag augmentation have no robustness justification and are shown only as a contrast. Associations, not causal effects.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+With that reading in mind, Figure~\ref{fig:lp} shows the baseline curves. For fruit and vegetables, the coefficient at $h=4$ is \LPfyvFour{}, and the sup-$t$ band excludes zero only at $h={}$\LPfyvFourBExcl{} (Table~\ref{tab:lp}); at $h=6$ the band already includes zero. Food goods respond less, and headline CPI shows no clear response (Appendix Table~\ref{tab:lpx}, which also reports differences across indices).
+
+The baseline, however, is not the reference specification for inference with a persistent regressor. \citet{MontielOleaPlagborgMoller2021} show that, under their assumptions (a finite-order VAR data-generating process whose lags are included and horizons that are short relative to the sample), augmenting a local projection with lags of the variables, including the shock, gives inference with heteroskedasticity-robust (EHW) standard errors that is robust to persistence. Here the EHW intervals are a sensitivity of the design, not a guarantee; \citet{HerbstJohannsen2024} document small-sample bias in local projections. Table~\ref{tab:lp} reports the variants. Adding two lags of dryness and wetness while keeping contemporaneous controls (``lag-augmented shock'') reduces the $h=4$ coefficient from \LPfyvFour{} to \LPfyvFourLagaug{} on the same months, and with EHW errors the sup-$t$ band excludes zero at no horizon. The ``dynamic'' variant, which adds the same lags of the shock \emph{and} lags the external controls by one month, reaches the same conclusion under HAC or EHW errors. Lagging only the controls leaves the baseline essentially unchanged, and starting the sample in 2008 leaves no horizon at which the band excludes zero. In the other direction, removing observations whose window $[t-3,\,t+h]$ overlaps 2020--22 strengthens the association, while removing only origins in 2020--22 gives a band that excludes zero at other horizons but not at $h=4$. With lags of a very persistent shock the coefficient measures the response to dryness given its two previous values, closer to an innovation than to a level of drought, so the estimand changes as well as the inference. For food goods the lag-augmented coefficient is also smaller (Appendix Table~\ref{tab:lpx}). The variance of these estimates is the main finding. The local projections are exploratory: a reading rule was recorded, but it cannot be dated before the results were seen, and SPEI6 was retained after earlier results. Read in that way, the association is suggestive, not robust to lag augmentation; the fall in the coefficient reflects a change of estimand as well as of precision, and each sup-$t$ band covers the horizons of one curve only.
+
+The sample itself adds a further fragility. It contains \LPepisodes{} episodes of moderate or worse dryness (SPEI6 $\le -1$), few and long; the longest overlaps the pandemic. Removing one episode at a time leaves the $h=4$ coefficient positive, but the sup-$t$ band excludes zero in only \LPepExclZero{} of \LPepisodes{} cases (Table~\ref{tab:lp}). The choice of index matters: for food goods at $h=4$, SPEI3 gives a smaller coefficient than SPEI12. SAE is not a clean placebo: its $h=12$ coefficient is negative, and without the pandemic windows its sup-$t$ band excludes zero (Appendix Table~\ref{tab:lpx}).
+
+Finally, the local projections and the forecasts differ in indicator, outcome and sample. The SPEI6 forecasting model of Section~\ref{sec:spei6} closes part of that gap: with the same dryness indicator at $t-2$, recomputed on a 1991--2008 normal so that its parameters precede the forecast origins, and the food division as outcome, it lowers the WIS in some food cells but in none at nominal 5\%, with or without recalibration in the bounded variant (Appendix Table~\ref{tab:rthree}). The local projections keep the 1991--2020 normal: they are retrospective and descriptive, not forecasts. Forecasts with the full distributed lags of SPEI6 were not estimated.
+
+\FloatBarrier
+\section{Limits}
+
+Several limits qualify these results. The first is timing: the evaluation is not in real time. It is retrospective (pseudo out of sample) on final, revised data; predictors are dated by fixed calendar lags, not by their release dates, so their availability at each origin is not established, and data revisions are ignored. The second is the scarcity of events. Drought episodes are few and long, and the longest coincides with the pandemic; tail events in the forecast sample form one run at $h=12$ and, at short horizons, the same run plus one isolated event.
+
+Inference and selection add their own caveats. Expanding-window tests between nested models are descriptive; the rolling-window tests are valid for the estimated models, not for population predictive ability; and the Holm correction does not repair descriptive $p$-values. SPEI6 was retained after earlier results had been seen, and the sup-$t$ bands do not correct for that choice or for the choice of components and variants. The recalibration subsamples are exploratory, overlapping and unadjusted. Appendix~\ref{app:specs} lists everything that was estimated.
+
+The remaining limits concern what each part of the paper can identify, and what was not done. The local projections identify neither productive exposure nor climate surprises, and the controls may act as mediators: they are associations. The E01 bounds are not confidence intervals and depend on the three issued quantiles. Direct logit probabilities are compared with them (Section~\ref{sec:v11}) only through realized scores in one sample whose tail events form essentially one episode, so that comparison cannot establish which forecast is better in general. Clark--West tests (defined for squared error), a penalized quantile regression on the climate block and a block bootstrap of the model comparisons were not run. Nor was a test that truncates the panel and perturbs late realizations to detect look-ahead; common support was checked for the comparisons at $h=12$, in E02 and in E01, but that is not a substitute.
+
+\section{Conclusion}
+
+Does climate information improve inflation risk forecasts for Paraguay? In this retrospective (pseudo out-of-sample) evaluation on final, revised data, there is no convincing evidence that these climate regressors systematically improve the WIS of these quantile forecasts of the distribution of Paraguayan inflation. The statement concerns the estimated specifications, not the information content of climate. Without recalibration, no climate model improves the baseline even at nominal significance, in either window, and the result holds for one- and two-parameter specifications, including the dryness indicator of the local projections recomputed on a normal that precedes the forecast origins. The favorable cells are few: in the full grid they are all for SAE and none is significant at nominal 5\%, and among the parsimonious models after recalibration the single nominal improvement does not survive the Holm correction. The index forecast covers the Asunción metropolitan area, while the climate aggregates are national.
+
+For headline inflation, the \Enso{} and \EC{} models have a higher mean WIS than the baseline in all \RtwoPos{} cells. That they are significantly worse, however, rests on descriptive expanding-window tests and on nominal, per-horizon rolling-window tests without a multiplicity adjustment, and at $h=12$ the rolling-window difference is not significant.\footnote{Without recalibration, the 95\% interval of that difference still admits improvements of up to about \RoneECRollTwLoPctBase\% of the baseline's mean WIS.}
+
+As for recalibration, it lowers the mean WIS of both the baseline and \EC{} for headline inflation at $h=12$, but for the baseline the change is not significant over the full sample and it reverses in 2020--22; it also raises the WIS of \EC{} at $h=3$. The decomposition of these changes is descriptive: where recalibration lowers scores, it does so partly by accepting larger upper-tail penalties.
+
+With three quantiles, tail-event rankings are not identified: they stay indeterminate under adverse completions chosen separately for each model, while completions common to both models, even when chosen adversarially, favor the baseline in sample, at every horizon for a common tail factor and at longer horizons for a common position (Section~\ref{sec:e01}). Direct logit probabilities do not resolve this: they fall within the bounds at each of the four horizons estimated and in both windows, climate terms do not improve them by the rule fixed in advance, and their log-score advantage over the quantiles at $h=12$ rests on the single episode.
+
+Finally, the association between dryness and fruit and vegetable prices is a pattern that would be consistent with a supply channel, but its coefficient falls by more than three quarters with lag augmentation on the same sample, which also changes the estimand, and its band includes zero at every horizon in that variant and when the sample starts in 2008, so it cannot carry a forecasting claim. A more informative test would require real-time vintages, full predictive distributions, and more independent drought and inflation episodes than the current sample provides.
+
+\bibliographystyle{plainnat}
+{\raggedright
+\bibliography{references}
+\par}
+
+\appendix
+\section{Specifications estimated}\label{app:specs}
+
+Table~\ref{tab:specs} lists every specification estimated, with the multiple-testing family that applies. Unless stated, no multiplicity adjustment is made. Tables~\ref{tab:rtwocount}--\ref{tab:lpx}, after the main appendix tables, report the results cited in the text that the main tables and figures do not show.
+
+{\footnotesize
+\setlength{\LTcapwidth}{\linewidth}
+\setlength{\LTpost}{0pt}% the following float supplies the separation
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\caption{Specifications estimated and Holm families}\label{tab:specs}\\
+\toprule
+Block & Specifications & Multiple testing \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\textit{Table \ref*{tab:specs} (continued)}}\\
+\toprule
+Block & Specifications & Multiple testing \\
+\midrule
+\endhead
+
+Quantile forecasts & \GridOutcomes{} outcomes; $h=1,\dots,\GridHorizons$; expanding and rolling 120-month windows (origins from 2010); \Base, \Enso, \EC, climatology, random walk; $\tau\in\{0.1,0.5,0.9\}$ & --- \\
+Grid evaluation & Losses compared: WIS and CRPS with tail factor 1; also reported: CRPS with tail factors 0 and 2, median absolute error, coverage, exceedances, width; benchmark \Base, paired by outcome, $h$, window and origin; metrics also without 2020--22 & Holm, \RoneFamN{} families (model $\times$ loss) of \RoneFamSize{} tests each (outcome $\times$ $h$ $\times$ window) \\
+Parsimonious climate models & ONI at $t-3$; ONI mean $t-3$ to $t-12$; first principal component of climate at $t-2$; SPEI6 dryness and wetness at $t-2$ (1991--2020 normal); headline and food; both windows; with and without recalibration & Holm, one family of \RthreeCells{} tests (without recalibration) and one of \RthreeCalCells{} (recalibrated) \\
+SPEI6 with prior normal & SPEI6 model refitted on a 1991--2008 normal against \Base; (a) common origins of the two SPEI6 variants, (b) \SpeipOutMonth{} bounded at the driest finite value, all origins; recalibration for (b) only; 1991--2020 variant on the same origins for comparison & Holm, one family of \SpeipPCCells{} tests per variant and sample \\
+Alternative inference & DM/HAC, HLN and EWC for \Enso{} and \EC{} minus \Base, headline, all $h$, both windows, with and without recalibration (\RtwoN{} cells) & none \\
+Tail probabilities (logit) & Ridge logit, by horizon, for the event that twelve-month inflation at $t+h$ exceeds the target in force at the origin plus 2 points, with \Base, \Enso, \EC{} terms, $\lambda\in\{0.1,1,10\}$, estimated only with at least 8 events and 8 non-events in the training sample; benchmarks: smoothed historical frequency and persistence (last observed inflation above the threshold); headline only; Brier against \Base{} with $\lambda=1$. Separately, the median forecast is compared with an expectations survey for a twelve-month-ahead and a calendar-year target & logit: Section~\ref{sec:v11}; survey: not reported \\
+Logit vs three quantiles (v1.1.0) & \Base, \Enso{} and \EC{} logits ($\lambda=1$; 0.1 and 10 as sensitivity) against the identified Brier bounds and the completions (factors 0, 1, 2) of recalibrated and unrecalibrated quantiles; frequency and persistence as benchmarks; raw/recalibrated designs; Brier and log score (clipped to $[0.01,0.99]$ and $[0.001,0.999]$); reliability bins; decomposition by episode; both windows & none (nominal $p$; nested comparisons descriptive) \\
+Recalibration & The 60-month calibration window and an expanding-window variant (minimum 36 errors); subsamples 2010--19, 2020--22, 2023--26 and without origins whose interval $[t-14,t+h]$ overlaps 2020--22; HAC and moving-block intervals for headline at $h=1,6,12$; tail-probability recalibrations (mixture, recent frequency, ridge intercept) & none (exploratory) \\
+Tail stability & Recent frequency over 60 and 120 months; quantile CDF with tail factors 0, 1, 2; full sample, from 2023, without origins whose interval $[t-14,t+h]$ overlaps 2020--22 & none \\
+E01 & Completions with tail factors 0, 1, 2 and worst-case envelope (\EoneContrasts{} contrasts); common tail factor and common interior position (\RfourCellsToda{} full-sample and \RfourCellsSub{} subsample cells); interior/tail decomposition & none (bounds) \\
+Local projections & Baseline; HAC 24; without observations whose window $[t-3,t+h]$ overlaps 2020--22; without 2020--22 origins; from 2008; from 2018; without controls; controls lagged; dynamic; lag-augmented shock; EHW for baseline, dynamic and lag-augmented; SPEI3 and SPEI12; differences across indices; removal of each episode & sup-$t$ band over $h$ within each curve only \\
+\bottomrule
+\end{longtable}}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Full grid, original forecasts: counts of cells by direction and significance}
+\label{tab:rone}
+\setlength{\tabcolsep}{3.5pt}
+\begin{threeparttable}
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+ & & \multicolumn{6}{c}{Expanding} & \multicolumn{6}{c}{Rolling (120 months)} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+Model & Loss & cells & $\Delta<0$ & $p^{+}$ & $p^{-}$ & H$^{+}$ & H$^{-}$ & cells & $\Delta<0$ & $p^{+}$ & $p^{-}$ & H$^{+}$ & H$^{-}$ \\
+\midrule
+\AppTabRone
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] $\Delta$: model minus \Base. $p^{+}$ ($p^{-}$): improvements (deteriorations) with nominal $p<0.05$; H$^{+}$ (H$^{-}$): the same after Holm within each model $\times$ loss family of \RoneFamSize{} tests. Cells with $\Delta<0$ for \Enso{} and \EC{} are all for SAE (for \EC{} in the expanding window, on \RoneECExpBetterNmin--\RoneECExpBetterNmax{} origins). Improvements that survive Holm: climatology minus \Base, SAE, $h=\RoneHolmImpH$, expanding window, $n=\RoneHolmImpNobs$; WIS \RoneHolmImpWis{} (Holm $p=\RoneHolmImpWisp$) and CRPS \RoneHolmImpCrps{} (Holm $p=\RoneHolmImpCrpsp$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Headline inflation, \EC{} minus \Base: WIS difference and $p$-values by horizon}
+\label{tab:rtwoEC}
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\begin{tabular}{rr rrr rrr @{\hspace{12pt}}r rrr rrr}
+\toprule
+ & & \multicolumn{6}{c}{Original} & & \multicolumn{6}{c}{Recalibrated} \\
+\cmidrule(lr){3-8}\cmidrule(lr){10-15}
+ & & \multicolumn{3}{c}{Expanding} & \multicolumn{3}{c}{Rolling (120 months)} & & \multicolumn{3}{c}{Expanding} & \multicolumn{3}{c}{Rolling (120 months)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+$h$ & $n$ & $\Delta$ & HAC & EWC & $\Delta$ & HAC & EWC & $n$ & $\Delta$ & HAC & EWC & $\Delta$ & HAC & EWC \\
+\midrule
+\AppTabRtwoEC
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] $p$-values: Diebold--Mariano with HAC errors and fixed-$b$ EWC test. $^{*}$: $p<0.05$ on the unrounded value, so the counts of Section~\ref{sec:robsign} can be read off each column (counts with the HLN correction: Table~\ref{tab:rtwocount}). Expanding-window $p$-values are descriptive for nested models; rolling-window $p$-values are unconditional Giacomini--White tests for the estimated models.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Headline inflation, \Enso{} minus \Base: WIS difference and $p$-values by horizon}
+\label{tab:rtwoEN}
+\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\begin{tabular}{rr rrr rrr @{\hspace{12pt}}r rrr rrr}
+\toprule
+ & & \multicolumn{6}{c}{Original} & & \multicolumn{6}{c}{Recalibrated} \\
+\cmidrule(lr){3-8}\cmidrule(lr){10-15}
+ & & \multicolumn{3}{c}{Expanding} & \multicolumn{3}{c}{Rolling (120 months)} & & \multicolumn{3}{c}{Expanding} & \multicolumn{3}{c}{Rolling (120 months)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){10-12}\cmidrule(lr){13-15}
+$h$ & $n$ & $\Delta$ & HAC & EWC & $\Delta$ & HAC & EWC & $n$ & $\Delta$ & HAC & EWC & $\Delta$ & HAC & EWC \\
+\midrule
+\AppTabRtwoEN
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] As in Table~\ref{tab:rtwoEC}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Headline inflation, \EC{} minus \Base: horizons with $p<0.05$ by test}
+\label{tab:rtwocount}
+\begin{threeparttable}
+\begin{tabular}{llrrr}
+\toprule
+Forecasts & Window & HAC & HLN & EWC \\
+\midrule
+Original     & Expanding            & \RtwoECOrigExpHac  & \RtwoECOrigExpHln  & \RtwoECOrigExpEwc \\
+Original     & Rolling (120 months) & \RtwoECOrigRollHac & \RtwoECOrigRollHln & \RtwoECOrigRollEwc \\
+Recalibrated & Expanding            & \RtwoECCalExpHac   & \RtwoECCalExpHln   & \RtwoECCalExpEwc \\
+Recalibrated & Rolling (120 months) & \RtwoECCalRollHac  & \RtwoECCalRollHln  & \RtwoECCalRollEwc \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Number of the \GridHorizons{} horizons at which \EC{} is worse than \Base{} with $p<0.05$: Diebold--Mariano with HAC errors, with the HLN small-sample correction, and fixed-$b$ EWC test (\RtwoBmin--\RtwoBmax{} cosines). Differences and HAC and EWC $p$-values by horizon: Table~\ref{tab:rtwoEC}. Expanding-window $p$-values are descriptive for nested models; rolling-window tests are nominal and per horizon.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Parsimonious climate models and SPEI6 with a prior normal: counts of cells against \Base}
+\label{tab:rthree}
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{llrrrrrr}
+\toprule
+Models & Sample & Origins & cells & $\Delta<0$ & $p^{+}$ & $p^{-}$ & Holm min.\ $p$ \\
+\midrule
+Parsimonious (four models) & Original forecasts     & ---                          & \RthreeCells    & \RthreeNeg    & \RthreePimp    & \RthreePworse    & \RthreeHolmMin \\
+                           & Recalibrated           & ---                          & \RthreeCalCells & \RthreeCalNeg & \RthreeCalPimp & ---              & \RthreeCalHolmMin \\
+\midrule
+SPEI6, 1991--2008 normal   & (a) Common origins     & \SpeipPCNmin--\SpeipPCNmax   & \SpeipPCCells   & \SpeipPCNeg   & \SpeipPCPimp   & \SpeipPCPworse   & \SpeipPCHolmMin \\
+                           & (b) Bounded, all origins & \SpeipPANmin--\SpeipPANmax & \SpeipPACells   & \SpeipPANeg   & \SpeipPAPimp   & \SpeipPAPworse   & \SpeipPAHolmMin \\
+                           & (b) Recalibrated       & \SpeipCANmin--\SpeipCANmax   & \SpeipCACells   & \SpeipCANeg   & \SpeipCAPimp   & \SpeipCAPworse   & \SpeipCAHolmMin \\
+\midrule
+SPEI6, 1991--2020 normal   & Origins of (a)         & \SpeipOCNmin--\SpeipOCNmax   & \SpeipOCCells   & \SpeipOCNeg   & \SpeipOCPimp   & \SpeipOCPworse   & \SpeipOCHolmMin \\
+                           & All origins            & \SpeipOTNmin--\SpeipOTNmax   & \SpeipOTCells   & \SpeipOTNeg   & \SpeipOTPimp   & \SpeipOTPworse   & \SpeipOTHolmMin \\
+                           & Recalibrated           & \SpeipCONmin--\SpeipCONmax   & \SpeipCOCells   & \SpeipCONeg   & \SpeipCOPimp   & \SpeipCOPworse   & \SpeipCOHolmMin \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Headline and food, \GridHorizons{} horizons, both windows. $\Delta<0$: cells with a lower mean WIS than \Base; $p^{+}$ ($p^{-}$): improvements (deteriorations) with nominal $p<0.05$; Holm min.\ $p$: smallest Holm $p$ among the improvements. Parsimonious models use SPEI6 on the 1991--2020 normal; \RthreeNegSpei{} of their \RthreeNeg{} original cells with $\Delta<0$ are for food with the SPEI6 specification. The recalibrated nominal improvement is the principal-component model, headline, $h=\RthreeCalPimpH$ ($p=\RthreeCalPimpP$). With the 1991--2008 normal, \SpeipOutMonth{} lies outside the support of the fitted distribution: (a) uses the origins at which the model can be estimated (the last one is \SpeipCommonEnd, at the longest horizon); (b) bounds that month at the driest finite value. The 1991--2020 normal uses information not available at the origins. Mean WIS, headline, $h=12$, expanding window, \RthreeNtw{} origins: \Base{} \RthreeBAExpWis; ONI at $t-3$ \RthreeEoneExpWis; ONI moving average \RthreeEmaExpWis; principal component \RthreePCExpWis; SPEI6 (1991--2020 normal) \RthreeSpeiExpWis; \EC{} \RthreeECExpWis.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Recalibration of \Base, headline inflation, $h=12$, expanding window: change in mean WIS by period}
+\label{tab:calsub}
+\begin{threeparttable}
+\begin{tabular}{lrrr}
+\toprule
+Sample & Change & 95\% HAC interval & Origins \\
+\midrule
+Full sample                       & \CalBAAll     & [\CalBAAlllo, \CalBAAllhi]         & \CalNAll \\
+2010--19                          & \CalBADec     & [\CalBADeclo, \CalBADechi]         & \CalNDec \\
+Without 2020--22 windows$^{a}$    & \CalBANoCovid & [\CalBANoCovidlo, \CalBANoCovidhi] & \CalNNoCovid \\
+2020--22                          & \CalBACovid   & [\CalBACovidlo, \CalBACovidhi]     & \CalNCovid \\
+2023--26                          & \CalBARecent  & [\CalBARecentlo, \CalBARecenthi]   & \CalNRecent \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Recalibrated minus original mean WIS; negative values: lower (better) score after recalibration. The subsamples overlap, were examined after the full-sample results and are not adjusted for multiplicity; they are exploratory. $^{a}$~Drops every origin whose interval $[t-14,\,t+h]$ overlaps 2020--22, where $t-14$ is the first price month of the lagged inflation level (twelve-month inflation at $t-2$ is $P_{t-2}/P_{t-14}$) and $t+h$ is the target month. It is a selection of evaluation origins, not a pandemic-free information set: the change-in-inflation regressor also uses $\pi_{t-3}$, which starts at $P_{t-15}$, so the first retained origin after the pandemic (March 2024) still uses a December 2022 price; the quantile regressions for retained origins after 2022 are estimated on samples that include 2020--22; and the 60-month recalibration window draws on past forecast errors before origins are filtered. A filter on the target window alone would also keep origins with pandemic-period predictors.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Tail events by horizon: runs, isolated events and events from 2023}
+\label{tab:events}
+\begin{threeparttable}
+\begin{tabular}{rrrlrr}
+\toprule
+$h$ & Events & Runs & Isolated event (origin) & Events from 2023 & Origins from 2023 \\
+\midrule
+1  & \EvOne    & \EvOneRuns    & \EvOneShortRuns   & \EvOneSince    & \EvOneOriginsSince \\
+3  & \EvThree  & \EvThreeRuns  & \EvThreeShortRuns & \EvThreeSince  & \EvThreeOriginsSince \\
+6  & \EvSix    & \EvSixRuns    & \EvSixShortRuns   & \EvSixSince    & \EvSixOriginsSince \\
+12 & \EvTwelve & \EvTwelveRuns & ---               & \EvTwelveSince & \EvTwelveOriginsSince \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Event: twelve-month inflation at $t+h$ above the target in force at the origin plus 2 points. Runs: runs of consecutive origins with an event. The isolated events at $h=1$, 3 and 6 have the same target month. At $h=12$ the events are \EoneEventShare\% of the \HtwelveN{} common origins.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{E01: difference in mean Brier score from \Base{} under alternative completions, recalibrated forecasts}
+\label{tab:e01x}
+\begin{threeparttable}
+\begin{tabular}{lrr}
+\toprule
+Completion & \EC{} $-$ \Base & \Enso{} $-$ \Base \\
+\midrule
+\multicolumn{3}{l}{\textit{$h=12$}} \\
+Tail factor 0                                   & \RfourECfZero                  & \RfourENfZero \\
+Tail factor 1                                   & \RfourECfOne                   & \RfourENfOne \\
+Tail factor 2                                   & \RfourECfTwo                   & \RfourENfTwo \\
+Worst-case envelope (non-common completions)    & [\RfourECOriglo, \RfourECOrighi] & [\RfourENOriglo, \RfourENOrighi] \\
+Common tail factor, adversarial                 & [\RfourECFlo, \RfourECFhi]     & [\RfourENFlo, \RfourENFhi] \\
+Common position, adversarial                    & [\RfourECTlo, \RfourECThi]     & [\RfourENTlo, \RfourENThi] \\
+Interior share of the worst-case width (\%)     & \RfourECInt                    & \RfourENInt \\
+\midrule
+\multicolumn{3}{l}{\textit{All horizons}} \\
+Interior share of the worst-case width (\%), range & \RfourECIntMin--\RfourECIntMax & \RfourENIntMin--\RfourENIntMax \\
+First $h$ at which the common position excludes zero & \RfourECTfirst             & \RfourENTfirst \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Expanding window, common origins at each horizon. Positive values favor \Base. Envelopes are pointwise, in-sample bounds conditional on the issued quantiles, not confidence intervals. Interior share: part of the width of the worst-case envelope accounted for by freeing the interior mass with the tails held at factor 1. Under all three tail factors the sign favors \Base{} in \RfourStableToda{} of \RfourCellsToda{} comparison--horizon cells in the full sample and in \RfourStableSub{} of \RfourCellsSub{} cells in \RfourSubN{} subsamples (the exception is \EC{} at $h=\RfourSubExcH$ for origins from 2023). Worst-case envelopes: \EoneContrasts{} contrasts (\GridHorizons{} horizons, four models including climatology, three samples), of which \EoneNontrivial{} compare different models; all \EoneBothSigns{} contain both signs. Compatible mean Brier score at $h=12$: \Base{} [\EoneBrierBAlo, \EoneBrierBAhi], \EC{} [\EoneBrierEClo, \EoneBrierEChi]. The calculation covers \EoneEmissions{} forecast--month rows, completed with three tail factors (\EoneProbs{} probabilities); the support check rejects \EoneRejected{} rows.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{Tail event, rolling window: mean Brier score of direct and quantile-implied probabilities on common origins}
+\label{tab:v11roll}
+\begin{threeparttable}
+\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{rrrrrrrcrrl}
+\toprule
+ & & & & & \multicolumn{2}{c}{Logit} & \multicolumn{2}{c}{Three quantiles, \Base} & & \\
+\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+$h$ & $n$ & Ev. & Runs & Freq. & \Base & \EC & Bounds & Factor 1 & Pos. & Verdict \\
+\midrule
+1  & \VOneOneRollNOne    & \VOneOneRollEvOne    & \VOneOneRollRunsOne    & \VOneOneRollBrierFreqOne    & \VOneOneRollBrierLogitBAOne    & \VOneOneRollBrierLogitECOne    & [\VOneOneRollEnvOnelo, \VOneOneRollEnvOnehi]       & \VOneOneRollBrierCdfBAOne    & \VOneOneRollPosOne    & \VOneOneRollVerdictOne \\
+3  & \VOneOneRollNThree  & \VOneOneRollEvThree  & \VOneOneRollRunsThree  & \VOneOneRollBrierFreqThree  & \VOneOneRollBrierLogitBAThree  & \VOneOneRollBrierLogitECThree  & [\VOneOneRollEnvThreelo, \VOneOneRollEnvThreehi]   & \VOneOneRollBrierCdfBAThree  & \VOneOneRollPosThree  & \VOneOneRollVerdictThree \\
+6  & \VOneOneRollNSix    & \VOneOneRollEvSix    & \VOneOneRollRunsSix    & \VOneOneRollBrierFreqSix    & \VOneOneRollBrierLogitBASix    & \VOneOneRollBrierLogitECSix    & [\VOneOneRollEnvSixlo, \VOneOneRollEnvSixhi]       & \VOneOneRollBrierCdfBASix    & \VOneOneRollPosSix    & \VOneOneRollVerdictSix \\
+12 & \VOneOneRollNTwelve & \VOneOneRollEvTwelve & \VOneOneRollRunsTwelve & \VOneOneRollBrierFreqTwelve & \VOneOneRollBrierLogitBATwelve & \VOneOneRollBrierLogitECTwelve & [\VOneOneRollEnvTwelvelo, \VOneOneRollEnvTwelvehi] & \VOneOneRollBrierCdfBATwelve & \VOneOneRollPosTwelve & \VOneOneRollVerdictTwelve \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] As in Table~\ref{tab:v11}, with the rolling 120-month window, which is secondary. Lower is better.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{Tail event: further comparisons of direct and quantile-implied probabilities}
+\label{tab:v11x}
+\begin{threeparttable}
+\begin{tabular}{lrr}
+\toprule
+ & Expanding & Rolling \\
+\midrule
+\multicolumn{3}{l}{\textit{All four horizons}} \\
+Indeterminate verdicts (cells)                              & \VOneOneEnvIndet & \VOneOneRollEnvIndet \\
+Same verdict in the three designs (cells)                   & \VOneOneRobustCells{} of \VOneOneRobustTotal & \VOneOneRollRobustCells{} of \VOneOneRollRobustTotal \\
+\Enso{} logit lower on both scores than \Base{} logit (horizons) & \VOneOneClimEnsoBoth{} of 4 & \VOneOneRollClimEnsoBoth{} of 4 \\
+\EC{} logit lower on both scores than \Base{} logit (horizons)   & \VOneOneClimLogitBoth{} of 4 & \VOneOneRollClimLogitBoth{} of 4 \\
+\EC{} factor-1 completion lower than \Base{}: Brier / log (horizons) & \VOneOneClimCdfBrierBetter{} / \VOneOneClimCdfLogBetter & \\
+Climate logit lower Brier than \Base{} logit, same $\lambda$ (cells) & \VOneOneLambdaClimBetter{} of \VOneOneLambdaCells & \VOneOneRollLambdaClimBetter{} of \VOneOneRollLambdaCells \\
+\Base{} logit lower Brier than frequency (horizons)          & \VOneOneFreqBeaten{} of 4 & \VOneOneRollFreqBeaten{} of 4 \\
+Persistence lower Brier than \Base{} logit (horizons)       & \VOneOnePersistBetter{} of 4 & \VOneOneRollPersistBetter{} of 4 \\
+\midrule
+\multicolumn{3}{l}{\textit{$h=12$, expanding window}} \\
+Factor-1 completion $-$ \Base{} logit, Brier                & \multicolumn{2}{l}{\VOneOneDCdfBrierTwelve{} ($p=\VOneOneDCdfBrierPTwelve$)} \\
+\quad log score, clip $[0.01,0.99]$                         & \multicolumn{2}{l}{\VOneOneDCdfLogTwelve{} ($p=\VOneOneDCdfLogPTwelve$)} \\
+\quad log score, clip $[0.001,0.999]$                       & \multicolumn{2}{l}{\VOneOneDCdfLogClipTwelve} \\
+\quad log score, within the run                             & \multicolumn{2}{l}{\VOneOneDCdfLogRunTwelve} \\
+\quad log score, outside the run and its anticipation       & \multicolumn{2}{l}{\VOneOneDCdfLogOutTwelve} \\
+Origins in the run / anticipating it                        & \multicolumn{2}{l}{\VOneOneRunNTwelve{} / \VOneOneAntN} \\
+Factor-1 probabilities at the clip                          & \multicolumn{2}{l}{\VOneOneClipCdfBATwelve{} of \VOneOneNTwelve} \\
+Rankings that depend on the episode: log score / Brier      & \multicolumn{2}{l}{\VOneOneLogDepCells{} of \VOneOneLogCells{} / \VOneOneBrierDepCells} \\
+Lowest bin, factor-1 completion: forecast / observed / $n$  & \multicolumn{2}{l}{\VOneOneRelCdfBAP{} / \VOneOneRelCdfBAF{} / \VOneOneRelCdfBAN} \\
+Bin $[\VOneOneRelLogitBALo,\VOneOneRelLogitBAHi)$, \Base{} logit: forecast / observed / $n$ & \multicolumn{2}{l}{\VOneOneRelLogitBAP{} / \VOneOneRelLogitBAF{} / \VOneOneRelLogitBAN} \\
+$k$ of 3 for \Base: inherited / raw / recalibrated design   & \multicolumn{2}{l}{\VOneOneRecKInh{} / \VOneOneRecKRaw{} / \VOneOneRecKRec} \\
+Recalibrated design: origins / events                       & \multicolumn{2}{l}{\VOneOneRecN{} / \VOneOneRecEv} \\
+\EC{} $-$ \Base{} logit, Brier                              & \multicolumn{2}{l}{\VOneOneDClimLogitTwelve{} ($p=\VOneOneDClimLogitPTwelve$)} \\
+Frequency $-$ \Base{} logit, Brier                          & \multicolumn{2}{l}{\VOneOneDFreqTwelve{} ($p=\VOneOneDFreqPTwelve$)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Cells: four horizons $\times$ three models; quantiles with and without recalibration for the verdicts. Designs: inherited (raw logit against recalibrated quantiles), raw (both unrecalibrated) and recalibrated (logit with ridge-intercept recalibration against recalibrated quantiles), compared on identical origins. Both exceptions to the same verdict are at $h=12$, on \VOneOneRecExcN{} origins with \VOneOneRecExcEv{} event: in the expanding window the verdict changes in the inherited design, where the raw \EC{} logit is dominated by the recalibrated quantiles; in the rolling window it changes in the inherited and recalibrated designs, where the raw and the recalibrated \Enso{} logits dominate the recalibrated quantiles, and is indeterminate in the raw design. Climate logits in the rolling window: both scores lower at $h=\VOneOneRollClimBothH$; across the three penalties ($\lambda\in\{0.1,1,10\}$, on the separate common sample of the penalty comparison), \VOneOneRollLambdaClimAtH{} of the favorable cells are at $h=\VOneOneRollClimBothH$ and \VOneOneRollLambdaClimRest{} with $\lambda=10$ at $h=1$ and 3, none at $h=12$. Differences: first minus second; $p$-values nominal (HAC) and descriptive for nested comparisons. Log scores clipped to $[0.01,0.99]$ unless stated.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\caption{E02: components of the change in mean WIS by horizon, headline inflation, expanding window}
+\label{tab:e02x}
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & & & \multicolumn{4}{c}{Components} & \multicolumn{2}{c}{80\% coverage (\%)} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Model & $h$ & Total & Median & Width & Lower pen. & Upper pen. & Original & Recalibrated \\
+\midrule
+\Base & 1  & \EtwoBAOneWis    & \EtwoBAOneMed    & \EtwoBAOneWid    & \EtwoBAOneLow    & \EtwoBAOneUpp    & \EtwoBAOneCovOrig    & \EtwoBAOneCovCal \\
+      & 3  & \EtwoBAThreeWis  & \EtwoBAThreeMed  & \EtwoBAThreeWid  & \EtwoBAThreeLow  & \EtwoBAThreeUpp  & \EtwoBAThreeCovOrig  & \EtwoBAThreeCovCal \\
+      & 6  & \EtwoBASixWis    & \EtwoBASixMed    & \EtwoBASixWid    & \EtwoBASixLow    & \EtwoBASixUpp    & \EtwoBASixCovOrig    & \EtwoBASixCovCal \\
+      & 12 & \EtwoBATwelveWis & \EtwoBATwelveMed & \EtwoBATwelveWid & \EtwoBATwelveLow & \EtwoBATwelveUpp & \EtwoBATwelveCovOrig & \EtwoBATwelveCovCal \\
+\midrule
+\EC   & 1  & \EtwoECOneWis    & \EtwoECOneMed    & \EtwoECOneWid    & \EtwoECOneLow    & \EtwoECOneUpp    & \EtwoECOneCovOrig    & \EtwoECOneCovCal \\
+      & 3  & \EtwoECThreeWis  & \EtwoECThreeMed  & \EtwoECThreeWid  & \EtwoECThreeLow  & \EtwoECThreeUpp  & \EtwoECThreeCovOrig  & \EtwoECThreeCovCal \\
+      & 6  & \EtwoECSixWis    & \EtwoECSixMed    & \EtwoECSixWid    & \EtwoECSixLow    & \EtwoECSixUpp    & \EtwoECSixCovOrig    & \EtwoECSixCovCal \\
+      & 12 & \EtwoECTwelveWis & \EtwoECTwelveMed & \EtwoECTwelveWid & \EtwoECTwelveLow & \EtwoECTwelveUpp & \EtwoECTwelveCovOrig & \EtwoECTwelveCovCal \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] Recalibrated minus original; components add up to the total; negative values: lower (better) score after recalibration. Decomposition over \EtwoPairs{} paired forecast--month rows in \EtwoGroups{} model--horizon groups. Shares of outcomes below $q_{0.1}$ and above $q_{0.9}$ (\%, original $\to$ recalibrated; nominal 10 each): \Base, $h=1$: \ExcBAOneLowOrig{} $\to$ \ExcBAOneLowCal{} and \ExcBAOneUppOrig{} $\to$ \ExcBAOneUppCal; \Base, $h=12$: \ExcBATwelveLowOrig{} $\to$ \ExcBATwelveLowCal{} and \ExcBATwelveUppOrig{} $\to$ \ExcBATwelveUppCal; \EC, $h=1$: \ExcECOneLowOrig{} $\to$ \ExcECOneLowCal{} and \ExcECOneUppOrig{} $\to$ \ExcECOneUppCal; \EC, $h=12$: \ExcECTwelveLowOrig{} $\to$ \ExcECTwelveLowCal{} and \ExcECTwelveUppOrig{} $\to$ \ExcECTwelveUppCal.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\small
+\caption{Local projections: further coefficients on dryness}
+\label{tab:lpx}
+\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\begin{tabular}{lrrrr}
+\toprule
+Index and specification & $h$ & $\hat\beta$ & pointwise 95\% & sup-$t$ 95\% \\
+\midrule
+Fruit and vegetables, baseline             & 6  & \LPfyvSix          & [\LPfyvSixcilo, \LPfyvSixcihi] & [\LPfyvSixstlo, \LPfyvSixsthi] \\
+Food goods, baseline                       & 4  & \LPalimFour        & [\LPalimFourcilo, \LPalimFourcihi] & [\LPalimFourstlo, \LPalimFoursthi] \\
+Food goods, SPEI3                          & 4  & \LPalimFourSPEIthree & [\LPalimFourSPEIthreecilo, \LPalimFourSPEIthreecihi] & [\LPalimFourSPEIthreestlo, \LPalimFourSPEIthreesthi] \\
+Food goods, SPEI12                         & 4  & \LPalimFourSPEItwelve & [\LPalimFourSPEItwelvecilo, \LPalimFourSPEItwelvecihi] & [\LPalimFourSPEItwelvestlo, \LPalimFourSPEItwelvesthi] \\
+Food goods, lag-augmented shock, EHW       & 4  & \LPalimFourLagaugEHW & [\LPalimFourLagaugEHWcilo, \LPalimFourLagaugEHWcihi] & [\LPalimFourLagaugEHWstlo, \LPalimFourLagaugEHWsthi] \\
+Headline CPI, baseline                     & 4  & \LPheadFour        & [\LPheadFourcilo, \LPheadFourcihi] & [\LPheadFourstlo, \LPheadFoursthi] \\
+SAE, baseline                              & 12 & \LPsaeTwelve       & [\LPsaeTwelvecilo, \LPsaeTwelvecihi] & [\LPsaeTwelvestlo, \LPsaeTwelvesthi] \\
+SAE, windows in 2020--22 excluded          & 12 & \LPsaeTwelveNoCovid & [\LPsaeTwelveNoCovidcilo, \LPsaeTwelveNoCovidcihi] & [\LPsaeTwelveNoCovidstlo, \LPsaeTwelveNoCovidsthi] \\
+\midrule
+Food goods minus SAE                       & 6  & \LPalimSaeSix      & [\LPalimSaeSixcilo, \LPalimSaeSixcihi] & [\LPalimSaeSixstlo, \LPalimSaeSixsthi] \\
+Fruit and vegetables minus rest of food    & 6  & \LPfyvRestSix      & [\LPfyvRestSixcilo, \LPfyvRestSixcihi] & [\LPfyvRestSixstlo, \LPfyvRestSixsthi] \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item[] As in Table~\ref{tab:lp}. Samples (origin months): fruit and vegetables from \LPstartFyv{} to \LPendFyv{} (last effective origin at $h=4$: \LPendFyvFour); SAE from \LPstartSae{}, which is also the sample of the difference between food goods and SAE. Critical value of the sup-$t$ band for fruit and vegetables: \LPsupTcrit. Fruit and vegetables at $h=4$: the lag-augmented shock uses the same \LPfyvFourLagaugN{} months as the baseline; the sample from 2008 has \LPfyvFourFromN{} months. Dryness episodes (SPEI6 $\le -1$): the longest, D05, runs from \LPepFiveStart{} to \LPepFiveEnd{} (\LPepFiveMonths{} months at or below the threshold); removing one episode at a time, the sup-$t$ band at $h=4$ excludes zero except when removing \LPepNotExcl. Associations, not causal effects.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\end{document}

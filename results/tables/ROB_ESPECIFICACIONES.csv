@@ -1,0 +1,22 @@
+bloque,dimension,valores,fuente_codigo
+pronostico_cuantiles,resultados,headline;alimentos;subyacente;subyacente_x1;sae,distribuciones.R
+pronostico_cuantiles,horizontes,1..12,distribuciones.R
+pronostico_cuantiles,ventanas,"expansiva;ultimos120 (orígenes desde 2010-01; entrenamiento desde 1995; mínimo max(120,5k) sobre enso_clima)",distribuciones.R
+pronostico_cuantiles,modelos,"base;enso;enso_clima;random_walk;climatologia (QR tau 0.1/0.5/0.9, rq.fit.fnb)",distribuciones.R
+evaluacion_cuantiles,perdidas_comparadas,wis;crps_cola1,evaluacion.R
+evaluacion_cuantiles,perdidas_reportadas,wis;crps_cola0;crps_cola1;crps_cola2;mae_mediana;cobertura80;bajo10;sobre90;ancho80,evaluacion.R
+evaluacion_cuantiles,benchmark,"base (pareado por resultado,h,ventana,t)",evaluacion.R
+evaluacion_cuantiles,submuestras_metricas,toda;sin_2020_2022,evaluacion.R
+evaluacion_cuantiles,inferencia,"HAC calendario Bartlett bw=max(12,h+1), t(n-1), min_n 24",evaluacion.R
+evaluacion_cuantiles,familias_holm,climatologia|crps_cola1: 120; climatologia|wis: 120; enso_clima|crps_cola1: 120; enso_clima|wis: 120; enso|crps_cola1: 120; enso|wis: 120; random_walk|crps_cola1: 120; random_walk|wis: 120 (modelo×pérdida sobre resultado×h×ventana),evaluacion.R
+colas_logit,modelos_lambda,"base,enso,enso_clima con lambda 0.1;1;10 (ridge logit); frecuencia, persistencia (lambda 0); solo headline, umbral meta+2",distribuciones.R
+colas_logit,comparacion,Brier vs base lambda=1; modelos lambda 1 (o 0),evaluacion.R
+benchmark_EVE,objetivos,proximos12_meses (h12); anio_calendario_t,evaluacion.R
+recalibracion,metodos,"cal60;cal_expansiva (mínimo 36, objetivo<=origen-2)",calibration12.py
+recalibracion,submuestras,toda;2010_2019;2020_2022;2023_2026;sin_2020_2022_ventana_anual,calibration12.py
+recalibracion,inferencia,"HAC calendario bw=max(12,h+2); bloques móviles L12/L24 (headline expansiva cal60 h1/6/12)",calibration12.py
+recalibracion_colas,metodos,mezcla50;frecuencia_reciente;intercepto_ridge1 (ventana 60),calibration12.py
+colas_estabilidad,variantes,frecuencia_60;frecuencia_120; CDF de cuantiles con factor de cola 0;1;2; submuestras toda;desde2023;sin2020_22_ventana_anual,tails_stability12.py
+E01,completaciones,interpolación por tramos con factor de cola 0;1;2 y envolvente,cotas_cuantiles.py
+LP,variantes,base;HAC24;exclude_full_COVID;from2008;no_globals;globals_lag1;dynamic; escala SPEI 3/12 (base); exclude_origin_COVID;from2018; pares base/common2008/exclude_full_COVID; retirar episodios,curves12.py
+LP,inferencia,HAC13 (HAC24 en variante); banda sup-t por Cholesky,curves12.py

@@ -1,0 +1,132 @@
+# Changelog
+
+## v1.1.6 (2026-12-04)
+
+- Presentation only: the abstract opens with the question of whether climate shocks raise the risk of high
+  inflation, as chosen by the author.
+- The slides close with a title slide carrying the thanks and the contact before the appendix; appendix slides
+  are labelled A1 to A8 without an "Appendix:" prefix, body slides link to their appendix section with a
+  discreet button, and each appendix section links back.
+- No reported number, table, figure or claim changed.
+
+## v1.1.5 (2026-12-04)
+
+- Presentation and wording only: a new abstract that opens with the question and states the main result in
+  words; the Working Paper's introduction and body read as connected prose, without bold or run-in paragraph
+  headings; the slides carry one figure, table or up to three short points each, with equations, method,
+  specifications and robustness moved to an appendix.
+- A shorter abstract; the conclusion splits the verdict from the headline result and states the tail
+  diagnostics in two sentences, with the detail kept in the body; the closing caveats of the tail-logit
+  section read as prose. The slide on the full grid is titled for forecasts without recalibration.
+- Data distributors are no longer named in the Working Paper or the slides; sources remain in
+  `DATA_SOURCES.md`.
+- No reported number, table, figure or claim changed.
+
+## v1.1.4 (2026-12-04)
+
+- Slides state the predictor lags precisely: two months before the forecast date, three for the ONI, dated by
+  reference month on final data; the fourteen months at h = 12 are a calendar distance, not real-time
+  availability.
+- `DATA_SOURCES.md` states that the retrieval date and vintage of the FRED and NOAA copies are not recorded,
+  identifies those copies by their content, and no longer cites the INE boundaries under the state open-data
+  licence, whose application to that dataset is unverified.
+- No result changed: no reported number, table or figure was modified.
+
+## v1.1.3 (2026-12-04)
+
+- Working Paper and slides distinguish the month to which each predictor is dated from the date on which it
+  was released: the evaluation is retrospective on final data and does not establish real-time availability.
+- Sources are attributed correctly in the text: CPI series from the BCP statistical annex, the exchange rate
+  from the BCP quotations workbook, world food prices from the IMF index via FRED and the ONI from NOAA.
+- The tail-logit coverage states its denominator: origins with the three recalibrated (60-month window)
+  quantiles and an observed outcome.
+- The rolling-window h = 12 interval is read as admitting improvements of about a fifth of the baseline's mean
+  WIS instead of "small" ones (one new macro in `paper/numbers.tex`, derived from `ROB_R1_GRILLA.csv`; no
+  existing macro changed).
+- `DATA_SOURCES.md` adds an extraction record of the central macroeconomic series (file, sheet, label,
+  transformation) and no longer treats the state open-data licence as applicable to the MAG- and INE-derived
+  aggregates, whose terms remain unverified.
+- No result changed: no reported number, table or figure was modified.
+
+## v1.1.2 (2026-12-04)
+
+- Working Paper, slides and README describe the exercise as a retrospective (pseudo out-of-sample) evaluation
+  on final, revised data, not a real-time evaluation. A new paragraph in the data section states what is and
+  is not available at each origin (revised, centered ONI; final climate products; a single recent edition of
+  the statistical annex without observation-level release dates; the 1991–2020 SPEI normal against the
+  1991–2008 sensitivity).
+- The headline WIS discussion adds the rolling-window h = 12 difference of ENSO+climate without recalibration
+  and its 95% HAC interval, and states which improvements that interval cannot rule out (three new macros in
+  `paper/numbers.tex`, read from `results/tables/ROB_R1_GRILLA.csv`; no existing macro changed).
+- E01: the common tail completion is described exactly (a common factor that multiplies each model's own
+  inter-quantile distances), not as a common tail length; the tail-logit section reports the logit's issuance
+  coverage by window next to the climate ranking.
+- Data section, slides, README and `DATA_SOURCES.md` state that all CPI series are for the Asunción
+  metropolitan area (base December 2017) and that the climate aggregates are national.
+- `DATA_SOURCES.md` marks the MAG and INE redistribution terms as not verified; the README states that the
+  independent replication was done outside the repository and that its record is not distributed with it.
+- `data/derived/00_admision_series.csv` keeps only its publisher-facing columns (31 of 133; no script reads
+  the removed ones) and internal run labels were dropped from `data/derived/MANIFEST.csv` (SHA-256 updated).
+- `code/robustness/spei_prior_normal.R`: in the bounded SPEI6 sensitivity, the out-of-support month is now
+  bounded with values observed before the first forecast origin instead of the whole series; the bound is the
+  same month, so every output is byte-identical.
+- No result changed: no reported number, table or figure was modified.
+
+## v1.1.1 (2026-12-03)
+
+- Cleaned the climate-input construction scripts (`code/climate_inputs/`): internal folder paths and notes
+  replaced by paths relative to the repository and documented environment variables (`CLIMA_ACQ_DIR`,
+  `CLIMA_ACQ_NEW_DIR`, `CLIMA_OUT_DIR`); the root check now looks for `run_all.sh`. These scripts are not run
+  by `run_all.sh`.
+- Shorter README: three main findings, a short "Detailed results" section and a one-sentence note on the
+  use of AI tools.
+- Removed the note on the use of AI tools from the PDFs (the README keeps one sentence) and renamed an internal
+  batch label in the `archivo_origen` column of `data/derived/clima_era5land.csv` (SHA-256 updated in the manifest).
+- No result changed: no number or table was modified; the PDFs differ only by the removed paragraph.
+
+## v1.1.0 (2026-11-30)
+
+- Added: comparison of the direct ridge-logit probabilities of the E01 tail event (already estimated in
+  v1.0.0 but not compared) with the identified Brier bounds left by the three quantiles and with their
+  piecewise-linear completions, under a specification fixed before any score was computed: verdicts by
+  pre-written rules, climate terms within the logit, raw/recalibrated designs, a decomposition by episode and
+  reliability at h = 12 (`code/logit_vs_cdf12.py`, `code/collect_v11.py`, `results/tables/V11_*`).
+- Working Paper: new section on direct tail probabilities, one sentence each in the abstract, limits and conclusion,
+  and a row in the appendix; slides: one main slide and one backup slide.
+- The raw/recalibrated designs are compared on identical origins (those where the recalibrated logit
+  exists); full-sample rows of the raw-logit designs are kept for continuity (`muestra` column of
+  `V11_RECALIBRACION.csv`). The specification and reading rules were fixed before any score was computed;
+  that order is documented in the author's notes, which are not part of this repository, and the rules are
+  stated in `code/logit_vs_cdf12.py`. On those origins the verdict is the same in the three designs in 11 of
+  12 model–horizon cells in each window; both exceptions are at h = 12 (34 origins, one event): in the
+  expanding window the inherited design (raw logit against cal60 quantiles) changes it, in the rolling
+  window the inherited and the recalibrated designs do.
+- `code/check_outputs.py` now requires `results/tables/MANIFEST_V11.csv` and exactly one row for each of the
+  ten v1.1.0 outputs (missing, unexpected or duplicated rows fail).
+- No result of v1.0.0 changed: `results/tables/MANIFEST.csv` is identical and `code/check_outputs.py`
+  returns PASS on a full regeneration. The new tables are listed in `results/tables/MANIFEST_V11.csv` and
+  checked by `run_all.sh`.
+
+## v1.0.0 (2026-11-29)
+
+First public release.
+
+- Port of a research project (climate information and inflation density forecasts in Paraguay) to a
+  self-contained repository that runs from public derived inputs with SHA-256 checksums
+  (`data/derived/MANIFEST.csv`), without the article-level CPI weights or restricted survey microdata.
+- Byte-for-byte parity of the panel, quantile forecasts, cal60 recalibration, E01 bounds, E02 WIS
+  decomposition and local-projection curves against the archived run (`results/PARITY.json`, recorded on
+  2026-11-28, before the Cuadro 49 withdrawal below; panel parity holds for every column except the six
+  withdrawn ones).
+- Withdrawn before release: the five world-price series of the BCP's Cuadro 49 (Chicago grains and beef,
+  Brent), which carry no source note in the workbook. They fed no reported number; the panel loses six
+  columns and every result table is unchanged (`DATA_SOURCES.md` §1).
+- Additional robustness blocks: full grids with Holm families (R1), HLN and fixed-b EWC inference (R2),
+  parsimonious climate models (R3), E01 under a common completion rule (R4), lag-augmented local projections
+  with EHW standard errors and further sample variants (R5).
+- `run_all.sh`: regeneration from `data/derived/` with a SHA-256 check of every output listed in the
+  manifests against the versioned file (`code/check_outputs.py`; CSV byte identical, JSON run records after a
+  documented normalisation of run times, run folder names and the interpreter build string).
+- `paper/build.sh` builds the working paper and the slides from the versioned `results/tables/` alone, so it works
+  from a clean clone.
+- Working Paper (English) and Beamer slides, with every number generated from `results/tables/`.
