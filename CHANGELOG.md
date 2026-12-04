@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.1.7 (2026-12-04)
+
+- Note only: references start on a new page and the appendix starts on the
+  page after them; no text, number, table, figure or claim changed.
+
 ## v1.1.6 (2026-12-04)
 
 - Presentation only: the abstract opens with the question of whether climate shocks raise the risk of high
