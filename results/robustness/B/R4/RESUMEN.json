@@ -1,0 +1,33 @@
+{
+  "paridad": "PASS",
+  "fecha_utc": "2026-11-29T13:18:31.595570+00:00",
+  "regla_lectura_h12_toda": {
+    "enso-base": {
+      "F": "excluye_cero_base_gana",
+      "T": "excluye_cero_base_gana",
+      "F_global": "excluye_cero_base_gana",
+      "T_global": "excluye_cero_base_gana"
+    },
+    "clima-base": {
+      "F": "excluye_cero_base_gana",
+      "T": "excluye_cero_base_gana",
+      "F_global": "excluye_cero_base_gana",
+      "T_global": "excluye_cero_base_gana"
+    }
+  },
+  "familias": {
+    "F": "factor de cola comun en {0,0.25,...,3} (familia interp de cotas_cuantiles), interior lineal",
+    "T": "posicion comun theta en {0,0.1,...,1}: fraccion de la masa del tramo que contiene el umbral situada debajo de el (cualquier tramo, incl. colas)"
+  },
+  "envolventes": {
+    "global": "un parametro comun para toda la muestra; min/max sobre la grilla de la media",
+    "origen": "parametro comun a ambos modelos pero elegido adversamente en cada origen (h,t); media de min/max"
+  },
+  "descomposicion": "amplitud original = media(W_modelo+W_base); se reparte exactamente segun el tramo (cola o interior) donde cae el umbral en cada pronostico",
+  "insumos": {
+    "results/_runs/p1verif_20261128T2231/ta/calibration12/CUANTILES_RECALIBRADOS.csv": "5e21c229337690d4ad3cd185f7de6f1963b2126ac8b20a18ca1d1a8d1ebc0ffb",
+    "results/_runs/p1verif_20261128T2231/r/resultados/panel_mensual.csv": "ceb143e9bd09cf837d7a5624e4b8e607682ab93da5bff7725ed357de059a1ca6",
+    "results/_runs/p1verif_20261128T2231/ta/E01/COMPARACIONES.csv": "025f170f2c3ca512fea6cf6118b1496fed9e7ee72b2eb55e6c9a05a126020fed",
+    "results/tables/E01_COMPARACIONES.csv": "025f170f2c3ca512fea6cf6118b1496fed9e7ee72b2eb55e6c9a05a126020fed"
+  }
+}

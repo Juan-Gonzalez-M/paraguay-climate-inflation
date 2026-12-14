@@ -1,0 +1,23 @@
+{
+  "proyecto": "12",
+  "fecha_utc": "2026-11-29T01:32:18.762785+00:00",
+  "checks": {
+    "max_error_WIS": 3.552713678800501e-15,
+    "tripletas": 14304,
+    "empates_cuantiles": 0,
+    "umbral_igual_cuantil": 0,
+    "probabilidades_heredadas": 21456,
+    "max_error_probabilidad": 1.1102230246251565e-16,
+    "filas_mensuales": 7152,
+    "filas_rechazadas_soporte": 0,
+    "contrastes": 144
+  },
+  "expected": {
+    "todos": 1
+  },
+  "maxrss_bytes": 226902016,
+  "python": "3.9.6 (default, Apr 17 2026, 18:15:52) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "lectura": "cotas de compatibilidad, no intervalos de confianza ni probabilidades verdaderas; cuantiles fijos y posiblemente mal calibrados"
+}

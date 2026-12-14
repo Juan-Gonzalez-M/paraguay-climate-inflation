@@ -1,0 +1,15 @@
+referencia,columna,filas,max_abs,tolerancia,estado
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,beta_sequia,273,2.220446049250313e-16,1e-10,PASS
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,se,273,4.440892098500626e-16,1e-10,PASS
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,inferior,273,2.220446049250313e-16,1e-10,PASS
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,superior,273,4.440892098500626e-16,1e-10,PASS
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,supt_inferior,273,4.440892098500626e-16,1e-10,PASS
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,supt_superior,273,1.7763568394002505e-15,1e-10,PASS
+results/_runs/p1verif_20261128T2231/ta/curves12/CURVAS.csv,supt_crit,273,4.440892098500626e-16,1e-10,PASS
+results/tables/LP_CURVAS.csv,beta_sequia,273,2.220446049250313e-16,1e-10,PASS
+results/tables/LP_CURVAS.csv,se,273,4.440892098500626e-16,1e-10,PASS
+results/tables/LP_CURVAS.csv,inferior,273,2.220446049250313e-16,1e-10,PASS
+results/tables/LP_CURVAS.csv,superior,273,4.440892098500626e-16,1e-10,PASS
+results/tables/LP_CURVAS.csv,supt_inferior,273,4.440892098500626e-16,1e-10,PASS
+results/tables/LP_CURVAS.csv,supt_superior,273,1.7763568394002505e-15,1e-10,PASS
+results/tables/LP_CURVAS.csv,supt_crit,273,4.440892098500626e-16,1e-10,PASS

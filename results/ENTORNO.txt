@@ -1,0 +1,10 @@
+Entorno de la corrida de paridad (2026-11-28 22:27 -03)
+Python 3.9.6
+numpy 2.0.2
+pandas 2.3.3
+scipy 1.13.1
+R version 4.5.1 (2025-06-13) 
+quantreg 6.1 
+BLAS/threads: OPENBLAS/OMP/VECLIB/MKL_NUM_THREADS=1 (run_parity.sh)
+Darwin arm64
+Entorno original (expediente): Python 3.9.6, numpy 2.0.2, pandas 2.3.3, scipy 1.13.1; R 4.5.1, quantreg 6.1

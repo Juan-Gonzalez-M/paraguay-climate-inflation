@@ -1,0 +1,2069 @@
+{
+  "version": "v1.1.0",
+  "especificacion": "notas del autor fuera del repositorio (notas_p12/v11_spec.md, secciones 1-9 + cambios tras la revision de diseno); reglas de lectura codificadas en code/logit_vs_cdf12.py",
+  "evento": "inflacion interanual headline en t+h > umbral_origen_pp (meta vigente en el origen + 2 pp)",
+  "numeros_centrales_s7": {
+    "ventana": "expansiva",
+    "h": 12,
+    "n": 138,
+    "eventos": 19,
+    "rachas": 1,
+    "brier_logit_base_lambda1": 0.24058756654394026,
+    "brier_logit_enso_clima_lambda1": 0.30338790396522103,
+    "brier_cota_inferior_cuantiles_cal60_base": 0.11173913043478259,
+    "brier_cota_superior_cuantiles_cal60_base": 0.24753623188405793,
+    "tolerancia_replica": "1e-6 dados los pronosticos publicados; 1e-4 si se reestiman los logits"
+  },
+  "muestra_comun": {
+    "expansiva": {
+      "1": {
+        "n": 160,
+        "eventos": 20,
+        "rachas": 2
+      },
+      "3": {
+        "n": 156,
+        "eventos": 20,
+        "rachas": 2
+      },
+      "6": {
+        "n": 150,
+        "eventos": 20,
+        "rachas": 2
+      },
+      "12": {
+        "n": 138,
+        "eventos": 19,
+        "rachas": 1
+      }
+    },
+    "ultimos120": {
+      "1": {
+        "n": 155,
+        "eventos": 15,
+        "rachas": 3
+      },
+      "3": {
+        "n": 151,
+        "eventos": 15,
+        "rachas": 3
+      },
+      "6": {
+        "n": 145,
+        "eventos": 15,
+        "rachas": 3
+      },
+      "12": {
+        "n": 133,
+        "eventos": 14,
+        "rachas": 2
+      }
+    }
+  },
+  "reglas_de_lectura": {
+    "logit_vs_envolvente": {
+      "expansiva": {
+        "1": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3522088196638965
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.30514189152522686
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3965863289571757
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 1,
+            "texto_k": "1 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.25914428794282596
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.23223599505924514
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.2692446256375875
+          },
+          "principal": "cal60_base"
+        },
+        "3": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.40714926003145396
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.30946426268207944
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3041711297302482
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.2856506911163926
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.24000245081533667
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.20526377768362847
+          },
+          "principal": "cal60_base"
+        },
+        "6": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.5027998421266044
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.4410954792026518
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3707075549059385
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.35301458739811253
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.2996191878965178
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3194137012954256
+          },
+          "principal": "cal60_base"
+        },
+        "12": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.9488305327141815
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.8893940901006637
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 0,
+            "texto_k": "0 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.8755850070858966
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.4110877906365523
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.37391171195379397
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.4059424762000448
+          },
+          "principal": "cal60_base"
+        }
+      },
+      "ultimos120": {
+        "1": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.1428650100005102
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.07835116346139331
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.1315259326445978
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.17596161144590108
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.07751007573668307
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.04256192261915008
+          },
+          "principal": "cal60_base"
+        },
+        "3": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.23902183052438586
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.07303878083186875
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.10189295472716896
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.15242098749250416
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.046554174569922245
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.06562695014519504
+          },
+          "principal": "cal60_base"
+        },
+        "6": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.45581345214172514
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.14880883686621538
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.16875726120555126
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3174822428662402
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.13178385175610316
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.16794399999421938
+          },
+          "principal": "cal60_base"
+        },
+        "12": {
+          "cal60_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3870928983759122
+          },
+          "cal60_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.4420978977537219
+          },
+          "cal60_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.40757398532427797
+          },
+          "sin_cal_base": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.2680737627504381
+          },
+          "sin_cal_enso": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3716437256398709
+          },
+          "sin_cal_enso_clima": {
+            "veredicto": "indeterminado",
+            "texto": "indeterminado con tres cuantiles",
+            "domina": false,
+            "queda_dominado": false,
+            "indeterminado": true,
+            "k_de_3": 3,
+            "texto_k": "3 de 3 dentro de la familia lineal por tramos",
+            "posicion_relativa": 0.3509782544884931
+          },
+          "principal": "cal60_base"
+        }
+      }
+    },
+    "clima_en_logit": {
+      "expansiva": {
+        "enso_clima": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "lectura": "descripcion de un mismo episodio, no cuatro confirmaciones; leer con V11_EPISODIO"
+        },
+        "enso": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "lectura": "descripcion de un mismo episodio, no cuatro confirmaciones; leer con V11_EPISODIO"
+        }
+      },
+      "ultimos120": {
+        "enso_clima": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "lectura": "descripcion de un mismo episodio, no cuatro confirmaciones; leer con V11_EPISODIO"
+        },
+        "enso": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "lectura": "descripcion de un mismo episodio, no cuatro confirmaciones; leer con V11_EPISODIO"
+        }
+      }
+    },
+    "clima_en_cdf": {
+      "expansiva": {
+        "enso_clima": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "por_factor": {
+            "f0": false,
+            "f1": false,
+            "f2": false
+          },
+          "lectura": "regla aplicada dentro de la familia CDF cal60; no se atribuye ventaja climatica entre familias"
+        },
+        "enso": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "por_factor": {
+            "f0": false,
+            "f1": false,
+            "f2": false
+          },
+          "lectura": "regla aplicada dentro de la familia CDF cal60; no se atribuye ventaja climatica entre familias"
+        }
+      },
+      "ultimos120": {
+        "enso_clima": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "por_factor": {
+            "f0": false,
+            "f1": false,
+            "f2": false
+          },
+          "lectura": "regla aplicada dentro de la familia CDF cal60; no se atribuye ventaja climatica entre familias"
+        },
+        "enso": {
+          "mejora": false,
+          "texto": "sin evidencia de mejora",
+          "por_factor": {
+            "f0": false,
+            "f1": false,
+            "f2": false
+          },
+          "lectura": "regla aplicada dentro de la familia CDF cal60; no se atribuye ventaja climatica entre familias"
+        }
+      }
+    },
+    "frecuencia": {
+      "expansiva": {
+        "horizontes_logit_base_mejora_frecuencia": 4,
+        "logit_base_no_mejora_en_mayoria": false,
+        "texto": "el logit base mejora a la frecuencia historica en Brier en 4 de 4 horizontes"
+      },
+      "ultimos120": {
+        "horizontes_logit_base_mejora_frecuencia": 4,
+        "logit_base_no_mejora_en_mayoria": false,
+        "texto": "el logit base mejora a la frecuencia historica en Brier en 4 de 4 horizontes"
+      }
+    },
+    "episodio": {
+      "expansiva": {
+        "1": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.2228658160536081,
+            "diferencial_sin_racha_anticipacion": 0.23861545593472347,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.005458392709493477,
+            "diferencial_sin_racha_anticipacion": 0.005741902472449455,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.010074070954286127,
+            "diferencial_sin_racha_anticipacion": 0.008005781635785136,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.013850813927692907,
+            "diferencial_sin_racha_anticipacion": -0.022492864787552608,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.013818299589979982,
+            "diferencial_sin_racha_anticipacion": -0.022476501172653308,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.014256143933784684,
+            "diferencial_sin_racha_anticipacion": -0.022520280659315228,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.0007283142039108927,
+            "diferencial_sin_racha_anticipacion": -0.005227567682283603,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.01422881952344597,
+            "diferencial_sin_racha_anticipacion": 0.018152431321183684,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.013089985386069087,
+            "diferencial_sin_racha_anticipacion": 0.017248933490369704,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.013289851052444578,
+            "diferencial_sin_racha_anticipacion": 0.017464664439577518,
+            "eventos_fuera": 1
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.5174884487161588,
+            "diferencial_sin_racha_anticipacion": 0.5508608843081768,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.006856353908392442,
+            "diferencial_sin_racha_anticipacion": 0.005359773681939041,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.014359501820645043,
+            "diferencial_sin_racha_anticipacion": 0.006604351730355071,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.05605094329178928,
+            "diferencial_sin_racha_anticipacion": -0.09127408452947669,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.05788910617186751,
+            "diferencial_sin_racha_anticipacion": -0.09397166718999259,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.06545684867557881,
+            "diferencial_sin_racha_anticipacion": -0.09398721736727417,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.02882357316115357,
+            "diferencial_sin_racha_anticipacion": -0.044291475436278496,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.044050078776305304,
+            "diferencial_sin_racha_anticipacion": 0.05887640114631711,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.029065533010713927,
+            "diferencial_sin_racha_anticipacion": 0.049680191753714104,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03448756486599737,
+            "diferencial_sin_racha_anticipacion": 0.05208719807501043,
+            "eventos_fuera": 1
+          }
+        },
+        "3": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.19165448407440897,
+            "diferencial_sin_racha_anticipacion": 0.20645700015549176,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0162513891773076,
+            "diferencial_sin_racha_anticipacion": 0.020042123804254606,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.018030104127211875,
+            "diferencial_sin_racha_anticipacion": 0.019622089876745897,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.023238914580577575,
+            "diferencial_sin_racha_anticipacion": -0.04623538453729561,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.024648817069536696,
+            "diferencial_sin_racha_anticipacion": -0.04559238447236844,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.024453766051538713,
+            "diferencial_sin_racha_anticipacion": -0.045107924599586215,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0315334155299519,
+            "diferencial_sin_racha_anticipacion": 0.022908310385460887,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.054527137290259806,
+            "diferencial_sin_racha_anticipacion": 0.06895038183933416,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.056182232599488596,
+            "diferencial_sin_racha_anticipacion": 0.06850069485782934,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.05621217622705609,
+            "diferencial_sin_racha_anticipacion": 0.06822430414066924,
+            "eventos_fuera": 1
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.43070375439858166,
+            "diferencial_sin_racha_anticipacion": 0.4604212746223694,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03586899608494845,
+            "diferencial_sin_racha_anticipacion": 0.04448035513820568,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03639642735882743,
+            "diferencial_sin_racha_anticipacion": 0.03809044649629373,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.06931240086996575,
+            "diferencial_sin_racha_anticipacion": -0.16915117816385827,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.08882966680732737,
+            "diferencial_sin_racha_anticipacion": -0.16118711344796924,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.0856589965799442,
+            "diferencial_sin_racha_anticipacion": -0.15562463912914123,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.12131841259651932,
+            "diferencial_sin_racha_anticipacion": 0.06912814888123639,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.18732716746379086,
+            "diferencial_sin_racha_anticipacion": 0.23558102212819423,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.2101480794038467,
+            "diferencial_sin_racha_anticipacion": 0.23031526232920568,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.20932459298739664,
+            "diferencial_sin_racha_anticipacion": 0.22695916175840097,
+            "eventos_fuera": 1
+          }
+        },
+        "6": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.13050779164061174,
+            "diferencial_sin_racha_anticipacion": 0.146495512010315,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.035112286432307946,
+            "diferencial_sin_racha_anticipacion": 0.04561971589746152,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03356118277796353,
+            "diferencial_sin_racha_anticipacion": 0.04064171718497068,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.01525877065296091,
+            "diferencial_sin_racha_anticipacion": -0.06303950531290935,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.01504022929199774,
+            "diferencial_sin_racha_anticipacion": -0.06276403300917426,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.01479349153987343,
+            "diferencial_sin_racha_anticipacion": -0.06245301903590831,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03672066976378716,
+            "diferencial_sin_racha_anticipacion": 0.013671853646720081,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.052673183940520306,
+            "diferencial_sin_racha_anticipacion": 0.07762487011391629,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.05176089905578491,
+            "diferencial_sin_racha_anticipacion": 0.07643588665589435,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.05121796348094954,
+            "diferencial_sin_racha_anticipacion": 0.07607270976580478,
+            "eventos_fuera": 1
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.2736956309969523,
+            "diferencial_sin_racha_anticipacion": 0.3092876246243571,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.08499306877228474,
+            "diferencial_sin_racha_anticipacion": 0.11130265275410114,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.08134987855862615,
+            "diferencial_sin_racha_anticipacion": 0.10045694878392884,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.02344169547494488,
+            "diferencial_sin_racha_anticipacion": -0.18787528560649228,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.026223521304600796,
+            "diferencial_sin_racha_anticipacion": -0.1843687824598672,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.029421194918974033,
+            "diferencial_sin_racha_anticipacion": -0.1803381014333463,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.22088344778341915,
+            "diferencial_sin_racha_anticipacion": 0.1046507636536562,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.20780566154607147,
+            "diferencial_sin_racha_anticipacion": 0.3062148245574747,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.19465992647881833,
+            "diferencial_sin_racha_anticipacion": 0.2890195461135235,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.1870435832252668,
+            "diferencial_sin_racha_anticipacion": 0.2857199682410147,
+            "eventos_fuera": 1
+          }
+        },
+        "12": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.028770370326069706,
+            "diferencial_sin_racha_anticipacion": 0.04669393566455474,
+            "eventos_fuera": 0
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.05982649492309697,
+            "diferencial_sin_racha_anticipacion": 0.07477607390695418,
+            "eventos_fuera": 0
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.06280033742128076,
+            "diferencial_sin_racha_anticipacion": 0.07912619461137671,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.06514668241781954,
+            "diferencial_sin_racha_anticipacion": -0.17339019511884446,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.06522605960679034,
+            "diferencial_sin_racha_anticipacion": -0.17296225915160685,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.06706631989352776,
+            "diferencial_sin_racha_anticipacion": -0.17267729795063572,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": -0.02333881512988719,
+            "diferencial_sin_racha_anticipacion": -0.11737112761590143,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.043904327181715844,
+            "diferencial_sin_racha_anticipacion": 0.05571594985973203,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.04188724447690315,
+            "diferencial_sin_racha_anticipacion": 0.05559113153570541,
+            "eventos_fuera": 0
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.04303394980660637,
+            "diferencial_sin_racha_anticipacion": 0.0555353275417872,
+            "eventos_fuera": 0
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.056269222749128905,
+            "diferencial_sin_racha_anticipacion": 0.09420634075678819,
+            "eventos_fuera": 0
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.1474326056521905,
+            "diferencial_sin_racha_anticipacion": 0.1842825907658816,
+            "eventos_fuera": 0
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.15731560267531405,
+            "diferencial_sin_racha_anticipacion": 0.19830523426286886,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.09315007750905088,
+            "diferencial_sin_racha_anticipacion": -0.4457397721392041,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.08959517615278972,
+            "diferencial_sin_racha_anticipacion": -0.44044327947134915,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.06125421478208686,
+            "diferencial_sin_racha_anticipacion": -0.4371581868295503,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.17260855999148744,
+            "diferencial_sin_racha_anticipacion": -0.2917240062634502,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10705116918892527,
+            "diferencial_sin_racha_anticipacion": 0.1500869667778569,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0830133838386978,
+            "diferencial_sin_racha_anticipacion": 0.14871927320789902,
+            "eventos_fuera": 0
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10076066042748186,
+            "diferencial_sin_racha_anticipacion": 0.14780650974460227,
+            "eventos_fuera": 0
+          }
+        }
+      },
+      "ultimos120": {
+        "1": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10099180068214329,
+            "diferencial_sin_racha_anticipacion": 0.046245747473768355,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.0039551577985693885,
+            "diferencial_sin_racha_anticipacion": -0.000203405252060568,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.004173013782911422,
+            "diferencial_sin_racha_anticipacion": 0.001839080359868242,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.011768299945800646,
+            "diferencial_sin_racha_anticipacion": 0.011322141339882692,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.011874353565410087,
+            "diferencial_sin_racha_anticipacion": 0.011360547596127658,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.011591180175923557,
+            "diferencial_sin_racha_anticipacion": 0.010941447451405874,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.02537843301569587,
+            "diferencial_sin_racha_anticipacion": 0.024950069011883402,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.013226390116538114,
+            "diferencial_sin_racha_anticipacion": 0.013179543725967148,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.01350407945028579,
+            "diferencial_sin_racha_anticipacion": 0.013589521415755739,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.014121184239316652,
+            "diferencial_sin_racha_anticipacion": 0.014454342329042528,
+            "eventos_fuera": 1
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.3068506341276901,
+            "diferencial_sin_racha_anticipacion": 0.1707767662918467,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.003277442089960094,
+            "diferencial_sin_racha_anticipacion": -0.009960750575805057,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.00743281190854351,
+            "diferencial_sin_racha_anticipacion": 0.0015374128370293804,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.047600953766337356,
+            "diferencial_sin_racha_anticipacion": 0.052043408760764485,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.04936603786225334,
+            "diferencial_sin_racha_anticipacion": 0.053094123250793594,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.04317495012893192,
+            "diferencial_sin_racha_anticipacion": 0.04456043787409262,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.06672081168999838,
+            "diferencial_sin_racha_anticipacion": 0.06834616166547985,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.014107661381591948,
+            "diferencial_sin_racha_anticipacion": 0.010519432127590333,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.01735477382774506,
+            "diferencial_sin_racha_anticipacion": 0.015252038414686241,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.02865525639698539,
+            "diferencial_sin_racha_anticipacion": 0.028997524072470107,
+            "eventos_fuera": 1
+          }
+        },
+        "3": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.07440146658678921,
+            "diferencial_sin_racha_anticipacion": 0.02967349073019058,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.007562842985431042,
+            "diferencial_sin_racha_anticipacion": -0.0009082811825144534,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.009937830063161342,
+            "diferencial_sin_racha_anticipacion": 0.002843680832375989,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.009664164229887421,
+            "diferencial_sin_racha_anticipacion": 0.007549175395489047,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.009267377725532835,
+            "diferencial_sin_racha_anticipacion": 0.00786996089446898,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.009303895777615371,
+            "diferencial_sin_racha_anticipacion": 0.008192834665946554,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.042742563343101614,
+            "diferencial_sin_racha_anticipacion": 0.04046592321238199,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03288752314467201,
+            "diferencial_sin_racha_anticipacion": 0.03269385006128684,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03347518561756877,
+            "diferencial_sin_racha_anticipacion": 0.03259596231791301,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03299191831712782,
+            "diferencial_sin_racha_anticipacion": 0.032016538989264855,
+            "eventos_fuera": 1
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.21975331316809288,
+            "diferencial_sin_racha_anticipacion": 0.1234718257781055,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.0033150251442244077,
+            "diferencial_sin_racha_anticipacion": -0.011803430584940195,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.01937732772337455,
+            "diferencial_sin_racha_anticipacion": 0.0097442870925367,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.044833762806721994,
+            "diferencial_sin_racha_anticipacion": 0.03226063595261601,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03730656593132164,
+            "diferencial_sin_racha_anticipacion": 0.036226468332468606,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.03918677177424762,
+            "diferencial_sin_racha_anticipacion": 0.04039226037609167,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.14950537480591297,
+            "diferencial_sin_racha_anticipacion": 0.12915029030973335,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10407839883686565,
+            "diferencial_sin_racha_anticipacion": 0.09624583453535807,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.11219880887459135,
+            "diferencial_sin_racha_anticipacion": 0.09292382197726476,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10257791567944388,
+            "diferencial_sin_racha_anticipacion": 0.08438736518893022,
+            "eventos_fuera": 1
+          }
+        },
+        "6": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.01494656134789768,
+            "diferencial_sin_racha_anticipacion": 0.025234165759447494,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": -0.014862732177095548,
+            "diferencial_sin_racha_anticipacion": 0.018199940683682813,
+            "eventos_fuera": 1
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": -0.008248500445564213,
+            "diferencial_sin_racha_anticipacion": 0.01928315951223468,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.001761062943505817,
+            "diferencial_sin_racha_anticipacion": 0.01956837951781523,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0015352295744342672,
+            "diferencial_sin_racha_anticipacion": 0.019235645776316868,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0007753582860122892,
+            "diferencial_sin_racha_anticipacion": 0.01905548714802418,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.04331133616947335,
+            "diferencial_sin_racha_anticipacion": 0.06565231073144613,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.042345936242018295,
+            "diferencial_sin_racha_anticipacion": 0.046776776628631986,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.04177610659503908,
+            "diferencial_sin_racha_anticipacion": 0.04641666495512927,
+            "eventos_fuera": 1
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0409481214059151,
+            "diferencial_sin_racha_anticipacion": 0.046810021089248345,
+            "eventos_fuera": 1
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": -0.007794121565332399,
+            "diferencial_sin_racha_anticipacion": 0.08934945015019921,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": -0.08905000240726355,
+            "diferencial_sin_racha_anticipacion": 0.06433736767836977,
+            "eventos_fuera": 1
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": -0.036197818616291094,
+            "diferencial_sin_racha_anticipacion": 0.08083223519478035,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.005922002749608377,
+            "diferencial_sin_racha_anticipacion": 0.030907995398761882,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0001064574895092573,
+            "diferencial_sin_racha_anticipacion": 0.02340639750350977,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": -0.011005244477762919,
+            "diferencial_sin_racha_anticipacion": 0.022496077710728337,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.11492806730152194,
+            "diferencial_sin_racha_anticipacion": 0.15495714650849923,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.12041134050146611,
+            "diferencial_sin_racha_anticipacion": 0.13431356476074538,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.1148216098120127,
+            "diferencial_sin_racha_anticipacion": 0.13155074900498942,
+            "eventos_fuera": 1
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.09867149590466946,
+            "diferencial_sin_racha_anticipacion": 0.13571547244819399,
+            "eventos_fuera": 1
+          }
+        },
+        "12": {
+          "brier:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.021668304496631055,
+            "diferencial_sin_racha_anticipacion": 0.0008516791626664396,
+            "eventos_fuera": 2
+          },
+          "brier:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10214341609593253,
+            "diferencial_sin_racha_anticipacion": 0.12324343527551232,
+            "eventos_fuera": 2
+          },
+          "brier:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10132419494091503,
+            "diferencial_sin_racha_anticipacion": 0.1275216864701797,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.018334810466057047,
+            "diferencial_sin_racha_anticipacion": -0.02159830482826711,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.017291925259364557,
+            "diferencial_sin_racha_anticipacion": -0.021406215877301328,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.016261088673945833,
+            "diferencial_sin_racha_anticipacion": -0.021245444783320397,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.10885073209631041,
+            "diferencial_sin_racha_anticipacion": 0.08776803661543225,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.09177982562970434,
+            "diferencial_sin_racha_anticipacion": 0.10918348196724584,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.09155880683694584,
+            "diferencial_sin_racha_anticipacion": 0.10917425249273359,
+            "eventos_fuera": 2
+          },
+          "brier:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.0902976927370032,
+            "diferencial_sin_racha_anticipacion": 0.10828676583697168,
+            "eventos_fuera": 2
+          },
+          "log_001:frecuencia-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.054780102286091564,
+            "diferencial_sin_racha_anticipacion": -0.012083972461679119,
+            "eventos_fuera": 2
+          },
+          "log_001:logit_enso-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.41760274814611487,
+            "diferencial_sin_racha_anticipacion": 0.5115415271218977,
+            "eventos_fuera": 2
+          },
+          "log_001:logit_enso_clima-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.392640015042183,
+            "diferencial_sin_racha_anticipacion": 0.4947781160820462,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_base_f0-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.1577213001560177,
+            "diferencial_sin_racha_anticipacion": -0.1088743027579203,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_base_f1-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.13897931578819486,
+            "diferencial_sin_racha_anticipacion": -0.10680676644661322,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_base_f2-logit_base": {
+            "ranking_depende_del_episodio": true,
+            "texto": "el ranking depende del episodio",
+            "diferencial_total": 0.12625611171779913,
+            "diferencial_sin_racha_anticipacion": -0.10446964492329386,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_enso_clima_f1-logit_base": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.5495541084022583,
+            "diferencial_sin_racha_anticipacion": 0.3712575018561791,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_enso_clima_f0-cdf_cal60_base_f0": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.4132352423560679,
+            "diferencial_sin_racha_anticipacion": 0.47785414106205415,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_enso_clima_f1-cdf_cal60_base_f1": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.4105747926140633,
+            "diferencial_sin_racha_anticipacion": 0.47806426830279236,
+            "eventos_fuera": 2
+          },
+          "log_001:cdf_cal60_enso_clima_f2-cdf_cal60_base_f2": {
+            "ranking_depende_del_episodio": false,
+            "texto": "mismo signo sin racha+anticipacion",
+            "diferencial_total": 0.38821500995189845,
+            "diferencial_sin_racha_anticipacion": 0.4631183578714648,
+            "eventos_fuera": 2
+          }
+        }
+      }
+    },
+    "robustez_recalibracion": {
+      "expansiva": {
+        "1": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        },
+        "3": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        },
+        "6": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        },
+        "12": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": false,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "queda_dominado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "cambia con la recalibracion: heredado_logit_crudo_vs_cdf_cal60=queda_dominado, a_logit_crudo_vs_cdf_sin_cal=indeterminado, b_logit_recalibrado_vs_cdf_cal60=indeterminado"
+          }
+        }
+      },
+      "ultimos120": {
+        "1": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        },
+        "3": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        },
+        "6": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        },
+        "12": {
+          "base": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          },
+          "enso": {
+            "robusto": false,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "domina",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "domina"
+            },
+            "texto": "cambia con la recalibracion: heredado_logit_crudo_vs_cdf_cal60=domina, a_logit_crudo_vs_cdf_sin_cal=indeterminado, b_logit_recalibrado_vs_cdf_cal60=domina"
+          },
+          "enso_clima": {
+            "robusto": true,
+            "veredictos": {
+              "heredado_logit_crudo_vs_cdf_cal60": "indeterminado",
+              "a_logit_crudo_vs_cdf_sin_cal": "indeterminado",
+              "b_logit_recalibrado_vs_cdf_cal60": "indeterminado"
+            },
+            "texto": "ranking logit/cuantiles robusto a la recalibracion"
+          }
+        }
+      }
+    }
+  },
+  "advertencias": [
+    "pseudo fuera de muestra con el panel final; corte t-2 por mes, no por fecha de publicacion; sin vintages",
+    "evento con la convencion de meta de la v1.0.0, sin modificar",
+    "los contrastes CDF - logit base con completaciones ya existian en CONTRASTES_COLAS_ALTERNATIVAS (v1.0.0) sin reportarse",
+    "cotas puntuales condicionales en los cuantiles emitidos, no intervalos de confianza",
+    "p nominales sin correccion por multiplicidad; con eventos en esencialmente una racha ninguna p se lee como evidencia",
+    "ninguna afirmacion de calibracion operativa"
+  ],
+  "decisiones_de_implementacion": [
+    "rachas: meses calendario consecutivos (t y t+1) con evento=1 dentro de la muestra, como paper/make_numbers.py (Ev*Runs); el episodio principal y los bloques se definen con esa misma regla",
+    "anticipacion: los 12 origenes de la muestra (por orden, no por calendario) inmediatamente anteriores al primero del episodio; menos si no existen",
+    "etiqueta anidado/descriptivo: logit enso/enso_clima vs base, frecuencia vs logit base y CDF enso_clima vs CDF base, en ambas ventanas (lectura conservadora: los modelos estan anidados en las dos); CDF vs logit queda nominal",
+    "inferencia del log score solo con el recorte principal [0.01, 0.99]; el recorte [0.001, 0.999] solo en V11_METRICAS",
+    "regla de clima en la familia CDF: mejora solo si se cumple (Brier y log score menores en los cuatro horizontes) en las tres completaciones 0/1/2; se informa tambien por factor",
+    "regla de frecuencia: mayoria = al menos 3 de 4 horizontes; con 2 de 4 se dice que el logit base no mejora a la frecuencia en la mayoria",
+    "regla de episodio aplicada a cada diferencia pareada de V11_CONTRASTES (Brier y log score), no a la fila de envolvente CDF enso_clima - base, que no es una serie pareada unica",
+    "diseno (b) de recalibracion: exclusion por modelo de los origenes de la muestra comun sin intercepto_ridge1; la regla de robustez compara heredado, (a) y (b) en los mismos origenes, los de (b) (muestra=interseccion_b, cambio 3 de la spec: origenes identicos); heredado y (a) tambien se informan sobre la muestra comun completa (muestra=comun), fuera de la regla. Correccion de implementacion tras la pasada adversarial: el borrador comparaba (b) en su submuestra con los otros dos en la muestra completa",
+    "sensibilidad a lambda: Brier y log score de los nueve logits (3 modelos x 3 lambda) sobre su propia interseccion por h y ventana; no se aplica la regla de envolvente por lambda (seria una comparacion nueva)",
+    "confiabilidad: se tabulan todos los h y ambas ventanas, con columna principal = (h en {1,12} y expansiva)",
+    "paridad con CONTRASTES_COLAS_ALTERNATIVAS: solo diferenciales medios, muestra toda, h en {1,3,6,12} y modelos base/enso/enso_clima (los cargados aqui)",
+    "posicion relativa (B_logit - B_inf)/(B_sup - B_inf) solo cuando el veredicto es indeterminado; k de 3 se informa siempre",
+    "veredicto de envolvente con desigualdades estrictas; un empate con una cota es indeterminado",
+    "frecuencia_60 y frecuencia_120 (solo expansiva) como referencia sobre los origenes de la muestra comun donde existen, sin inferencia",
+    "persistencia: solo Brier, sin log score ni inferencia"
+  ],
+  "paridad": {
+    "chequeos": 36,
+    "FAIL": 0,
+    "veredicto": "PASS"
+  }
+}

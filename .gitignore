@@ -1,0 +1,24 @@
+results/_runs/
+.audit/
+__pycache__/
+*.pyc
+.Rhistory
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+results/robustness/A/spei_prior_acotado/_cal_input/
+# FRED copies (not redistributed) and the file rebuilt from them; see code/download_fred.py and code/restore_series.py
+data/fred/
+data/derived/series_mensual.csv
+results/robustness/A/spei_prior/panel/panel_mensual.csv
+results/robustness/A/spei_prior/panel_acotado/panel_mensual.csv

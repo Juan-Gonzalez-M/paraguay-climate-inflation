@@ -1,0 +1,37 @@
+chequeo,valor,tolerancia,resultado,detalle
+claves_unicas_panel_t,0,0,PASS,panel_mensual.csv
+claves_unicas_pronosticos_colas,0,0,PASS,resultado+h+ventana+t+modelo+lambda
+claves_unicas_intentos_colas,0,0,PASS,resultado+h+ventana+t+modelo+lambda
+claves_unicas_CUANTILES_RECALIBRADOS,0,0,PASS,resultado+h+ventana+t+modelo+metodo
+claves_unicas_PROBABILIDADES_RECALIBRADAS,0,0,PASS,h+ventana+t+modelo+metodo
+claves_unicas_INTENTOS_CALIBRACION_COLAS,0,0,PASS,h+ventana+t+modelo+metodo
+claves_unicas_PROBABILIDADES_ALTERNATIVAS,0,0,PASS,h+t+modelo+tail_factor
+claves_unicas_E01_COTAS_POR_MES,0,0,PASS,dominio+ponderacion+h+ventana+tipo+modelo+t
+brier_logit_vs_metricas_colas,5.273559366969494e-16,1e-12,PASS,264 celdas
+n_logit_vs_metricas_colas,0,0,PASS,celdas con n distinto o sin pareja
+brier_columna_vs_recalculado,1.4432899320127035e-15,1e-12,PASS,46056 pronosticos
+fin_resultado_t_mas_h_logit,0,0,PASS,
+umbral_logit_sin_panel,0,0,PASS,origenes sin umbral_origen_pp
+umbral_logit_vs_panel,0.0,0.0,PASS,umbral de pronosticos_colas vs umbral_origen_pp
+evento_unico_entre_modelos_logit,0,0,PASS,
+evento_igual_entre_ventanas,0,0,PASS,
+fin_resultado_t_mas_h_cuantiles,0,0,PASS,
+cuantiles_monotonos_cal60,0,0,PASS,
+cuantiles_monotonos_sin_cal,0,0,PASS,
+evento_logit_vs_cuantiles,0,0,PASS,3624 pares
+fin_resultado_t_mas_h_recalibradas,0,0,PASS,
+umbral_recalibradas_sin_panel,0,0,PASS,
+umbral_recalibradas_vs_panel,0.0,0.0,PASS,
+evento_logit_vs_recalibradas,0,0,PASS,822 pares
+recalibradas_sin_logit,0,0,PASS,filas intercepto_ridge1 sin logit lambda 1
+recalibradas_original_vs_logit,0.0,1e-12,PASS,columna original de PROBABILIDADES_RECALIBRADAS vs probabilidad de pronosticos_colas
+evento_logit_vs_probabilidades_alternativas,0,0,PASS,
+cdf_recalculada_vs_probabilidades_alternativas,1.1102230246251565e-16,1e-12,PASS,"22536 probabilidades, h 1-12, 4 modelos, factores 0/1/2"
+cdf_sin_pareja_en_cuantiles,0,0,PASS,
+cotas_por_origen_sin_pareja_E01,0,0,PASS,7152 origenes x modelo
+cotas_por_origen_vs_E01_COTAS_POR_MES,1.1102230246251565e-16,1e-10,PASS,7152 filas
+cotas_medias_sin_pareja_E01,0,0,PASS,48 celdas h x modelo
+cotas_medias_vs_E01_METRICAS,9.71445146547012e-17,1e-10,PASS,"48 celdas, todos los h"
+contrastes_medias_vs_CONTRASTES_COLAS_ALTERNATIVAS,1.0451708942760263e-16,1e-12,PASS,36 celdas (muestra toda; solo medias)
+hac12_port_vs_R_b_se_p,7.771561172376096e-16,1e-10,PASS,160 series (todas las de V11_CONTRASTES); estados distintos: 0
+hac12_port_vs_R_estados_distintos,0,0,PASS,

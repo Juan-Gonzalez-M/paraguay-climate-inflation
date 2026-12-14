@@ -1,0 +1,4 @@
+source_id,series,serie_in_series_mensual,file,sha256,observations,note
+fred_pfoodindexm,PFOODINDEXM,alimentos_indice_mundial,data/fred/PFOODINDEXM.csv,428483e37fe3337c4258f2ab654e0e498e621f49d2e23d4ea09ad3a5b85e3f43,415,"IMF Global price of Food index via FRED; 1992-01 to 2026-07; CSV layout observation_date,PFOODINDEXM"
+fred_pallfnfindexm,PALLFNFINDEXM,commodities_indice,data/fred/PALLFNFINDEXM.csv,5bb81e7db9d12e62936ff6e46662444d547fbdf02eb83283775e183a0c3273c9,415,"IMF Global Price Index of All Commodities via FRED; 1992-01 to 2026-07; CSV layout observation_date,PALLFNFINDEXM"
+series_mensual_full,,,data/derived/series_mensual.csv,1af641cb660a480f9a4089e7a9bc685e4ba176ac12f16b07697aa4019c6a545d,30477,"series_mensual_sin_fred.csv plus the two FRED series as the first 830 data rows; the file every script reads (generated, gitignored)"

@@ -1,0 +1,99 @@
+% pubnote.sty: common layout of the public research notes (copy per repository; no paths outside it).
+% Cover with title, author, affiliation, date, abstract, JEL codes, keywords and disclaimer; running head;
+% every float centred; small captions; booktabs tables. Uses only packages of a basic TeX distribution.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/pubnote}[2026/11/29 Common layout of the public notes]
+\RequirePackage[letterpaper,margin=1in,headheight=14pt,headsep=18pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{caption}
+\RequirePackage{fancyhdr}
+\RequirePackage{etoolbox}
+
+\definecolor{pubaccent}{RGB}{0,73,121}
+\definecolor{pubmuted}{RGB}{102,102,102}
+
+% Slightly more leading than the default for long lines at 11 pt.
+\linespread{1.06}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
+% Section headings: bold, accent colour, numbered.
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.6ex \@plus -0.8ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{pubaccent}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.0ex\@plus -0.6ex \@minus -.2ex}{0.8ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{pubaccent}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {1.4ex \@plus 0.6ex \@minus .2ex}{-1em}{\normalfont\normalsize\bfseries}}
+
+% Every float is centred, whatever its body says.
+\g@addto@macro\@floatboxreset\centering
+\captionsetup{font=small,labelfont={bf,color=pubaccent},labelsep=period,justification=justified,
+  singlelinecheck=true,margin=0.04\linewidth,skip=6pt}
+\captionsetup[table]{position=top}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{4pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\textfloatsep}{14pt plus 4pt minus 4pt}
+
+% Table notes: \tablenote{...} below a tabular, full width of the table block, footnotesize.
+\newcommand{\tablenote}[1]{\par\smallskip
+  \begin{minipage}{0.92\linewidth}\footnotesize\setlength{\parskip}{2pt}\noindent#1\end{minipage}}
+% threeparttable notes with [flushleft]: the first line starts flush with the table, without the
+% indent that the empty label of \item[] and its \labelsep leave; a non-empty label keeps a thin space.
+\AtEndPreamble{\@ifpackageloaded{threeparttable}{%
+  \def\TPT@opt@flushleft{%
+    \def\TPTnoteSettings{\labelsep\z@ \leftmargin\z@ \labelwidth\z@ \itemindent\z@ \listparindent\z@}%
+    \def\TPTnoteLabel##1{\if\relax\detokenize{##1}\relax\else\tnote{##1}\,\fi}}}{}}
+
+% Running head (short title left, page number right); the cover has none.
+\newcommand{\pubshorttitle}{}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{pubmuted}\pubshorttitle}
+\fancyhead[R]{\footnotesize\color{pubmuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{pubmuted!40}\hrule width\headwidth height\headrulewidth}}
+
+% Cover fields.
+\newcommand{\pubtitle}{}\newcommand{\pubauthor}{}\newcommand{\pubaffiliation}{}
+\newcommand{\pubdate}{}\newcommand{\pubjel}{}\newcommand{\pubkeywords}{}
+\newcommand{\pubdisclaimer}{}\newcommand{\pubnotice}{}
+\newcommand{\pubemail}{}% optional contact line under the author; empty = not printed
+\long\def\pubabstract#1{\long\def\@pubabstract{#1}}
+\def\@pubabstract{}
+
+\newcommand{\makepubcover}{%
+  \thispagestyle{empty}%
+  \begingroup
+  \vspace*{0.1in}%
+  {\noindent\color{pubaccent}\rule{\linewidth}{1.2pt}\par}\vspace{14pt}%
+  {\noindent\raggedright\LARGE\bfseries\color{pubaccent}\pubtitle\par}\vspace{14pt}%
+  {\noindent\large\pubauthor\par}\vspace{2pt}%
+  \if\relax\detokenize\expandafter{\pubemail}\relax\else{\noindent\color{pubmuted}\pubemail\par}\vspace{2pt}\fi
+  {\noindent\color{pubmuted}\pubaffiliation\par}\vspace{2pt}%
+  {\noindent\color{pubmuted}\pubdate\par}\vspace{10pt}%
+  {\noindent\color{pubaccent}\rule{\linewidth}{0.4pt}\par}\vspace{12pt}%
+  {\noindent\small\bfseries Abstract\par}\vspace{4pt}%
+  {\small\noindent\@pubabstract\par}\vspace{10pt}%
+  {\small\noindent\textbf{JEL codes:} \pubjel\par}\vspace{3pt}%
+  {\small\noindent\textbf{Keywords:} \pubkeywords\par}%
+  \vfill
+  {\footnotesize\color{pubmuted}\noindent\pubdisclaimer\par}%
+  \ifx\pubnotice\@empty\else{\vspace{4pt}\footnotesize\color{pubmuted}\noindent\pubnotice\par}\fi
+  \endgroup
+  \clearpage}
+% Float-only pages start at the top instead of being vertically centred.
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt plus 4pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\endinput

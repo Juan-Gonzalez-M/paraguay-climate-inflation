@@ -1,0 +1,3 @@
+variante,filas_origen,filas_nuevas,wis_nan_discrepantes,max_abs_q10,max_abs_q50,max_abs_q90,max_abs_wis,filas_spei6,filas_spei6_origen,tolerancia,paridad
+previa,48000,48000,0,0.0,0.0,0.0,0.0,6552,9600,1e-08,PASA
+acotada,48000,48000,0,0.0,0.0,0.0,0.0,9600,9600,1e-08,PASA

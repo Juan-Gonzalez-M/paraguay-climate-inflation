@@ -1,0 +1,2 @@
+variante,filas_origen,filas_nuevas,filas_comunes,max_abs_q10,max_abs_q50,max_abs_q90,max_abs_wis,tolerancia,paridad
+acotada_cal60,37560,37560,37560,0.0,0.0,0.0,0.0,1e-08,PASA

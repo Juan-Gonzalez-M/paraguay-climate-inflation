@@ -1,0 +1,281 @@
+tipo,h,ventana,objeto,lambda,estado,n,n_faltantes,eventos,rachas,t_min,t_max,huecos,detalle
+excluidos_por_competidor,1,expansiva,logit_base,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,logit_enso,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,logit_enso_clima,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,frecuencia,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,persistencia,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,cuantiles_cal60_base,,,160,22,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,cuantiles_cal60_enso,,,160,22,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,expansiva,cuantiles_cal60_enso_clima,,,160,22,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,1,expansiva,base,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,base,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,base,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,enso,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,enso,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,enso,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,enso_clima,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,enso_clima,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,enso_clima,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,expansiva,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+muestra_comun,1,expansiva,todos_los_competidores,,,160,,20,2,24158,24317,0,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,1,expansiva,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,22,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,expansiva,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,expansiva,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,22,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,expansiva,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,expansiva,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,22,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,expansiva,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,1,ultimos120,logit_base,,,177,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,logit_enso,,,177,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,logit_enso_clima,,,177,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,frecuencia,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,persistencia,,,182,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,cuantiles_cal60_base,,,160,22,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,cuantiles_cal60_enso,,,160,22,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,1,ultimos120,cuantiles_cal60_enso_clima,,,160,22,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,1,ultimos120,base,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,base,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,base,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso_clima,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso_clima,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso_clima,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,1,ultimos120,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,1,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+muestra_comun,1,ultimos120,todos_los_competidores,,,155,,15,3,24158,24317,1,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,1,ultimos120,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,22,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,ultimos120,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,ultimos120,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,22,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,ultimos120,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,ultimos120,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,22,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,1,ultimos120,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,3,expansiva,logit_base,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,logit_enso,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,logit_enso_clima,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,frecuencia,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,persistencia,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,cuantiles_cal60_base,,,156,24,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,cuantiles_cal60_enso,,,156,24,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,expansiva,cuantiles_cal60_enso_clima,,,156,24,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,3,expansiva,base,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,base,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,base,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,enso,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,enso,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,enso,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,enso_clima,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,enso_clima,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,enso_clima,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,expansiva,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+muestra_comun,3,expansiva,todos_los_competidores,,,156,,20,2,24160,24315,0,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,3,expansiva,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,24,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,expansiva,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,expansiva,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,24,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,expansiva,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,expansiva,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,24,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,expansiva,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,3,ultimos120,logit_base,,,175,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,logit_enso,,,175,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,logit_enso_clima,,,175,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,frecuencia,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,persistencia,,,180,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,cuantiles_cal60_base,,,156,24,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,cuantiles_cal60_enso,,,156,24,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,3,ultimos120,cuantiles_cal60_enso_clima,,,156,24,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,3,ultimos120,base,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,base,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,base,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso_clima,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso_clima,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso_clima,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,3,ultimos120,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,3,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+muestra_comun,3,ultimos120,todos_los_competidores,,,151,,15,3,24160,24315,1,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,3,ultimos120,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,24,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,ultimos120,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,ultimos120,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,24,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,ultimos120,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,ultimos120,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,24,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,3,ultimos120,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,6,expansiva,logit_base,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,logit_enso,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,logit_enso_clima,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,frecuencia,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,persistencia,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,cuantiles_cal60_base,,,150,27,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,cuantiles_cal60_enso,,,150,27,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,expansiva,cuantiles_cal60_enso_clima,,,150,27,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,6,expansiva,base,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,base,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,base,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,enso,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,enso,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,enso,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,enso_clima,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,enso_clima,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,enso_clima,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,expansiva,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+muestra_comun,6,expansiva,todos_los_competidores,,,150,,20,2,24163,24312,0,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,6,expansiva,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,18,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,expansiva,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,expansiva,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,18,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,expansiva,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,expansiva,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,18,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,expansiva,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,6,ultimos120,logit_base,,,172,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,logit_enso,,,172,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,logit_enso_clima,,,172,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,frecuencia,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,persistencia,,,177,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,cuantiles_cal60_base,,,150,27,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,cuantiles_cal60_enso,,,150,27,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,6,ultimos120,cuantiles_cal60_enso_clima,,,150,27,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,6,ultimos120,base,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,base,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,base,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso_clima,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso_clima,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso_clima,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,6,ultimos120,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,6,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+muestra_comun,6,ultimos120,todos_los_competidores,,,145,,15,3,24163,24312,1,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,6,ultimos120,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,13,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,ultimos120,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,ultimos120,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,13,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,ultimos120,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,ultimos120,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,13,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,6,ultimos120,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,98,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,12,expansiva,logit_base,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,logit_enso,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,logit_enso_clima,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,frecuencia,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,persistencia,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,cuantiles_cal60_base,,,138,33,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,cuantiles_cal60_enso,,,138,33,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,expansiva,cuantiles_cal60_enso_clima,,,138,33,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,12,expansiva,base,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,base,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,base,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,enso,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,enso,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,enso,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,enso_clima,0.1,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,enso_clima,1.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,enso_clima,10.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,expansiva,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+muestra_comun,12,expansiva,todos_los_competidores,,,138,,19,1,24169,24306,0,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,12,expansiva,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,11,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,expansiva,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,93,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,expansiva,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,11,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,expansiva,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,93,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,expansiva,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,11,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,expansiva,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,93,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_por_competidor,12,ultimos120,logit_base,,,166,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,logit_enso,,,166,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,logit_enso_clima,,,166,5,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,frecuencia,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,persistencia,,,171,0,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,cuantiles_cal60_base,,,138,33,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,cuantiles_cal60_enso,,,138,33,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+excluidos_por_competidor,12,ultimos120,cuantiles_cal60_enso_clima,,,138,33,,,,,,n = origenes con resultado; faltantes respecto de la union de competidores
+intentos_logit,12,ultimos120,base,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,base,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,base,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso_clima,0.1,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso_clima,1.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso_clima,10.0,estimado,179,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,frecuencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+intentos_logit,12,ultimos120,persistencia,0.0,estimado,184,,,,,,,"intentos_colas.csv, todos los origenes"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,base,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,base,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,base,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,enso,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,enso,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,enso,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,enso_clima,0.1,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,enso_clima,1.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+faltantes_logit_en_universo_cuantiles,12,ultimos120,enso_clima,10.0,pocos_eventos_o_no_eventos,5,,,,,,,"origenes con los tres cuantiles cal60 y resultado, sin pronostico de cola"
+muestra_comun,12,ultimos120,todos_los_competidores,,,133,,14,2,24169,24306,1,"logit base/enso/enso_clima lambda 1, frecuencia, persistencia, cuantiles cal60 de los tres modelos"
+excluidos_recalibracion_b,12,ultimos120,intercepto_ridge1_base,,menos_5_eventos_o_noeventos,6,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,ultimos120,intercepto_ridge1_base,,sin_fila_calibracion_menos36_o_umbral_distinto,93,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,ultimos120,intercepto_ridge1_enso,,menos_5_eventos_o_noeventos,6,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,ultimos120,intercepto_ridge1_enso,,sin_fila_calibracion_menos36_o_umbral_distinto,93,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,ultimos120,intercepto_ridge1_enso_clima,,menos_5_eventos_o_noeventos,6,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"
+excluidos_recalibracion_b,12,ultimos120,intercepto_ridge1_enso_clima,,sin_fila_calibracion_menos36_o_umbral_distinto,93,,,,,,,"origenes de la muestra comun sin logit recalibrado; excluidos de los tres disenos en la regla de robustez (muestra interseccion_b), no de la muestra comun"

@@ -1,0 +1,35 @@
+{
+  "estado": "ejecutada",
+  "fecha_utc": "2026-11-29T02:09:53.996433+00:00",
+  "segundos": 10.771090417,
+  "rss_max_bytes": 394067968,
+  "inputs": {
+    "results/robustness/A/_cal_input/resultados/pronosticos_cuantiles.csv": "dae20fc4b9ae4f7a005c120137adb4869da19168fb45a6fdd8e30e7290d4d81d",
+    "results/robustness/A/_cal_input/resultados/pronosticos_colas.csv": "84a42222a0ef6904c3fc55956e6bc016e4608a7343d2078654557b8880712890"
+  },
+  "codigo": {
+    "code/curves12.py": "6c9334454becfdd100dc5bf53df42f33bebed481bc20c101b8ecc89c69675545",
+    "code/calibration12.py": "531969d4074da4b7e6934293272ad10462ff6c5e1e4f1617dbe34318a01e6cf8",
+    "code/common12.py": "20b3d94b5ae9bc902abb1c988af45898ffe2bf94bbe98384bb9ae739b5b91d2d",
+    "code/cotas_cuantiles.py": "57012b62dd63de44047768ea9f4d795b87e3d15db7b8963a0f5d632586e14d9c",
+    "code/check_parity.py": "7adb38107404a41aee94c83a789ba05b0b034bd188fa213d99f15126562c171f",
+    "code/tails_stability12.py": "4c31b5cf818e7de14841e332a048a5b1ff82decd00e989484bbc42acde901f74",
+    "code/collect_tables.py": "cf2508229f5d629c025663ac195335743d29740ccd8f80ef18a21c6fd102799e",
+    "code/descomponer_wis.py": "8aecc10724bf170b9f0608383ecb0d70be57f0cfd205b929b916bdd1818c6a3d"
+  },
+  "outputs": {
+    "CONTRASTES_WIS.csv": "643650018b9063b357c81e37ff72c69fa327ffb530969e798c55606be5f04cb9",
+    "BLOQUES_CUANTILES.csv": "a9e980a7f9e37b252da1e12a5b208fa9a3c6590d31c220592839644087dfcd8e",
+    "CONTRASTES_BRIER.csv": "6633a58f368be33e334f7210562053d49f5efb61e0b9660810e8208128ceb1df",
+    "METRICAS_CUANTILES.csv": "af8ebb5848df8d6a6dcc6e0144c7a9617ac2cb5817d1d1daab6e636d0330c912",
+    "CUANTILES_RECALIBRADOS.csv": "ab0bc474b38fafe2bddc972dd42f2d2621051e71445e3ac4f0062789cdd73b87",
+    "PROBABILIDADES_RECALIBRADAS.csv": "5d24aeb4d014f03a964bb474f5ded1ff73dc04e9d92b511742e87473225228b4",
+    "METRICAS_COLAS.csv": "57814178aa2294ea92034ca9614af14c4033202ddb260118cf75c808ec0c2dd0",
+    "RESUMEN.json": "f7d916fc1d0a6861d3c0faf3ec38ad1808fad9d500218e6de061dde47d364ec4",
+    "INTENTOS_CALIBRACION_COLAS.csv": "dddca00c0af6e4771e4af22aa6eb1ea29b288292c207e523aa866e750b0892f0",
+    "CALIBRACION_CUANTILES.csv": "fa094319aec3cc0bf5a07552ab44832ea6c557ff92eef2c275c478ae792a0066"
+  },
+  "duckdb": "no_abierta",
+  "privacidad": "local",
+  "revision_humana": "no_atribuida"
+}

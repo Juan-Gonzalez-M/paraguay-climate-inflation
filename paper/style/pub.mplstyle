@@ -1,0 +1,35 @@
+# Common figure style of the public notes and slides (copy per repository; no paths outside it).
+# Fonts: Computer Modern shipped with matplotlib, close to the Latin Modern of the text.
+# Figures are drawn at their printed size and included without scaling, so 9 pt here is 9 pt on the page.
+# Colours: Okabe-Ito colour-blind-safe palette.
+font.family          : serif
+font.serif           : cmr10, DejaVu Serif
+mathtext.fontset     : cm
+axes.formatter.use_mathtext : True
+axes.unicode_minus   : True
+font.size            : 9.5
+axes.titlesize       : 9
+axes.labelsize       : 9.5
+xtick.labelsize      : 8.5
+ytick.labelsize      : 8.5
+legend.fontsize      : 8.5
+axes.prop_cycle      : cycler('color', ['0072B2', 'D55E00', '009E73', 'E69F00', 'CC79A7', '56B4E9'])
+axes.edgecolor       : 666666
+axes.labelcolor      : 1A1A1A
+axes.titlecolor      : 1A1A1A
+xtick.color          : 666666
+ytick.color          : 666666
+xtick.labelcolor     : 1A1A1A
+ytick.labelcolor     : 1A1A1A
+axes.spines.top      : False
+axes.spines.right    : False
+axes.linewidth       : 0.6
+axes.grid            : True
+grid.color           : E6E6E6
+grid.linewidth       : 0.6
+axes.axisbelow       : True
+legend.frameon       : False
+figure.dpi           : 150
+figure.constrained_layout.use : True
+savefig.bbox         : standard
+pdf.fonttype         : 42

@@ -1,0 +1,4 @@
+evento,fecha_documental,tipo_fecha,meta_previa_pp,meta_nueva_pp,referencia,convencion_analitica
+meta_2015,2014-12-17,fecha_pagina_anuncio,5,4.5,https://www.bcp.gov.py/web/institucional/w/bcp-reduce-meta-de-inflaci%C3%B3n-al-4-5-,Primer mes completo posterior al anuncio; vigencia declarada enero 2015
+meta_2017,2017-02-24,fecha_resolucion_catalogada,4.5,4,https://www2.bcp.gov.py/politica-monetaria-en-paraguay,Primer mes completo posterior a resolucion; no se atribuye dia de anuncio sin evidencia
+meta_2025,2024-12-16,fecha_pagina_anuncio,4,3.5,https://www.bcp.gov.py/web/institucional/w/bcp-reduce-la-meta-de-inflaci%C3%B3n-de-4-0-a-3-5-,Primer mes completo posterior al anuncio; no se infiere fecha legal de vigencia

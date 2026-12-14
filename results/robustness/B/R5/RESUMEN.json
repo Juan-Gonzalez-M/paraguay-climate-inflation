@@ -1,0 +1,7 @@
+{
+  "paridad": "PASS",
+  "regla_lectura_R5": "ACTIVADA: lagaug_shock EHW no excluye cero en h4 -> seccion LP se rebaja a evidencia sugestiva",
+  "filas": 455,
+  "nota_EHW": "bw=0 en fit/hac_scores: HC1 por horizonte; la banda sup-t usa la covarianza contemporanea entre horizontes (sin terminos de rezago)",
+  "unidad": "100log cambio de precio acumulado t-1..t+h por +1 sequia estandarizada"
+}

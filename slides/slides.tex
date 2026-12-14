@@ -1,0 +1,312 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{style/beamerthemepub}
+\hypersetup{
+  pdftitle={Does Climate Information Improve Inflation Risk Forecasts? Evidence and Limits from Paraguay},
+  pdfauthor={Juan Manuel Gonzalez Masulli},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+}
+
+\input{../paper/numbers.tex}
+\newcommand{\Base}{Base}
+\newcommand{\Enso}{ENSO}
+\newcommand{\EC}{ENSO+climate}
+\newcommand{\calsixty}{\texttt{cal60}}
+\newcommand{\fig}[1]{\includegraphics{../paper/figures/#1}}
+% Source line with discreet buttons, bottom right, to appendix sections: \srcgo{text}{buttons}.
+\newcommand{\srcgo}[2]{\vfill{\scriptsize\color{pubmuted}\raggedright#1\hfill\smash{#2}\par}}
+% One button to an appendix section: \slgo{target}{A1}.
+\newcommand{\slgo}[2]{\hyperlink{#1}{\beamergotobutton{#2}}}
+% Return button on the first slide of each appendix section.
+\newcommand{\back}[1]{\vfill{\scriptsize\hfill\hyperlink{#1}{\beamerreturnbutton{Back}}\par}}
+
+\title{Does Climate Information Improve\texorpdfstring{\\}{} Inflation Risk Forecasts?}
+\subtitle{Evidence and Limits from Paraguay}
+\author{Juan Manuel Gonzalez Masulli}
+\renewcommand{\pubemail}{\href{mailto:96.g.juan@gmail.com}{96.g.juan@gmail.com}}
+\institute{Asunción, Paraguay}
+\date{December 2026}
+\renewcommand{\pubshorttitle}{Climate information and inflation-risk forecasts in Paraguay}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\vfill
+{\scriptsize\color{pubmuted} Based on the Working Paper of the same title. Retrospective (pseudo out-of-sample) evaluation on final, revised public data, not real-time forecasts. The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.\par}
+\end{frame}
+
+\section{Question}
+
+\begin{frame}{Does knowing about El Niño and the weather help forecast inflation risk?}
+\begin{itemize}
+\item Weather shocks move food prices, and food weighs heavily in the Paraguayan basket.
+\item A central bank with a target cares about risk: inflation well above target some months ahead.
+\item Do El Niño and national climate indicators improve forecasts of the \emph{distribution} of inflation?
+\end{itemize}
+\end{frame}
+
+\section{Design}
+
+\begin{frame}[label=design]{The same quantile-forecast protocol is run with and without climate terms}
+\begin{itemize}
+\item Three nested models (\Base, \Enso, \EC) forecast three percentiles, 1--\GridHorizons{} months ahead.
+\item Scored by the weighted interval score (WIS), before and after recalibration.
+\item Two diagnostics: high-inflation probabilities, and what recalibration trades.
+\end{itemize}
+\srcgo{Predictors dated two months earlier, on final data.}{\slgo{appA1}{A1}\,\slgo{appA2}{A2}}
+\end{frame}
+
+\section{Forecast evaluation}
+
+\begin{frame}[label=grid]{Without recalibration, climate terms never improve the forecasts significantly}
+\begin{itemize}
+\item \EC{} beats \Base{} in only \RoneECExpBetter{} of \RoneECExpN{} expanding-window cells, none significantly.
+\item In several it is significantly \emph{worse}; after correcting for multiplicity, nothing is significant either way.
+\item One- or two-parameter climate models improve no cell at 5\%.
+\end{itemize}
+\srcgo{Original (not recalibrated) forecasts; cells: inflation measure by horizon.}{\slgo{appA4}{A4}}
+\end{frame}
+
+\begin{frame}{Twelve months ahead, the climate models score worse than the baseline}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}\centering
+\fig{slides_wis_h12.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{itemize}
+\item For headline inflation, both climate models score worse than \Base{} in all \RtwoPos{} cells, not always significantly.
+\item At $h=12$, recalibrated: \EC{} worse by \RtwoECCalExpDtw{} (expanding, descriptive); \RtwoECCalRollDtw{} and not significant in the rolling window.
+\end{itemize}
+\end{column}
+\end{columns}
+\srcgo{Chart: expanding window, \HtwelveN{} origins; mean WIS, lower is better.}{\slgo{appA4}{A4}}
+\end{frame}
+
+\begin{frame}{The effect of recalibration depends on the period}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}\centering
+\fig{slides_cal_subsamples.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{itemize}
+\item Over the full sample, recalibrating \Base{} at $h=12$ brings no significant gain.
+\item It helps in 2010--19 and hurts in 2020--22 (+\CalBACovid{} points).
+\item Exploratory reading: a correction on recent errors arrives late to a regime change.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+{\scriptsize\color{pubmuted} Change in mean WIS, 95\% autocorrelation-robust intervals. Subsamples overlap and are exploratory.\par}
+\end{frame}
+
+\begin{frame}[label=bounds]{Three percentiles bound, but do not identify, high-inflation probabilities}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}\centering
+\fig{slides_e01_bounds.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{itemize}
+\item Event: inflation more than 2 points above target; at $h=12$, one run (\EvTwelveRunStart--\EvTwelveRunEnd).
+\item Tails filled in differently per model: either model can look better.
+\item Same tail factor for both, even chosen adversarially: \Base{} wins at every horizon.
+\end{itemize}
+\end{column}
+\end{columns}
+\bigskip
+\srcgo{Positive: \Base{} more accurate. In-sample bounds, not confidence intervals.}{\slgo{appA5}{A5}}
+\end{frame}
+
+\begin{frame}[label=logit]{A direct logit does not escape the range left by three percentiles}
+\vspace{-0.5ex}\begin{center}\footnotesize
+\begin{tabular}{rrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Logit} & \multicolumn{2}{c}{Three percentiles, \Base} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$h$ & Frequency & \Base & \EC & Brier range & Fill-in, factor 1 \\
+\midrule
+1  & \VOneOneBrierFreqOne    & \VOneOneBrierLogitBAOne    & \VOneOneBrierLogitECOne    & [\VOneOneEnvOnelo, \VOneOneEnvOnehi]       & \VOneOneBrierCdfBAOne \\
+3  & \VOneOneBrierFreqThree  & \VOneOneBrierLogitBAThree  & \VOneOneBrierLogitECThree  & [\VOneOneEnvThreelo, \VOneOneEnvThreehi]   & \VOneOneBrierCdfBAThree \\
+6  & \VOneOneBrierFreqSix    & \VOneOneBrierLogitBASix    & \VOneOneBrierLogitECSix    & [\VOneOneEnvSixlo, \VOneOneEnvSixhi]       & \VOneOneBrierCdfBASix \\
+12 & \VOneOneBrierFreqTwelve & \VOneOneBrierLogitBATwelve & \VOneOneBrierLogitECTwelve & [\VOneOneEnvTwelvelo, \VOneOneEnvTwelvehi] & \VOneOneBrierCdfBATwelve \\
+\bottomrule
+\end{tabular}
+\end{center}
+\small
+\begin{itemize}
+\item Every logit falls inside its model's range: by the rule fixed in advance, no verdict.
+\item By the same rule (both scores better at all four horizons), climate terms do not improve the logit.
+\item All \VOneOneEvTwelve{} events at $h=12$ belong to one episode.
+\end{itemize}
+\srcgo{Mean Brier score; recalibrated percentiles; expanding window; in-sample bounds.}{\slgo{appA6}{A6}}
+\end{frame}
+
+\begin{frame}[label=trade]{Recalibration narrows intervals and pays in the upper tail}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}\centering
+\fig{slides_e02_h12.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{itemize}
+\item For \Base{} at $h=12$, misses above the 90th percentile rise from \ExcBATwelveUppOrig{} to \ExcBATwelveUppCal\% (nominal 10\%).
+\item The trade is not uniform across horizons.
+\end{itemize}
+\end{column}
+\end{columns}
+\srcgo{Change in each WIS component, recalibrated minus original, $h=12$; pen.\ = penalty.}{\slgo{appA3}{A3}}
+\end{frame}
+
+\section{Dryness and sectoral prices}
+
+\begin{frame}[label=lp]{Baseline: dryness precedes higher fruit and vegetable prices at $h={}$\LPfyvFourBExcl}
+\centering
+\fig{slides_lp_curves.pdf}
+\par
+\srcgo{Why might climate still matter? Descriptive local projections; the whole-curve band excludes zero only at $h={}$\LPfyvFourBExcl. Per unit of dryness (SPEI6). Associations, not causal effects.}{\slgo{appA7}{A7}}
+\end{frame}
+
+\begin{frame}{The dryness association is suggestive, not robust}
+\begin{itemize}
+\item Two lags of dryness and wetness cut the $h=4$ coefficient by more than three quarters; the band then excludes zero at no horizon.
+\item The lags also change the estimand: new dryness rather than drought levels.
+\item Only \LPepisodes{} long episodes: dropping each, \LPepExclZero{} of \LPepisodes{} bands exclude zero.
+\end{itemize}
+\srcgo{Exploratory: the drought index was kept after earlier results.}{\slgo{appA7}{A7}}
+\end{frame}
+
+\section{Conclusions}
+
+\begin{frame}{Climate terms do not systematically improve these inflation-risk forecasts}
+\begin{itemize}
+\item Favorable cells are few, and none survives a multiple-testing correction.
+\item Three percentiles bound but do not identify tail probabilities; recalibration's trade-off varies by period.
+\item None of this says that climate carries no information about inflation; only that these specifications do not show it.
+\end{itemize}
+\vfill
+{\scriptsize\color{pubmuted} Dryness and fruit and vegetable prices move together, but not robustly.\par}
+\end{frame}
+
+\begin{frame}[label=next]{A sharper test needs real-time data, more episodes and full distributions}
+\begin{itemize}
+\item Real-time vintages: these data are final and revised, not as first released.
+\item More independent episodes: here, essentially one episode of high inflation.
+\item Full forecast distributions, to identify the probability of high inflation.
+\end{itemize}
+\vfill
+{\small\color{pubmuted} Data, sources and their terms are in the repository: \url{https://github.com/Juan-Gonzalez-M/paraguay-climate-inflation}.\par}
+\srcgo{}{\slgo{appA8}{A8}}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\vfill
+{\usebeamerfont{title}\color{pubaccent}Thank you\par}
+\vfill
+\end{frame}
+
+\appendix
+\backupbegin
+\begin{frame}[plain,noframenumbering]
+\vfill
+{\usebeamerfont{title}\color{pubaccent}Appendix\par}\vskip0.25cm
+{\color{pubrule}\hrule height 0.6pt}
+\vfill
+\end{frame}
+
+\begin{frame}[label=appA1]{A1 · All data are public and used as finally published}
+\small
+Consumer prices are the official indices for the Asunción metropolitan area: headline, the food division, two core measures and CPI excluding food and energy. The local projections use a published fruit and vegetable index for the Asunción metropolitan area and a ``food goods'' index, which is distinct from the food division of the forecasts.
+
+\medskip
+The external variables are the official exchange rate, an index of world food commodity prices and the Oceanic Niño Index. Precipitation comes from satellite-based estimates and temperature and hot days from a climate reanalysis; drought indices use a 1991--2020 normal, and 1991--2008 in the SPEI6 forecasting variant. The inflation target, from public policy documents, is defined from \TargetStart.
+\back{design}
+\end{frame}
+
+\begin{frame}[label=appA2]{A2 · Predictors lag the forecast date in calendar months, not in release dates}
+\small
+The target is $\pi_{t+h}$, $h=1,\dots,\GridHorizons$, for \GridOutcomes{} inflation measures, at quantile levels $\tau\in\{0.1,0.5,0.9\}$, rearranged to avoid crossing, in expanding and rolling 120-month windows. Predictors enter at $t-2$ (the ONI at $t-3$), dated by reference month on final data, so at $h=12$ the target lies fourteen calendar months past the last observed outcome; this is a calendar distance, not the data actually available in real time.
+
+\medskip
+The \Base{} model uses own inflation, world food prices, the exchange rate and seasonal harmonics. \Enso{} adds El Niño index terms, and \EC{} also adds precipitation, temperature and hot days. Climatology and a random walk serve as benchmarks. The parsimonious checks add only one or two climate parameters: the ONI at $t-3$, its mean from $t-3$ to $t-12$, the first principal component of the climate block, and SPEI6 dryness and wetness. Recalibration shifts each quantile by the corresponding quantile of the last 36--60 realized errors.
+\back{design}
+\end{frame}
+
+\begin{frame}[label=appA3]{A3 · The WIS combines the median and the 80\% interval}
+\small
+With one interval, the score of a forecast $(\ell,m,u)$ for outcome $y$ is
+\[
+\mathrm{WIS} = \tfrac{1}{3}|y-m| + \tfrac{1}{15}(u-\ell) + \tfrac{1}{1.5}\big[(\ell-y)_+ + (y-u)_+\big].
+\]
+The standard decomposition of the WIS (Bracher et al.\ 2021) splits the change from recalibration into median, width and tail-penalty terms. In that decomposition for \Base{} at $h=12$, recalibration lowers the median and width terms and raises the upper-tail penalty. At $h=1$ it brings the coverage of the 80\% interval closer to nominal.
+\back{trade}
+\end{frame}
+
+\begin{frame}[label=appA4]{A4 · Improvements survive Holm in only one cell, without climate}
+\small
+Diebold--Mariano tests use autocorrelation-robust variances, with the Harvey--Leybourne--Newbold correction and an equal-weighted-cosine version with small-sample critical values. In the expanding window, with nested models, they are descriptive; in the rolling window they are valid for the estimated procedures, under their assumptions. The second loss is the CRPS of the linearly completed distribution. Tests are corrected for multiple testing across the full grid; headline tests by horizon are not corrected.
+
+\medskip
+In the full grid, the \RoneECExpBetter{} expanding-window cells in which \EC{} beats \Base{} are all for CPI excluding food and energy. After the Holm correction, one cell improves under both losses: climatology against \Base{} for CPI excluding food and energy at $h=\RoneHolmImpH$. After recalibration, one parsimonious cell improves at nominal 5\% but not after Holm. Recalibration worsens the random walk, and recalibrated climatology is best at $h=12$, without significance.
+
+\medskip
+The headline cells are two models, \GridHorizons{} horizons, two windows, with and without recalibration. In 2023--26, the change from recalibrating \Base{} at $h=12$ is not significant.
+\back{grid}
+\end{frame}
+
+\begin{frame}[label=appA5]{A5 · The interior mass, not the tails, drives the width of the Brier bounds}
+\small
+At $h=12$ the Brier difference of \EC{} from \Base{} barely moves across tail factors 0, 1 and 2, and its sign favors \Base{} in every comparison and horizon of the full sample. Holding the tails at factor 1 and freeing the interior mass accounts for \RfourECInt\% of the width of the worst-case envelope.
+
+\medskip
+If the tails are filled in the same way, even least favorably to \Base, \Base{} is more accurate at every horizon for a common tail factor applied to each model's own percentile spacing. For a common position of the mass, it is more accurate from $h=\RfourECTfirst$ against \EC{} and $h=\RfourENTfirst$ against \Enso, not at $h=1$--\RfourTnoMax.
+\back{bounds}
+\end{frame}
+
+\begin{frame}[label=appA6]{A6 · The logit raises false alarms; the percentiles miss the episode}
+\begin{columns}[c]
+\begin{column}{0.52\textwidth}\centering
+\fig{slides_v11_reliability.pdf}
+\end{column}
+\begin{column}{0.45\textwidth}
+\footnotesize
+At $h=12$, most \Base{} logit forecasts fall in one bin whose events are rarer than predicted: false alarms. The lowest bin of the percentile-implied probabilities holds events the forecasts all but ruled out: misses within the episode. At $h=12$ the Brier score favors the percentiles and the log score the logit; the log score favors the logit within the run and the percentiles outside it.
+
+\medskip
+Raw or recalibrated inputs change the verdict in one cell per window, at $h=12$. Neither \Enso{} nor \EC{} has lower Brier and log scores at all four horizons; in the rolling window both are better at $h=\VOneOneRollClimBothH$ only, descriptively. Final data, no vintages.
+\end{column}
+\end{columns}
+\srcgo{Expanding window, \VOneOneNTwelve{} origins, \VOneOneEvTwelve{} events. Bins of width 0.2; marker area $\propto$ forecasts.}{\hyperlink{logit}{\beamerreturnbutton{Back}}}
+\end{frame}
+
+\begin{frame}[label=appA7]{A7 · Other local-projection variants leave the association fragile}
+\small
+The local projections report $100\times$ the cumulative log change of each index from $t-1$ to $t+h$ per unit of dryness (six-month drought index, SPEI6). Two lags of dryness and wetness cut the $h=4$ coefficient from \LPfyvFour{} to \LPfyvFourLagaug; the band then excludes zero at no horizon, and neither does it when the sample starts in 2008. With lag augmentation and heteroskedasticity-robust errors, a design sensitivity whose assumptions are not verified here, the whole-curve band excludes zero at no horizon; the dynamic variant, with lags of the shock and of the controls, agrees. Dropping origins in 2020--22 gives a band that excludes zero at other horizons, but not at $h=4$. Prices excluding food and energy also move, downward, so they are not a clean comparison.
+
+\medskip
+In the forecasts, SPEI6 at $t-2$ with a normal refitted on 1991--2008 improves no headline or food cell at nominal 5\%, on common origins, with the out-of-support month bounded, or after recalibration.
+\back{lp}
+\end{frame}
+
+\begin{frame}[label=appA8]{A8 · What the data and the methods cannot show}
+\small
+The data are as finally published, not as first released: the El Niño index is revised later and the climate series are rebuilt after the fact. The sample has few, long, clustered episodes and essentially one episode of high inflation. Separately, because the models are nested, expanding-window tests are only descriptive, even after correcting for multiple testing. The dryness--price link is an association: it does not isolate surprises, and the controls may carry part of the effect.
+
+\medskip
+Not done: Clark--West tests, penalized quantile regression, a block bootstrap of model comparisons, distributed lags of SPEI6 in the forecasts, and a truncation test for look-ahead.
+\back{next}
+\end{frame}
+\backupend
+
+\end{document}

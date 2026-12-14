@@ -1,0 +1,14 @@
+{
+  "n_cuantiles_recalibrados": 90144,
+  "n_filas_metricas": 2880,
+  "n_probabilidades": 16260,
+  "n_weak_event_attempts": 2010,
+  "min_calibration": 36,
+  "quantile_windows": [
+    60,
+    "expansiva"
+  ],
+  "cutoff": "objective<=origin-2",
+  "probability_threshold": "same origin threshold only",
+  "selection": "none; fixed methods; retrospective history already explored"
+}
