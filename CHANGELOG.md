@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.2.0 (2026-12-23)
+
+- A shorter working paper and shorter slides replace the long versions under the same file names (`paper/note.pdf`,
+  `slides/slides.pdf`; the previous ones are in the Git history). The text runs to 8 pages, cover included, and the
+  detail moves to the appendix; the slides go from 28 to 14 PDF pages.
+- Two statements are more precise. The abstract and the introduction now say that the 96 headline comparisons refer to
+  the two main climate models, not to every model with climate terms. The paper now says which forecasts are also
+  reported after recalibration (headline inflation, and food for the parsimonious climate models) instead of "every
+  forecast".
+- Some sentences claim less. The paper says that there is "no convincing evidence" of an improvement, as its conclusion
+  does, where the abstract, the introduction and two later passages said that there was none; the first numbered slide
+  now says the same. Two table labels say that the windows left out are those that overlap 2020–22. The slides say which
+  2020–22 observations are left out of the dryness estimate and give both values, that the logits fall inside the range
+  on the full common sample, and that the six-month result in the rolling window is descriptive and holds with the main
+  penalty. The README also says which 2020–22 observations are left out, that this raises the four-month
+  coefficient, and that the logit result is for the full common sample.
+- Two terms are corrected in the text: recalibration narrows the intervals (it said "lowers"), and a higher log score
+  is marked as worse. The slides say to which forecasts the count of high-inflation cases refers.
+- The dot plot of twelve-month scores is no longer in the paper; the README keeps it.
+- README: section headings follow a common template, and the section on the use of AI tools is reworded.
+- README: a note on a known difference. On macOS 27.3.1, 12 of the 161 checks of `run_all.sh` fail the byte comparison
+  (local projections and robustness block R5) by less than 1e-12; no reported number changes.
+- No estimate, result table, generated number (`paper/numbers.tex`), figure file, data file or analysis script changed.
+
 ## v1.1.9 (2026-12-13)
 
 - The two FRED series (IMF food and all-commodities price indices, PFOODINDEXM and PALLFNFINDEXM) are no longer

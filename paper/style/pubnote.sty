@@ -1,8 +1,9 @@
 % pubnote.sty: common layout of the public research notes (copy per repository; no paths outside it).
-% Cover with title, author, affiliation, date, abstract, JEL codes, keywords and disclaimer; running head;
+% Cover with title, author, affiliation, date, abstract, JEL codes, keywords and disclaimer (empty author,
+% affiliation or disclaimer = line not printed); running head;
 % every float centred; small captions; booktabs tables. Uses only packages of a basic TeX distribution.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{style/pubnote}[2026/11/29 Common layout of the public notes]
+\ProvidesPackage{style/pubnote}[2026/12/20 Common layout of the public notes]
 \RequirePackage[letterpaper,margin=1in,headheight=14pt,headsep=18pt]{geometry}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
@@ -22,11 +23,23 @@
 \widowpenalty=10000
 \raggedbottom
 
+% Keep at least #1 of vertical space on the page or break before (same idea as needspace.sty, which a basic
+% TeX distribution may lack). Used by \section and \subsection so that no heading is left alone at the foot of
+% a page. The glue at the optional break stretches by only 0.2 of #1: TeX then treats that break as acceptable
+% (badness below 10000) only when less than about #1 of room is left, so a heading is never pushed to the next
+% page while there is room for it (with the full #1 of stretch, up to 4.6 times #1 of free space counted as
+% acceptable under \raggedbottom).
+% Skipped right after another heading (\if@nobreak), where it would open a break between the two.
+\newdimen\pub@need \newdimen\pub@stretch
+\newcommand{\pubneedspace}[1]{\par\if@nobreak\else\begingroup\pub@need=#1\relax\pub@stretch=0.2\pub@need
+  \vskip\z@\@plus\pub@stretch\penalty-100\vskip\z@\@plus-\pub@stretch\vskip\pub@need\penalty9999\vskip-\pub@need
+  \vskip\z@skip\endgroup\fi}
+
 % Section headings: bold, accent colour, numbered.
-\renewcommand\section{\@startsection{section}{1}{\z@}%
+\renewcommand\section{\pubneedspace{7\baselineskip}\@startsection{section}{1}{\z@}%
   {-2.6ex \@plus -0.8ex \@minus -.2ex}{1.2ex \@plus .2ex}%
   {\normalfont\large\bfseries\color{pubaccent}}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+\renewcommand\subsection{\pubneedspace{5\baselineskip}\@startsection{subsection}{2}{\z@}%
   {-2.0ex\@plus -0.6ex \@minus -.2ex}{0.8ex \@plus .2ex}%
   {\normalfont\normalsize\bfseries\color{pubaccent}}}
 \renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
@@ -45,9 +58,10 @@
 \renewcommand{\floatpagefraction}{0.75}
 \setlength{\textfloatsep}{14pt plus 4pt minus 4pt}
 
-% Table notes: \tablenote{...} below a tabular, full width of the table block, footnotesize.
-\newcommand{\tablenote}[1]{\par\smallskip
-  \begin{minipage}{0.92\linewidth}\footnotesize\setlength{\parskip}{2pt}\noindent#1\end{minipage}}
+% Table notes: \tablenote{...} below a tabular, full width of the table block, footnotesize;
+% \tablenote[\scriptsize]{...}, at the full line width, for the notes too long to fit a page with their table.
+\newcommand{\tablenote}[2][\footnotesize]{\par\smallskip
+  \begin{minipage}{\ifx#1\scriptsize\linewidth\else0.92\linewidth\fi}#1\setlength{\parskip}{2pt}\noindent#2\end{minipage}}
 % threeparttable notes with [flushleft]: the first line starts flush with the table, without the
 % indent that the empty label of \item[] and its \labelsep leave; a non-empty label keeps a thin space.
 \AtEndPreamble{\@ifpackageloaded{threeparttable}{%
@@ -78,9 +92,9 @@
   \vspace*{0.1in}%
   {\noindent\color{pubaccent}\rule{\linewidth}{1.2pt}\par}\vspace{14pt}%
   {\noindent\raggedright\LARGE\bfseries\color{pubaccent}\pubtitle\par}\vspace{14pt}%
-  {\noindent\large\pubauthor\par}\vspace{2pt}%
+  \if\relax\detokenize\expandafter{\pubauthor}\relax\else{\noindent\large\pubauthor\par}\vspace{2pt}\fi
   \if\relax\detokenize\expandafter{\pubemail}\relax\else{\noindent\color{pubmuted}\pubemail\par}\vspace{2pt}\fi
-  {\noindent\color{pubmuted}\pubaffiliation\par}\vspace{2pt}%
+  \if\relax\detokenize\expandafter{\pubaffiliation}\relax\else{\noindent\color{pubmuted}\pubaffiliation\par}\vspace{2pt}\fi
   {\noindent\color{pubmuted}\pubdate\par}\vspace{10pt}%
   {\noindent\color{pubaccent}\rule{\linewidth}{0.4pt}\par}\vspace{12pt}%
   {\noindent\small\bfseries Abstract\par}\vspace{4pt}%
@@ -88,7 +102,7 @@
   {\small\noindent\textbf{JEL codes:} \pubjel\par}\vspace{3pt}%
   {\small\noindent\textbf{Keywords:} \pubkeywords\par}%
   \vfill
-  {\footnotesize\color{pubmuted}\noindent\pubdisclaimer\par}%
+  \if\relax\detokenize\expandafter{\pubdisclaimer}\relax\else{\footnotesize\color{pubmuted}\noindent\pubdisclaimer\par}\fi
   \ifx\pubnotice\@empty\else{\vspace{4pt}\footnotesize\color{pubmuted}\noindent\pubnotice\par}\fi
   \endgroup
   \clearpage}

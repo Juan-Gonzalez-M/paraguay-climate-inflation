@@ -32,7 +32,7 @@ print(f"results/tables: {len(rows)} files match MANIFEST.csv")
 PY
 python3 "$here/make_numbers.py" "$repo/results/tables"
 python3 "$here/make_figures.py" "$repo/results/tables"
-# The README figure (a PNG copy of Figure 1) is checked against its pinned SHA-256; a different
+# The README figure (a PNG copy of figures/fig_wis_h12.pdf) is checked against its pinned SHA-256; a different
 # matplotlib or font version can change its pixels, so a mismatch is reported but does not stop the build.
 if ( cd "$here/figures" && shasum -a 256 -c fig_wis_h12.png.sha256 > /dev/null 2>&1 ); then
   echo "figures/fig_wis_h12.png: OK (matches its SHA-256 pin)"

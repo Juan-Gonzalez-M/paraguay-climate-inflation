@@ -368,7 +368,7 @@ for mo in ["enso", "enso_clima"]:
             mac(k + "Ntw", r.n)
             for t_, kt in [("p_hac", "Hac"), ("p_hln", "Hln"), ("p_ewc", "Ewc")]:
                 mac(k + "Ptw" + kt, pv(r[t_]))
-# Appendix Tables 5-6: a p-value below 0.05, judged on the unrounded value in the CSV, carries a
+# Appendix tables tab:rtwoEC and tab:rtwoEN: a p-value below 0.05, judged on the unrounded value in the CSV, carries a
 # superscript asterisk, so the counts quoted in the text (Rtwo...Hac, Rtwo...Ewc) can be read off the
 # table; unmarked cells carry an invisible one of the same width, which keeps the digits aligned.
 SIG, NOSIG = r"$^{*}$", r"$^{\phantom{*}}$"
