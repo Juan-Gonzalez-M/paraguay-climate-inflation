@@ -19,10 +19,10 @@
 # Variables derivadas de los diarios: tmax y tmin medias mensuales; días con tmax ≥ 35 °C y días con
 # tmin ≤ 0 °C (umbrales de las categorías del anuario DMH) calculados POR CELDA y luego promediados.
 #
-# Uso: Rscript code/climate_inputs/06_era5land.R [descargar|procesar]   (sin argumento: ambos)
+# Uso: Rscript src/climate_inputs/06_era5land.R [descargar|procesar]   (sin argumento: ambos)
 # Salida: <CLIMA_OUT_DIR>/clima_era5land.csv
 
-source("code/climate_inputs/00_utils.R")
+source("src/climate_inputs/00_utils.R")
 suppressPackageStartupMessages({ library(terra); library(sf); library(exactextractr); library(ecmwfr) })
 
 DIR_E5 <- Sys.getenv("E5_DIR", file.path(ACQ_NUEVA, "era5land")); dir.create(DIR_E5, showWarnings = FALSE, recursive = TRUE)

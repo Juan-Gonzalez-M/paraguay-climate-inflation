@@ -17,7 +17,7 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 results/robustness/A/spei_prior_acotado/_cal_input/
-# FRED copies (not redistributed) and the file rebuilt from them; see code/download_fred.py and code/restore_series.py
+# FRED copies (not redistributed) and the file rebuilt from them; see src/download_fred.py and src/restore_series.py
 data/fred/
 data/derived/series_mensual.csv
 results/robustness/A/spei_prior/panel/panel_mensual.csv

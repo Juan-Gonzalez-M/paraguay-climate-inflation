@@ -11,7 +11,7 @@ changed here:
        quantile within 1e-8 of the threshold (listed). pronosticos_colas: probabilidad/brier <= 1e-8.
   T-C  LP curves: beta, se, CI and sup-t band <= 1e-8 (numpy 2.0.2, as in the original run).
 Usage:
-  python3 code/check_parity.py --run results/_runs/<stamp> --exp <expediente root> [--negative-controls]
+  python3 src/check_parity.py --run results/_runs/<stamp> --exp <expediente root> [--negative-controls]
 Writes <run>/PARITY.json and results/PARITY.json (no absolute paths). Exit code 1 if any check fails.
 """
 import argparse, hashlib, json, os, shutil, sys, tempfile

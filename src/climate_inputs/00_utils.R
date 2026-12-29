@@ -1,5 +1,5 @@
 # Utilidades comunes del bloque clima/agro.
-# Ejecutar los scripts desde la raíz del repositorio: Rscript code/climate_inputs/NN_fuente.R
+# Ejecutar los scripts desde la raíz del repositorio: Rscript src/climate_inputs/NN_fuente.R
 # Directorios (variables de entorno; valores por defecto relativos a la raíz del repositorio):
 #   CLIMA_ACQ_DIR      raw acquisition files, solo lectura (MAG, INE, CHIRPS). Defecto: climate_raw/acquisition
 #   CLIMA_ACQ_NEW_DIR  descargas de ERA5-Land con su inventario.               Defecto: climate_raw/downloads
@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
   library(data.table)
 })
 
-if (!file.exists("run_all.sh") || !dir.exists("code/climate_inputs")) {
+if (!file.exists("run_all.sh") || !dir.exists("src/climate_inputs")) {
   stop("Ejecutar desde la raíz del repositorio (donde está run_all.sh).")
 }
 

@@ -1,5 +1,5 @@
 # PORT: replaces the original ejecutar.R driver (proyectos/12_d4_inflacion_climatica/analisis/ejecutar.R).
-# Usage (from the repo root): Rscript code/run_r.R <stage> <out_dir>
+# Usage (from the repo root): Rscript src/run_r.R <stage> <out_dir>
 #   stage: preparacion | distribuciones | evaluacion
 # Differences with the original driver, all non-numeric:
 #  * paths are relative to the repo; public inputs live in data/derived/;
@@ -23,10 +23,10 @@ insumos <- list(por_bloques = function(id, fun, tamano = 1000L) {
   for (s in starts) fun(x[s:min(n, s + tamano - 1L), , drop = FALSE])
   invisible(NULL)
 })
-source('code/preparar.R')
-source('code/modelos.R')
-source('code/distribuciones.R')
-source('code/evaluacion.R')
+source('src/preparar.R')
+source('src/modelos.R')
+source('src/distribuciones.R')
+source('src/evaluacion.R')
 cat('Etapa:', stage, '\n')
 if (stage == 'preparacion') {
   z <- prepare12(derived, out, derived)

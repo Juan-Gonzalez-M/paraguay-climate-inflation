@@ -2,10 +2,10 @@
 # Build the note and the slides from the versioned tables in results/tables/.
 # Usage (from anywhere):  paper/build.sh
 #   Reads results/tables/ (each file is first checked against results/tables/MANIFEST.csv by
-#   SHA-256) and the constant TargetStart from code/preparar.R (via make_numbers.py), and never results/_runs/, which git does not track, so it works from a clean clone.
-#   run_all.sh --paper calls it only after code/check_outputs.py has shown that the tables regenerated
+#   SHA-256) and the constant TargetStart from src/preparar.R (via make_numbers.py), and never results/_runs/, which git does not track, so it works from a clean clone.
+#   run_all.sh --paper calls it only after src/check_outputs.py has shown that the tables regenerated
 #   by the new run are identical to these. To rebuild results/tables/ from a run (maintainers), use
-#   code/collect_tables.py <run> and code/collect_robustness.py --run <run> before this script.
+#   src/collect_tables.py <run> and src/collect_robustness.py --run <run> before this script.
 #   It also redraws the README figure (paper/figures/fig_wis_h12.png) and checks it against its pin.
 #   Compilation logs go to $LOGDIR (default: a fresh temporary directory); auxiliary files are removed.
 #   Needs Python 3 with numpy, pandas and matplotlib, latexmk and a TeX distribution with Beamer.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy the robustness tables used by the note and slides into results/tables/.
 
-Usage: python3 code/collect_robustness.py --run results/_runs/<stamp> [out_dir]
+Usage: python3 src/collect_robustness.py --run results/_runs/<stamp> [out_dir]
 
 Sources are the robustness blocks results/robustness/A (R1-R3) and
 results/robustness/B (R4-R5), plus one row/column extract of the parity run

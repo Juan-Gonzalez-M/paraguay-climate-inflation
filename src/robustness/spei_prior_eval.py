@@ -1,5 +1,5 @@
 """R3 SPEI6 with a pre-evaluation normal (prepublication review, F1): parity and paired WIS contrasts.
-Usage (repo root): python3 code/robustness/spei_prior_eval.py
+Usage (repo root): python3 src/robustness/spei_prior_eval.py
 Inputs: results/robustness/A/R3_PRONOSTICOS.csv (original R3), results/robustness/A/spei_prior/R3_PRONOSTICOS.csv
 (SPEI6 refitted on 1991-2008, out-of-support month -> NA) and results/robustness/A/spei_prior_acotado/R3_PRONOSTICOS.csv
 (same, out-of-support month set to the most extreme finite value). Both produced by forecast_robustness.R, unmodified.

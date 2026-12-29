@@ -3,7 +3,7 @@
 
 data/derived/series_mensual_sin_fred.csv is the tracked file: series_mensual.csv without the two FRED series
 (alimentos_indice_mundial, commodities_indice), which are the first 830 data rows of the full file. This script
-reads the two copies in data/fred/ (verified by code/download_fred.py against config/fred_sources.csv), writes those
+reads the two copies in data/fred/ (verified by src/download_fred.py against config/fred_sources.csv), writes those
 rows in the layout of the full file and puts them after the header. The result must have the SHA-256 recorded for
 `series_mensual_full` in config/fred_sources.csv (the file the published results were computed from); otherwise
 nothing is written.

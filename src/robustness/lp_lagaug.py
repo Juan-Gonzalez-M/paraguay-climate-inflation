@@ -1,7 +1,7 @@
 """R5 (P2 referee M4, m10): LP with separate lag augmentation and EHW errors.
 
-Usage: P12_OLD=results/_runs/p1verif_20261128T2231/r python3 code/robustness/lp_lagaug.py results/robustness/B/R5
-`design` and `curve` are copied from code/curves12.py (which runs on import) without changing the original;
+Usage: P12_OLD=results/_runs/p1verif_20261128T2231/r python3 src/robustness/lp_lagaug.py results/robustness/B/R5
+`design` and `curve` are copied from src/curves12.py (which runs on import) without changing the original;
 the only additions are the variant `lagaug_shock` and an explicit bandwidth argument (bw=0 -> EHW/HC1 scores,
 the same finite-sample factor sqrt(n/(n-k)) as the original). Seed and sup-t procedure are unchanged.
 """

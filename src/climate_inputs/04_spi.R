@@ -6,7 +6,7 @@
 # Los primeros (escala − 1) meses de cada serie quedan NA por construcción y se excluyen.
 # Salida: <CLIMA_OUT_DIR>/clima_spi.csv
 
-source("code/climate_inputs/00_utils.R")
+source("src/climate_inputs/00_utils.R")
 suppressPackageStartupMessages(library(SPEI))
 
 p <- fread(file.path(OUT_DIR, "clima_chirps_precipitacion.csv"))[variable == "precipitacion"]

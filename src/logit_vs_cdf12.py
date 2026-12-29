@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """v1.1.0: direct tail-risk logit against the tail probability implied by the three quantiles.
 
-Usage:  python3 code/logit_vs_cdf12.py <outdir>     (reads P12_OLD = r/ of the run, P12_PHASE = cascade/)
-        python3 code/logit_vs_cdf12.py --selftest  (synthetic cases with results known by hand)
+Usage:  python3 src/logit_vs_cdf12.py <outdir>     (reads P12_OLD = r/ of the run, P12_PHASE = cascade/)
+        python3 src/logit_vs_cdf12.py --selftest  (synthetic cases with results known by hand)
 
 Pure post-processing of outputs that run_all.sh already produces; nothing of v1.0.0 is re-estimated.
 Frozen specification: the author's notes (notas_p12/v11_spec.md, sections 1-9 plus the changes of the design
@@ -15,7 +15,7 @@ Writes to <outdir>: V11_MUESTRA, V11_METRICAS, V11_ENVOLVENTE, V11_CONTRASTES, V
 V11_EPISODIO, V11_RECALIBRACION, V11_LAMBDA, V11_PARIDAD (.csv), V11_RESUMEN.json and MANIFEST.csv.
 Outputs are deterministic (no times; floats written with Python repr). Reading verdicts are computed
 here. Any parity or sample-contract failure exits with status 1. Paired HAC errors use a port of hac12
-(code/modelos.R), checked against R itself on every contrast series (Rscript must be on PATH).
+(src/modelos.R), checked against R itself on every contrast series (Rscript must be on PATH).
 """
 import os
 for _k in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'MKL_NUM_THREADS'):
@@ -56,7 +56,7 @@ DECISIONES = [
 
 
 # ---------------------------------------------------------------------------------------------------
-# Copied literally from code/cotas_cuantiles.py:27-41 (v1.0.0, tag v1.0.0 = 1d436b4). Do not edit.
+# Copied literally from src/cotas_cuantiles.py:27-41 (v1.0.0, tag v1.0.0 = 1d436b4). Do not edit.
 def bound(q,z,y):
  # Quantile inclusions F(q-)<=tau<=F(q), not a continuous-density assumption.
  tau=np.array([.1,.5,.9]); lo=np.where(q<=z[:,None],tau,0).max(1)
@@ -75,7 +75,7 @@ def interp(q,z,factor):
 
 
 def hac12(y, t, bw, min_n=24):
-    """Port of hac12 (code/modelos.R:2-11) for the regression of y on a constant (x = column of ones).
+    """Port of hac12 (src/modelos.R:2-11) for the regression of y on a constant (x = column of ones).
 
     Same Bartlett kernel, pairs matched by calendar t-l (no compression across missing months),
     v = bread meat bread n/(n-k), t critical values with n-k df, same status strings.
@@ -205,7 +205,7 @@ def r_hac(series):
         for sid, (t, y, bw) in series.items():
             rows += [dict(id=sid, t=int(a), y=float(b), bw=int(bw)) for a, b in zip(t, y)]
         write_csv(d / 'in.csv', rows, ['id', 't', 'y', 'bw']); (d / 'hac.R').write_text(R_HAC)
-        subprocess.run(['Rscript', str(d / 'hac.R'), str(ROOT / 'code/modelos.R'), str(d / 'in.csv'), str(d / 'out.csv')],
+        subprocess.run(['Rscript', str(d / 'hac.R'), str(ROOT / 'src/modelos.R'), str(d / 'in.csv'), str(d / 'out.csv')],
                        check=True, cwd=ROOT, capture_output=True)
         res = pd.read_csv(d / 'out.csv', dtype={'id': str})
     return {r.id: dict(status=r.status, b=r.b, se=r.se, p=r.p) for r in res.itertuples()}

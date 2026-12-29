@@ -15,7 +15,7 @@
 # Requiere haber corrido 02_mag_produccion.R (pesos agrícolas).
 # Salida: <CLIMA_OUT_DIR>/clima_chirps_precipitacion.csv (+ pesos en clima_pesos_agricolas.csv)
 
-source("code/climate_inputs/00_utils.R")
+source("src/climate_inputs/00_utils.R")
 suppressPackageStartupMessages({ library(terra); library(sf); library(exactextractr) })
 
 tifs <- sort(list.files(file.path(ACQ_BASE, "chc/monthly_latam"), pattern = "^chirps-v3\\.0\\.\\d{4}\\.\\d{2}\\.tif$", full.names = TRUE))

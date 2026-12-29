@@ -1,9 +1,9 @@
 """R4 (P2 referee M3): E01 with a common completion rule and a decomposition of the envelope width.
 
-Usage: python3 code/robustness/e01_common.py results/robustness/B/R4
+Usage: python3 src/robustness/e01_common.py results/robustness/B/R4
 Inputs (read only): ta/calibration12/CUANTILES_RECALIBRADOS.csv and r/resultados/panel_mensual.csv of run
 p1verif_20261128T2231 (the panel SHA equals the one used by ta/E01). `bound` and `interp` are copied verbatim
-from code/cotas_cuantiles.py (which runs on import); the original is not modified.
+from src/cotas_cuantiles.py (which runs on import); the original is not modified.
 """
 import os
 for k in ['OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS']: os.environ[k] = '1'

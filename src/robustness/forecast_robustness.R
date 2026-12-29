@@ -1,13 +1,13 @@
-# R3 (p2_robustez_spec.md): parsimonious climate forecast models. Reuses code/modelos.R,
-# code/distribuciones.R and code/preparar.R (sourced, unmodified). Re-estimates base and enso_clima
+# R3 (p2_robustez_spec.md): parsimonious climate forecast models. Reuses src/modelos.R,
+# src/distribuciones.R and src/preparar.R (sourced, unmodified). Re-estimates base and enso_clima
 # for the parity control and adds enso1, enso_ma12, clima_pc1 and spei6.
-# Usage (repo root): Rscript code/robustness/forecast_robustness.R <run_resultados_dir> <out_dir>
+# Usage (repo root): Rscript src/robustness/forecast_robustness.R <run_resultados_dir> <out_dir>
 # Same origins, same `valid` mask and same `muestra_insuficiente` rule as distributions12 (both defined
 # on the enso_clima design), so every new model is paired with base on identical training samples.
 options(warn=2)
 args <- commandArgs(trailingOnly = TRUE); stopifnot(length(args) == 2L)
 run <- args[1]; out <- args[2]; dir.create(out, recursive = TRUE, showWarnings = FALSE)
-source('code/preparar.R'); source('code/modelos.R'); source('code/distribuciones.R')
+source('src/preparar.R'); source('src/modelos.R'); source('src/distribuciones.R')
 p <- read.csv(file.path(run, 'panel_mensual.csv'))
 oni3 <- lag12(p$oni, 3L)
 oni_ma <- rowMeans(sapply(3:12, function(k) lag12(p$oni, k)))   # mean of ONI(t-3)...ONI(t-12)

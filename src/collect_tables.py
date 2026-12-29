@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect the small tables behind the note and slides.
 
-Usage: python3 code/collect_tables.py <run_dir> [out_dir]
+Usage: python3 src/collect_tables.py <run_dir> [out_dir]
 
 <run_dir> is a parity run (results/_runs/<stamp>) with the stages `ta` and `r`.
 Writes extracts to <out_dir> (default: results/tables). Extracts only filter

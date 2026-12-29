@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Repository layout only: `code/` is now `src/` and `run_parity.sh` moved into it; the script paths and hashes in the
+  robustness manifests were updated to match. No number, text of the paper or method changes. Earlier entries, the run
+  records (`ejecucion.json`) and `V11_RESUMEN.json` keep the old `code/` paths.
+
 ## v1.2.0 (2026-12-23)
 
 - A shorter working paper and shorter slides replace the long versions under the same file names (`paper/note.pdf`,

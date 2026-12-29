@@ -8,7 +8,7 @@
 # agrícolas fijos. No se usa la evaporación potencial de ERA5-Land (sesgada para este fin).
 # Salida: <CLIMA_OUT_DIR>/clima_spei.csv (y la PET en la misma tabla, variable pet_hargreaves)
 
-source("code/climate_inputs/00_utils.R")
+source("src/climate_inputs/00_utils.R")
 suppressPackageStartupMessages({ library(SPEI); library(sf) })
 
 f_p <- file.path(OUT_DIR, "clima_chirps_precipitacion.csv")

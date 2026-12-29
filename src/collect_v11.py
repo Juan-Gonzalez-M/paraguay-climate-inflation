@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect the v1.1.0 tables (logit vs quantile-implied tail probability) of a run.
 
-Usage: python3 code/collect_v11.py <run_dir> <out_dir>
+Usage: python3 src/collect_v11.py <run_dir> <out_dir>
 
 Copies <run_dir>/cascade/V11/V11_* to <out_dir> byte for byte and writes <out_dir>/MANIFEST_V11.csv
 (file, sha256, rows, source_in_run, run). MANIFEST.csv (the v1.0.0 tables) is never read or written.

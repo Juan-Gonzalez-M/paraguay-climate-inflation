@@ -56,6 +56,6 @@ def paired(delta,t,bw):
     return dict(n=n,delta=mean,se=float(se),lower=float(mean-c*se),upper=float(mean+c*se),p=float(2*student.sf(abs(mean/se),n-1)),estado='estimado_HAC_aproximado')
 def seal(out,inputs,start,extra=None):
     inputs={rel(f):sha(f) for f in inputs}
-    result={'estado':'ejecutada','fecha_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'segundos':time.monotonic()-start,'rss_max_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'inputs':inputs,'codigo':{rel(p):sha(p) for p in (ROOT/'code').glob('*.py')},'outputs':{str(p.relative_to(out)):sha(p) for p in out.rglob('*') if p.is_file() and p.name not in ['ejecucion.json','reserva_calculo.json','stdout.log','stderr.log']},'duckdb':'no_abierta','privacidad':'local','revision_humana':'no_atribuida'}
+    result={'estado':'ejecutada','fecha_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'segundos':time.monotonic()-start,'rss_max_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'inputs':inputs,'codigo':{rel(p):sha(p) for p in (ROOT/'src').glob('*.py')},'outputs':{str(p.relative_to(out)):sha(p) for p in out.rglob('*') if p.is_file() and p.name not in ['ejecucion.json','reserva_calculo.json','stdout.log','stderr.log']},'duckdb':'no_abierta','privacidad':'local','revision_humana':'no_atribuida'}
     if extra:result.update(extra)
     dump(result,out/'ejecucion.json')

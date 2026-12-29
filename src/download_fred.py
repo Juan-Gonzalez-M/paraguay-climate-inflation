@@ -4,7 +4,7 @@
   PFOODINDEXM    International Monetary Fund, Global price of Food index, monthly index, retrieved from FRED,
                  Federal Reserve Bank of St. Louis (the external-price control of every model).
   PALLFNFINDEXM  International Monetary Fund, Global Price Index of All Commodities, retrieved from FRED
-                 (transformed in code/preparar.R, but it enters no model run reported here).
+                 (transformed in src/preparar.R, but it enters no model run reported here).
 
 Each file goes to data/fred/<SERIES>.csv (gitignored, FRED CSV layout `observation_date,<SERIES>`) and must match the
 SHA-256 recorded in config/fred_sources.csv, which is that of the copy used for the published results. A copy you
@@ -12,8 +12,8 @@ already have is accepted if its SHA-256 is the same: place it at that path and r
 series and appends observations in place, so a later download normally has a different SHA-256: the script then
 says so and stores nothing (it never substitutes a different vintage).
 
-  python3 code/download_fred.py --verify   only check the files already present (no network access)
-  python3 code/download_fred.py            download what is missing or different, then verify
+  python3 src/download_fred.py --verify   only check the files already present (no network access)
+  python3 src/download_fred.py            download what is missing or different, then verify
 
 Exit status: 0 = both recorded copies are present (or were downloaded) and verified; 3 = at least one is missing or
 different, or a download failed; anything else is an error of the script. Only status 3 makes run_all.sh fall back

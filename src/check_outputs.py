@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check a run of run_all.sh against the versioned results, by SHA-256.
 
-Usage (repo root): python3 code/check_outputs.py --run results/_runs/<stamp>
-       python3 code/check_outputs.py --inputs-only
-       python3 code/check_outputs.py --shipped-only     (no run: the versioned files against their manifests)
+Usage (repo root): python3 src/check_outputs.py --run results/_runs/<stamp>
+       python3 src/check_outputs.py --inputs-only
+       python3 src/check_outputs.py --shipped-only     (no run: the versioned files against their manifests)
 
 What is compared (every row is reported; nothing is skipped silently):
   0. data/derived/*            SHA-256 against data/derived/MANIFEST.csv (inputs).
@@ -12,26 +12,26 @@ What is compared (every row is reported; nothing is skipped silently):
                                A results/*.csv without a mapping below is a FAIL.
   2. results/tables/MANIFEST.csv
                                rows from collect_tables.py: <run>/tables/<file> (rebuilt by run_all.sh with
-                               code/collect_tables.py over the new run); ROB_* rows: the regenerated block
+                               src/collect_tables.py over the new run); ROB_* rows: the regenerated block
                                file in <run>/rob/results/robustness/..., which collect_robustness.py copies
                                byte for byte; ROB_EXCEDENCIAS: extract rebuilt here with the filter of
                                collect_robustness.py.
   2b. results/tables/MANIFEST_V11.csv (v1.1.0; mandatory)
                                every row against <run>/tables/<file>, which run_all.sh writes with
-                               code/collect_v11.py (byte copy of <run>/cascade/V11/V11_*); reported as
+                               src/collect_v11.py (byte copy of <run>/cascade/V11/V11_*); reported as
                                results_tables_v11. A missing MANIFEST_V11.csv, a results/tables/V11_*
                                file without a row, or a manifest whose rows are not exactly the ten
                                files in V11_FILES, one row each (no duplicates), is a FAIL.
   3. results/robustness/*/MANIFEST*.csv
                                'salida' rows: the file regenerated in <run>/rob/; 'insumo' rows: the
                                regenerated input (new run, as laid out in <run>/rob/); 'codigo' rows: the
-                               script in code/ (must be unchanged).
+                               script in src/ (must be unchanged).
 Byte identity is required for every CSV. JSON run records cannot be byte identical because they carry the
 run time; for JSON files only, a differing SHA is followed by a comparison after a fixed normalisation,
 reported as PASS_NORMALISED with the rule used:
   * keys dropped anywhere: fecha_utc, segundos, rss_max_bytes, maxrss_bytes;
-  * in run seals (ejecucion.json) the key 'codigo' (SHA of every code/*.py, a set that changes whenever a
-    script is added to code/, e.g. this one) is dropped as well;
+  * in run seals (ejecucion.json) the key 'codigo' (SHA of every src/*.py, a set that changes whenever a
+    script is added to src/, e.g. this one) is dropped as well;
   * the value of the key 'python' (sys.version, which carries the build date and compiler of the
     interpreter) is reduced to the version number, e.g. '3.9.6'; numpy, pandas and other version keys
     are compared as written;
@@ -190,7 +190,7 @@ def check_shipped():
                 elif path in NOT_DISTRIBUTED:
                     rows.append(dict(item=lab, sha_expected=r['sha256'], status='NOT_CHECKED', reason='carries the FRED series: not distributed'))
                 elif r['rol'] == 'insumo' and path == 'data/derived/series_mensual.csv':
-                    rows.append(dict(item=lab, status='NOT_CHECKED', reason='needs the FRED copies (see code/restore_series.py)'))
+                    rows.append(dict(item=lab, status='NOT_CHECKED', reason='needs the FRED copies (see src/restore_series.py)'))
                 else:
                     row(lab, ROOT / path, r['sha256'])
     return rows
@@ -283,7 +283,7 @@ def main():
                     path = r.get('ruta') or r.get('archivo'); lab = f"{man.parent.name}:{r['rol']}:{path}"
                     if r['rol'] == 'salida':
                         robr.append(compare(rob / path, r['sha256'], lab, None if path in NOT_DISTRIBUTED else ROOT / path))
-                    elif r['rol'] == 'codigo' or path.startswith('code/'):
+                    elif r['rol'] == 'codigo' or path.startswith('src/'):
                         robr.append(compare(ROOT / path, r['sha256'], lab))
                     elif path.startswith('results/tables/'):
                         robr.append(compare(run / 'tables' / Path(path).name, r['sha256'], lab))

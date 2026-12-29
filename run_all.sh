@@ -14,24 +14,24 @@
 # Stages, all inside results/_runs/<stamp>/:
 #   0  inputs     FRED copies verified and data/derived/series_mensual.csv rebuilt (exit 2 without them: partial check);
 #                 data/derived/* checked against data/derived/MANIFEST.csv
-#   1  r/         code/run_r.R preparacion, distribuciones, evaluacion (panel, quantile/tail forecasts)
+#   1  r/         src/run_r.R preparacion, distribuciones, evaluacion (panel, quantile/tail forecasts)
 #   2  cascade/   Python chain on the NEW R forecasts: calibration12 (cal60), tails_stability12,
 #                 cotas_cuantiles (E01), descomponer_wis (E02); then curves12 (LP drought curves) on the
 #                 new panel; then (v1.1.0) logit_vs_cdf12 --selftest and logit_vs_cdf12 -> cascade/V11
 #                 (direct tail logit vs quantile-implied tail probability; post-processing only).
 #                 P12_OLD always points to r/ of this run, never to the expediente.
-#   3  tables/    code/collect_tables.py over this run (ta -> cascade, see below); then (v1.1.0)
-#                 code/collect_v11.py copies cascade/V11/V11_* and writes tables/MANIFEST_V11.csv
-#   4  rob/       additional robustness R1-R5 (code/robustness/), see below
-#   5  check      code/check_outputs.py -> CHECK_OUTPUTS.json; exit code 1 if anything differs
+#   3  tables/    src/collect_tables.py over this run (ta -> cascade, see below); then (v1.1.0)
+#                 src/collect_v11.py copies cascade/V11/V11_* and writes tables/MANIFEST_V11.csv
+#   4  rob/       additional robustness R1-R5 (src/robustness/), see below
+#   5  check      src/check_outputs.py -> CHECK_OUTPUTS.json; exit code 1 if anything differs
 #                 (v1.1.0 tables too, when results/tables/MANIFEST_V11.csv exists)
 #
-# Robustness (stage 4). The five scripts in code/robustness/ were written against fixed paths relative to
+# Robustness (stage 4). The five scripts in src/robustness/ were written against fixed paths relative to
 # the repository root: they read results/_runs/p1verif_20261128T2231/{r,ta,cascade} and
 # results/tables/, write results/robustness/{A,B}/, and record some of those paths as text in their
 # outputs (PARIDAD_R4.csv, PARIDAD_R5.csv). Their SHA-256 are recorded in the block manifests, so they are
 # not edited here. Instead, rob/ is a mirror root with the same relative layout: byte-identical copies of
-# code/, real copies (not symlinks: the scripts resolve paths) of THIS run's r/resultados and cascade/
+# src/, real copies (not symlinks: the scripts resolve paths) of THIS run's r/resultados and cascade/
 # placed under the folder name the scripts expect, and this run's tables/. The scripts then run unchanged
 # with rob/ as their root, and write to rob/results/robustness/; results/robustness/ is never touched.
 #
@@ -50,16 +50,16 @@ PARTIAL=0
 trap 'rc=$?; case "$rc" in 0|64) ;; 2) [ "$PARTIAL" = 1 ] || exit 1 ;; *) exit 1 ;; esac' EXIT
 log() { echo "$(date '+%F %H:%M:%S %Z') $*"; }
 
-# The two FRED series (IMF food and all-commodities price indices) are not redistributed: code/download_fred.py fetches
-# or verifies them against config/fred_sources.csv and code/restore_series.py rebuilds data/derived/series_mensual.csv.
+# The two FRED series (IMF food and all-commodities price indices) are not redistributed: src/download_fred.py fetches
+# or verifies them against config/fred_sources.csv and src/restore_series.py rebuilds data/derived/series_mensual.csv.
 # Without the recorded copies nothing can be re-estimated (the food index is a predictor in every model), so the script
 # only checks the other inputs and the shipped results against their manifests, and ends with exit status 2.
-rc=0; python3 code/download_fred.py $([ "$OFFLINE" = 1 ] && echo --verify) || rc=$?
+rc=0; python3 src/download_fred.py $([ "$OFFLINE" = 1 ] && echo --verify) || rc=$?
 case "$rc" in
-  0) python3 code/restore_series.py || { echo "run_all.sh: code/restore_series.py failed"; exit 1; } ;;
+  0) python3 src/restore_series.py || { echo "run_all.sh: src/restore_series.py failed"; exit 1; } ;;
   3) rmdir "$RUN"
      log "FRED copies missing or different: partial verification (nothing is re-estimated)"
-     python3 code/check_outputs.py --shipped-only || exit 1
+     python3 src/check_outputs.py --shipped-only || exit 1
      cat >&2 <<'MSG'
 
 PARTIAL VERIFICATION. The recorded FRED copies are missing or differ (see above), so no result was regenerated.
@@ -67,66 +67,66 @@ The other inputs and every versioned table and robustness output were checked ag
 manifests (rows marked NOT_CHECKED have no recorded hash of a versioned file). Exit status 2.
 MSG
      PARTIAL=1; exit 2 ;;
-  *) echo "run_all.sh: code/download_fred.py failed (exit $rc)"; exit 1 ;;
+  *) echo "run_all.sh: src/download_fred.py failed (exit $rc)"; exit 1 ;;
 esac
 
-log "0 inputs"; python3 code/check_outputs.py --inputs-only
+log "0 inputs"; python3 src/check_outputs.py --inputs-only
 
 log "1 R"; mkdir -p "$RUN/r/resultados"
 for stage in preparacion distribuciones evaluacion; do
-  log "R $stage"; Rscript code/run_r.R "$stage" "$RUN/r/resultados"
+  log "R $stage"; Rscript src/run_r.R "$stage" "$RUN/r/resultados"
 done
 
 log "2 Python chain (cascade on the new R output)"
 export P12_OLD="$PWD/$RUN/r" P12_PHASE="$PWD/$RUN/cascade"; mkdir -p "$P12_PHASE"
-log "calibration12";     python3 code/calibration12.py "$P12_PHASE/calibration12"
-log "tails_stability12"; python3 code/tails_stability12.py "$P12_PHASE/colas_estabilidad" "$P12_PHASE"
-log "cotas_cuantiles (E01)"; python3 code/cotas_cuantiles.py "$P12_PHASE/E01"
-log "descomponer_wis (E02)"; python3 code/descomponer_wis.py "$P12_PHASE/E02"
-log "curves12 (LP)";     python3 code/curves12.py "$P12_PHASE/curves12"
-log "logit_vs_cdf12 selftest (v1.1.0)"; python3 code/logit_vs_cdf12.py --selftest
-log "logit_vs_cdf12 (v1.1.0)"; python3 code/logit_vs_cdf12.py "$P12_PHASE/V11"
+log "calibration12";     python3 src/calibration12.py "$P12_PHASE/calibration12"
+log "tails_stability12"; python3 src/tails_stability12.py "$P12_PHASE/colas_estabilidad" "$P12_PHASE"
+log "cotas_cuantiles (E01)"; python3 src/cotas_cuantiles.py "$P12_PHASE/E01"
+log "descomponer_wis (E02)"; python3 src/descomponer_wis.py "$P12_PHASE/E02"
+log "curves12 (LP)";     python3 src/curves12.py "$P12_PHASE/curves12"
+log "logit_vs_cdf12 selftest (v1.1.0)"; python3 src/logit_vs_cdf12.py --selftest
+log "logit_vs_cdf12 (v1.1.0)"; python3 src/logit_vs_cdf12.py "$P12_PHASE/V11"
 unset P12_PHASE
 
 log "3 tables"
 # collect_tables.py reads the stage folder `ta` (the parity run's Python chain on the archived forecasts).
 # Here the chain ran once, in cascade, over the new forecasts; `ta` is a link to it.
 ln -s cascade "$RUN/ta"
-python3 code/collect_tables.py "$RUN" "$RUN/tables"
-python3 code/collect_v11.py "$RUN" "$RUN/tables"
+python3 src/collect_tables.py "$RUN" "$RUN/tables"
+python3 src/collect_v11.py "$RUN" "$RUN/tables"
 
 log "4 robustness (mirror root $RUN/rob)"
 ROB="$RUN/rob"; P="$ROB/results/_runs/p1verif_20261128T2231"
-mkdir -p "$ROB/code/robustness" "$ROB/data" "$ROB/results/tables" "$P/r"
-cp code/*.py code/*.R "$ROB/code/"; cp code/robustness/*.py code/robustness/*.R "$ROB/code/robustness/"
+mkdir -p "$ROB/src/robustness" "$ROB/data" "$ROB/results/tables" "$P/r"
+cp src/*.py src/*.R "$ROB/src/"; cp src/robustness/*.py src/robustness/*.R "$ROB/src/robustness/"
 ln -s "$PWD/data/derived" "$ROB/data/derived"
 cp -R "$RUN/r/resultados" "$P/r/resultados"
 cp -R "$RUN/cascade" "$P/cascade"; cp -R "$RUN/cascade" "$P/ta"
 cp "$RUN/tables/"* "$ROB/results/tables/"
 (
   cd "$ROB"; export P12_OLD="$PWD/results/_runs/p1verif_20261128T2231/r"
-  log "R3 forecasts";      Rscript code/robustness/forecast_robustness.R results/_runs/p1verif_20261128T2231/r/resultados results/robustness/A
-  log "R3 inference";      python3 code/robustness/grid_inference.py r3
-  log "R1 grid";           python3 code/robustness/grid_inference.py r1
-  log "R2 inference";      python3 code/robustness/grid_inference.py r2
-  log "R3 cal60";          python3 code/robustness/cal60_r3.py run
-  log "R3 cal60 eval";     python3 code/robustness/cal60_r3.py eval
+  log "R3 forecasts";      Rscript src/robustness/forecast_robustness.R results/_runs/p1verif_20261128T2231/r/resultados results/robustness/A
+  log "R3 inference";      python3 src/robustness/grid_inference.py r3
+  log "R1 grid";           python3 src/robustness/grid_inference.py r1
+  log "R2 inference";      python3 src/robustness/grid_inference.py r2
+  log "R3 cal60";          python3 src/robustness/cal60_r3.py run
+  log "R3 cal60 eval";     python3 src/robustness/cal60_r3.py eval
   log "R3 SPEI6 pre-evaluation normal"
-  Rscript code/robustness/spei_prior_normal.R results/_runs/p1verif_20261128T2231/r/resultados results/robustness/A/spei_prior
-  Rscript code/robustness/spei_prior_normal.R results/_runs/p1verif_20261128T2231/r/resultados results/robustness/A/spei_prior acotar
-  Rscript code/robustness/forecast_robustness.R results/robustness/A/spei_prior/panel results/robustness/A/spei_prior
-  Rscript code/robustness/forecast_robustness.R results/robustness/A/spei_prior/panel_acotado results/robustness/A/spei_prior_acotado
-  python3 code/robustness/spei_prior_cal60.py spei_prior_acotado
-  python3 code/robustness/spei_prior_eval.py
-  log "R5 LP lag-augmented"; python3 code/robustness/lp_lagaug.py results/robustness/B/R5
-  log "R4 E01 common rule";  python3 code/robustness/e01_common.py results/robustness/B/R4
+  Rscript src/robustness/spei_prior_normal.R results/_runs/p1verif_20261128T2231/r/resultados results/robustness/A/spei_prior
+  Rscript src/robustness/spei_prior_normal.R results/_runs/p1verif_20261128T2231/r/resultados results/robustness/A/spei_prior acotar
+  Rscript src/robustness/forecast_robustness.R results/robustness/A/spei_prior/panel results/robustness/A/spei_prior
+  Rscript src/robustness/forecast_robustness.R results/robustness/A/spei_prior/panel_acotado results/robustness/A/spei_prior_acotado
+  python3 src/robustness/spei_prior_cal60.py spei_prior_acotado
+  python3 src/robustness/spei_prior_eval.py
+  log "R5 LP lag-augmented"; python3 src/robustness/lp_lagaug.py results/robustness/B/R5
+  log "R4 E01 common rule";  python3 src/robustness/e01_common.py results/robustness/B/R4
 )
-for f in code/robustness/*.py code/robustness/*.R; do
+for f in src/robustness/*.py src/robustness/*.R; do
   cmp -s "$f" "$ROB/$f" || { echo "mirror copy of $f differs from the repository"; exit 1; }
 done
 
 log "5 check"
-python3 code/check_outputs.py --run "$RUN"
+python3 src/check_outputs.py --run "$RUN"
 log "PASS: every regenerated output matches the versioned results ($RUN/CHECK_OUTPUTS.json)"
 
 if [ "$PAPER" = 1 ]; then log "paper"; bash paper/build.sh; fi

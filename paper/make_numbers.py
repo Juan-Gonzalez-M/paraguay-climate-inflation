@@ -247,7 +247,7 @@ mac("LPepExclZero", len(excl))
 mac("LPepNotExcl", ", ".join(sorted(set(x.episodio_excluido) - set(excl.episodio_excluido))).replace(", ", " and "))
 
 # ================================================================ additional robustness (R1-R5)
-# Tables copied by code/collect_robustness.py from results/robustness/{A,B}.
+# Tables copied by src/collect_robustness.py from results/robustness/{A,B}.
 W = {"expansiva": "Exp", "ultimos120": "Roll"}
 
 
@@ -339,7 +339,7 @@ mac("RoneECRollTwD", num(r.delta))
 mac("RoneECRollTwLo", num(r.inferior))
 mac("RoneECRollTwHi", num(r.superior))
 # Favorable end of that interval as a share of the mean WIS of Base on the same origins.
-# skill = 1 - mean(WIS_EC)/mean(WIS_Base) and delta = mean(WIS_EC - WIS_Base) (code/evaluacion.R),
+# skill = 1 - mean(WIS_EC)/mean(WIS_Base) and delta = mean(WIS_EC - WIS_Base) (src/evaluacion.R),
 # so mean(WIS_Base) = -delta/skill.
 wis_base = -float(r.delta) / float(r.skill)
 mac("RoneECRollTwLoPctBase", f"{100 * -float(r.inferior) / wis_base:.0f}")
@@ -593,18 +593,18 @@ if "exclude_origin_COVID" in set(lp2[lp2.resultado == FYV].variante):
     raise SystemExit("exclude_origin_COVID for fruit and vegetables now exists in the run; revise the label")
 
 # ---------------------------------------------------------------- design facts read from the code (m9)
-# The inflation target (and hence the target+2 event) is defined only from this month (code/preparar.R).
+# The inflation target (and hence the target+2 event) is defined only from this month (src/preparar.R).
 import re
-_m = re.findall(r"meta_origen_pp\[p\$fecha>='(\d{4})-(\d{2})-01'\]", (here.parent / "code" / "preparar.R").read_text())
+_m = re.findall(r"meta_origen_pp\[p\$fecha>='(\d{4})-(\d{2})-01'\]", (here.parent / "src" / "preparar.R").read_text())
 if len(_m) != 1:
-    raise SystemExit("could not locate the start of the inflation target in code/preparar.R")
+    raise SystemExit("could not locate the start of the inflation target in src/preparar.R")
 mac("TargetStart", f"{_m[0][0]}--{_m[0][1]}")
 
 # ================================================================ v1.1.0: direct logit vs three quantiles
-# Tables written by code/logit_vs_cdf12.py and copied by code/collect_v11.py; each is first checked
+# Tables written by src/logit_vs_cdf12.py and copied by src/collect_v11.py; each is first checked
 # against results/tables/MANIFEST_V11.csv by SHA-256 (MANIFEST.csv, the v1.0.0 tables, is not touched).
 # Frozen specification: author's notes outside the repository; reading rules coded in
-# code/logit_vs_cdf12.py. All macros carry the prefix VOneOne; expanding window unless the name says
+# src/logit_vs_cdf12.py. All macros carry the prefix VOneOne; expanding window unless the name says
 # Roll. The guards stop the build if a statement in the text (section sec:v11, abstract, conclusion, slides, README) no longer matches the tables.
 import hashlib
 

@@ -1,15 +1,15 @@
 # R3 SPEI6 with a pre-evaluation normal (prepublication review, F1).
-# code/climate_inputs/07_spei.R fits the log-logistic SPEI on the 1991-2020 reference period, so the
+# src/climate_inputs/07_spei.R fits the log-logistic SPEI on the 1991-2020 reference period, so the
 # transformation of SPEI6 at t-2 uses data from after the first evaluation origin (2010-01). This script
 # rebuilds the national (PY) water balance from the distributed inputs (CHIRPS precipitation minus
 # Hargreaves PET, both in data/derived/), checks that the 1991-2020 normal reproduces the distributed
 # spei_6 (|d| <= 1e-8, same missing pattern), refits SPEI6 on a 1991-01..2008-12 reference that ends
 # before the first origin, and writes a copy of the run panel with only PY_spei_6 replaced. The R3 script
-# (code/robustness/forecast_robustness.R) is then run unmodified on that panel.
-# Usage (repo root): Rscript code/robustness/spei_prior_normal.R <run_resultados_dir> <out_dir> [acotar]
+# (src/robustness/forecast_robustness.R) is then run unmodified on that panel.
+# Usage (repo root): Rscript src/robustness/spei_prior_normal.R <run_resultados_dir> <out_dir> [acotar]
 # With 'acotar' (sensitivity), a value outside the support of the fitted log-logistic (-Inf/+Inf) is set to
 # the most extreme finite value of the same series observed before the first forecast origin (2010-01, as in
-# code/distribuciones.R) instead of NA, and the panel goes to <out_dir>/panel_acotado.
+# src/distribuciones.R) instead of NA, and the panel goes to <out_dir>/panel_acotado.
 options(warn = 2)
 suppressPackageStartupMessages(library(SPEI))
 args <- commandArgs(trailingOnly = TRUE); stopifnot(length(args) %in% 2:3)
@@ -37,7 +37,7 @@ par <- data.frame(meses = nrow(m), meses_distribuidos = nrow(sp), no_finitos_rec
 if (!acotar) write.csv(par, file.path(out, 'SPEI6_PARIDAD.csv'), row.names = FALSE)
 print(par)
 if (!ok) stop('SPEI6: la reconstruccion no reproduce la serie distribuida; no se reporta la variante')
-PRIMER_ORIGEN <- as.Date('2010-01-01')  # first forecast origin (code/distribuciones.R)
+PRIMER_ORIGEN <- as.Date('2010-01-01')  # first forecast origin (src/distribuciones.R)
 if (acotar) { pre <- is.finite(new) & as.Date(fe) < PRIMER_ORIGEN
   new[new == -Inf] <- min(new[pre]); new[new == Inf] <- max(new[pre]) }
 new[!is.finite(new)] <- NA_real_

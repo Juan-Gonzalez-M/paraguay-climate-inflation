@@ -1,5 +1,5 @@
 """Bloque A (p2_robustez_spec.md): R1 grid tabulation, R2 alternative inference, R3 parity + comparisons.
-Usage (repo root): python3 code/robustness/grid_inference.py <stage> ;  stage: r1 | r2 | r3
+Usage (repo root): python3 src/robustness/grid_inference.py <stage> ;  stage: r1 | r2 | r3
 Reads only results/_runs/p1verif_20261128T2231 and results/robustness/A; writes results/robustness/A.
 Tests on paired loss differentials d_t (model minus base), ordered by origin month t:
  * HAC: exact replica of evaluacion.R::hac12 on an intercept (calendar-distance Bartlett, bw lags,

@@ -6,7 +6,7 @@ These scripts built the climate files distributed in `data/derived/` (`clima_chi
 calculation of every climate series can be inspected. `run_all.sh` starts from the derived files and their
 SHA-256 (`data/derived/MANIFEST.csv`); it does not re-run these scripts, which need about 5.3 GB of hourly
 ERA5-Land files, the CHIRPS monthly grids and a personal Copernicus CDS API token. To run them, start from the
-repository root (`Rscript code/climate_inputs/NN_name.R`) and set `CLIMA_ACQ_DIR` (raw acquisition files: MAG,
+repository root (`Rscript src/climate_inputs/NN_name.R`) and set `CLIMA_ACQ_DIR` (raw acquisition files: MAG,
 INE, CHIRPS; default `climate_raw/acquisition`), `CLIMA_ACQ_NEW_DIR` (ERA5-Land downloads; default
 `climate_raw/downloads`) and `CLIMA_OUT_DIR` (output; default `climate_build`, so `data/derived/` is never
 overwritten).
@@ -24,5 +24,5 @@ Aggregation: departmental and national values are means over grid cells weighted
 cell inside the polygon and by cell area (`exactextractr`, `weights = "area"`), on the 18 units of the INE
 2022 census cartography; `PY` is the union of the polygons. The 35 °C threshold follows the categories of the
 national meteorological service yearbook; it is the author's choice. The central specifications of the note
-use `PY` only; `PY-AGRO` and Asunción (`PY-00`) enter only the auxiliary physical models of `code/modelos.R`,
+use `PY` only; `PY-AGRO` and Asunción (`PY-00`) enter only the auxiliary physical models of `src/modelos.R`,
 which feed no reported number.

@@ -1,5 +1,5 @@
-"""R3 cal60: applies code/calibration12.py, imported unmodified, to the R3 forecasts.
-Usage (repo root): python3 code/robustness/cal60_r3.py <stage>   stage: run | eval
+"""R3 cal60: applies src/calibration12.py, imported unmodified, to the R3 forecasts.
+Usage (repo root): python3 src/robustness/cal60_r3.py <stage>   stage: run | eval
 run : builds results/robustness/A/_cal_input/resultados/ (R3 forecasts + the run's pronosticos_colas.csv,
       which calibration12 also reads; its tail outputs are by-products, not used) and imports calibration12
       with P12_OLD pointing there; output in results/robustness/A/cal60_R3/.
@@ -16,7 +16,7 @@ if stage == 'run':
     shutil.copyfile(A / 'R3_PRONOSTICOS.csv', src / 'pronosticos_cuantiles.csv')
     shutil.copyfile(RUN / 'r/resultados/pronosticos_colas.csv', src / 'pronosticos_colas.csv')
     os.environ['P12_OLD'] = str(src.parent); sys.argv = ['calibration12.py', str(A / 'cal60_R3')]
-    sys.path.insert(0, str(ROOT / 'code'))
+    sys.path.insert(0, str(ROOT / 'src'))
     import calibration12  # noqa: F401  (runs the unmodified script)
 else:
     import numpy as np, pandas as pd

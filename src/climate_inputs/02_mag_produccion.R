@@ -19,7 +19,7 @@
 #
 # Salida: <CLIMA_OUT_DIR>/agro_mag_departamental.csv (+ control de celdas en agro_mag_control.csv)
 
-source("code/climate_inputs/00_utils.R")
+source("src/climate_inputs/00_utils.R")
 suppressPackageStartupMessages(library(readxl))
 
 F_A <- file.path(ACQ_BASE, "mag/cultivos_tres_departamentos/1 - SERIEHISTORICA_16_principales.xlsx")
