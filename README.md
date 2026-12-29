@@ -1,4 +1,4 @@
-# Does climate information improve inflation risk forecasts? Evidence and limits from Paraguay
+# Does Climate Information Improve Inflation Risk Forecasts? Evidence and Limits from Paraguay
 
 The views expressed are those of the author and do not necessarily reflect those of the Central Bank of Paraguay.
 
