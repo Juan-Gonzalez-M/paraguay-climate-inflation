@@ -56,41 +56,7 @@ evidence and bounds, not a new method.
   (`paper/make_numbers.py` → `paper/numbers.tex`), except `TargetStart`, read from `src/preparar.R`, and
   design constants (horizons, quantile levels, windows, grids) and four zero counts in a table of the third numbered
   slide, written in the LaTeX source.
-
-## Detailed results
-
-The detailed numbers behind the main findings are in the tables of the working paper; one count stated in its text is not tabulated:
-
-- Headline: all 96 differences of the two climate models from the baseline are unfavorable (both
-  climate models, 12 horizons, two windows, with and without recalibration; the differences are listed in the
-  appendix tables of the working paper).
-
-## Provenance and parity
-
-The code is a port of a research project in the author's archive. The numerical logic is the
-original one; path and scope changes are marked `# PORT:` in the code. Every central result (panel, quantile
-forecasts, cal60 metrics, E01, E02, local-projection curves) was reproduced **byte for byte** against the
-archived run (`results/PARITY.json`, with negative controls). `src/run_parity.sh` repeats that comparison but
-needs the archive, which is not distributed; `run_all.sh` is the public entry point. That parity record
-predates the withdrawal of the BCP's Cuadro 49 (world prices without a source note; see `DATA_SOURCES.md`
-§1): since then the panel has six fewer columns (five Cuadro 49 series and transformed Brent), every other
-cell is identical, and no reported number or result table changed. As a consequence, `src/run_parity.sh` no
-longer reports panel equality (stage T-0) against the archive; the downstream comparisons are unaffected.
-
-## Independent replication
-
-The central results were independently replicated outside this repository, and the replication record does
-not travel with it, so the replication cannot be audited from here. A separate implementation in Python, written from the
-public derived data and a written definition of the design, without access to this code or its results,
-recomputed the recalibrated mean WIS at h = 12 and its expanding- and rolling-window differences, the h = 4
-dryness coefficient for fruit and vegetables (exact to six decimals) and the sample sizes (138 forecast
-origins; 374 months), all within tolerances fixed before the comparison. The replication record
-(definitions, input hashes, tolerances and report) is kept in the author's research archive, not in this
-repository. The central
-new results of v1.1.0 were replicated in the same way, from the published forecasts and quantiles: at h = 12
-in the expanding window, the common origins and events (138; 19), the mean Brier scores of the baseline and
-ENSO+climate logits and the identified Brier bounds of the baseline quantiles all agree with the reported
-values to within 1e-8 (tolerance fixed before the comparison: 1e-6).
+- Provenance of the code, parity with the archived run and the independent replication: [`docs/PROVENANCE.md`](docs/PROVENANCE.md).
 
 ## Reproduce
 
@@ -101,41 +67,7 @@ python3 src/download_fred.py   # the two FRED series are not redistributed: fetc
 paper/build.sh          # only rebuilds the working paper and the slides from the versioned results/tables/
 ```
 
-`run_all.sh` checks the inputs against `data/derived/MANIFEST.csv`, runs the R forecasting chain, the Python
-recalibration, bounds (E01), WIS decomposition (E02) and local projections, the additional robustness
-blocks (R1–R5), and ends with `src/check_outputs.py`, which compares the SHA-256 of every regenerated output
-listed in the manifests (`results/tables/MANIFEST.csv`, `results/robustness/*/MANIFEST*.csv` and the five
-extracts in `results/`) with the versioned file and exits with 1 on any difference. CSV files must be byte
-identical; JSON run records, which carry run times, are compared after a fixed normalisation (run times,
-memory use, run folder names and the interpreter build string are dropped; see the docstring of
-`src/check_outputs.py`) and reported as `PASS_NORMALISED`. It takes about 6–7 minutes on an Apple M-series
-laptop. It needs no files outside the repository, but it does need the two FRED series (IMF food and all-commodities
-price indices), which are not redistributed: `src/download_fred.py` fetches them into `data/fred/` (network access,
-and only if the vintage is the recorded one: FRED revises its series in place, see `DATA_SOURCES.md`, section 6) or
-verifies copies you already have, and `src/restore_series.py` (called by `run_all.sh`) rebuilds
-`data/derived/series_mensual.csv` from them and the tracked `series_mensual_sin_fred.csv`, checking the SHA-256 of the
-result. **Without the recorded copies, `run_all.sh` cannot re-estimate anything** (the food index is a predictor in
-every model): it checks the other inputs and every versioned result against the SHA-256 in its manifest, regenerates
-nothing, and ends with exit status 2 (partial verification: the five CSV extracts directly under `results/` have no recorded hash and are listed as NOT_CHECKED, as are the two robustness panels that carry the FRED series); `--offline` skips the download attempt. `paper/build.sh` reads
-`results/tables/` (checked against its manifest) and the inflation-target start month `TargetStart` from
-`src/preparar.R`, never the untracked `results/_runs/`, so the working paper and the
-slides build from a clean clone; `--paper` calls it only after the check has shown that the regenerated
-tables are identical to the versioned ones.
-
-**Requirements.** R with `quantreg`; R package `SPEI` (1.8.1) for the SPEI6 robustness step; Python 3 with numpy, pandas, scipy and matplotlib (figures only);
-for the paper, latexmk and a TeX distribution with Beamer.
-
-**Environment used for the release** (`results/ENTORNO.txt`): R 4.5.1 with `quantreg` 6.1; Python 3.9.6 with
-numpy 2.0.2, pandas 2.3.3 and scipy 1.13.1. The simultaneous bands of the local projections use 100,000
-Monte Carlo draws with a fixed seed; another numpy version may move their endpoints in the third decimal.
-Single-threaded BLAS is enforced by the scripts.
-
-**Known difference on newer macOS.** On macOS, this numpy uses the system's linear algebra library. The last full run with
-every file identical dates from 13 December 2026. Repeated on macOS 27.3.1 with the same code, data and package versions,
-`run_all.sh` reports 12 differences in 161 checks and exits with 1, so `--paper` does not reach the build; use
-`paper/build.sh` on its own. All 12 come from the local projections and robustness block R5: compared
-value by value, every CSV file agrees to within 1e-12, and one run record differs in the hashes of those files. The numbers generated for the working paper and the slides
-are identical with either set of tables. The recorded output hashes were not changed.
+`run_all.sh` takes about 6–7 minutes and compares every regenerated output with the versioned file. The two FRED series are not redistributed; without the recorded copies nothing is re-estimated and the exit status is 2. On newer macOS a full run reports differences at rounding level and exits with 1; use `paper/build.sh` on its own there. Requirements, software versions, what is checked and that known difference are in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ## Data
 
@@ -163,6 +95,7 @@ transformation; the source workbooks themselves are not redistributed.
 | `data/derived/` | public derived inputs with `MANIFEST.csv` (see [`DATA_SOURCES.md`](DATA_SOURCES.md)); the two FRED series are not included |
 | `results/`, `results/tables/`, `results/robustness/` | versioned result tables and manifests; `PARITY.json` |
 | `paper/`, `slides/` | working paper, slides, `build.sh`, number and figure generators |
+| `docs/` | reproduction in detail; provenance, parity and independent replication |
 
 ## Citation and licence
 
