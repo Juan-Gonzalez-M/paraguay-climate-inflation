@@ -22,3 +22,7 @@ data/fred/
 data/derived/series_mensual.csv
 results/robustness/A/spei_prior/panel/panel_mensual.csv
 results/robustness/A/spei_prior/panel_acotado/panel_mensual.csv
+# Heavy or restricted data stay in the main folder of the repository, never in Git
+**/data/external/
+**/data/restricted/*
+!**/data/restricted/README.md
