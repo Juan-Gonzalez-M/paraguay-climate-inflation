@@ -67,7 +67,7 @@ python3 src/download_fred.py   # the two FRED series are not redistributed: fetc
 paper/build.sh          # only rebuilds the working paper and the slides from the versioned results/tables/
 ```
 
-`run_all.sh` takes about 6–7 minutes and compares every regenerated output with the versioned file. The two FRED series are not redistributed; without the recorded copies nothing is re-estimated and the exit status is 2. On macOS 27.3.1 a full run reports differences at rounding level and exits with 1; use `paper/build.sh` on its own there. Requirements, software versions, what is checked and that known difference are in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
+`run_all.sh` takes about 6–7 minutes and compares the regenerated outputs listed in the manifests, and the CSV extracts in `results/`, with the versioned files. The two FRED series are not redistributed; without the recorded copies nothing is re-estimated and the exit status is 2. On macOS 27.3.1 a full run reports differences at rounding level and exits with 1; use `paper/build.sh` on its own there. Requirements, software versions, what is checked and that known difference are in [`docs/REPRODUCE.md`](docs/REPRODUCE.md).
 
 ## Data
 
