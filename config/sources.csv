@@ -1,0 +1,12 @@
+file,url,access,sha256
+data/derived/series_mensual_sin_fred.csv,"BCP Statistical Annex, EVE and quotations; NOAA CPC; see DATA_SOURCES.md sections 1-3 and 5",public,6416ccef66cc9d2fa8c2796bfea0fda55e87d32374e7a1172a338ab931beeadf
+data/derived/diccionario_series.csv,"metadata, see DATA_SOURCES.md section 10",public,576ba20db00a63ce2e9e9d768be366b515f4c0c3540ab23732906027dd672834
+data/derived/00_admision_series.csv,"metadata, see DATA_SOURCES.md section 10",public,8a3eab32f30730835196c5020c803c2e79684f3368db04a25822d911904727b3
+data/derived/contratos_analiticos.csv,"metadata, see DATA_SOURCES.md section 10",public,2413fcf88638e45e9d16756c86138e58b742cffeb4f1fe4682f90c93ac582a1c
+data/derived/eventos_meta.csv,"BCP inflation-target announcements, see DATA_SOURCES.md section 4",public,c4a5d43e4e065c4c07a50f13bb22b535c3aeceba29b54761436e9088e7ff1983
+data/derived/clima_chirps_precipitacion.csv,https://www.chc.ucsb.edu/data/chirps3,public,552d8a8886c077706ec0f9ac7b74dc6e52d5062f55a86a02d5117d6e7a7bd66c
+data/derived/clima_era5land.csv,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-monthly-means,public,6703b3c4e23a4214cf0ee7266a3a038e04bbf8104da8a02c63ecb22d96bcfea3
+data/derived/clima_spi.csv,"computed from CHIRPS, see DATA_SOURCES.md section 9",public,2ac087eb47ffb53f8e7cafa6ba08b83d7906617b43dccab169b59794b3935f93
+data/derived/clima_spei.csv,"computed from CHIRPS and ERA5-Land, see DATA_SOURCES.md section 9",public,79781ce207ce8010bd84665f0c5f6e8afd004c310acc6e527861b0d084ada75c
+data/fred/PFOODINDEXM.csv,https://fred.stlouisfed.org/series/PFOODINDEXM,"public, not redistributed",428483e37fe3337c4258f2ab654e0e498e621f49d2e23d4ea09ad3a5b85e3f43
+data/fred/PALLFNFINDEXM.csv,https://fred.stlouisfed.org/series/PALLFNFINDEXM,"public, not redistributed",5bb81e7db9d12e62936ff6e46662444d547fbdf02eb83283775e183a0c3273c9

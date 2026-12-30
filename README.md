@@ -159,7 +159,7 @@ transformation; the source workbooks themselves are not redistributed.
 | `src/collect_tables.py`, `collect_robustness.py`, `check_outputs.py` | tables with SHA manifests; output check |
 | `src/climate_inputs/` | scripts that built the climate inputs (not run by `run_all.sh`) |
 | `src/run_parity.sh`, `check_parity.py` | parity check against the archive (not distributed) |
-| `config/` | recorded SHA-256 of the two FRED series |
+| `config/` | `sources.csv`: inputs of `data/` with origin and SHA-256; `fred_sources.csv`: recorded SHA-256 of the two FRED series |
 | `data/derived/` | public derived inputs with `MANIFEST.csv` (see [`DATA_SOURCES.md`](DATA_SOURCES.md)); the two FRED series are not included |
 | `results/`, `results/tables/`, `results/robustness/` | versioned result tables and manifests; `PARITY.json` |
 | `paper/`, `slides/` | working paper, slides, `build.sh`, number and figure generators |

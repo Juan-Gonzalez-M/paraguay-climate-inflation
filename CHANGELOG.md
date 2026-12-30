@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `config/sources.csv` added: the inputs of `data/` with origin, access and SHA-256, taken from the existing manifest,
+  `config/fred_sources.csv` and `DATA_SOURCES.md`. No script reads it.
 - Repository layout only: `code/` is now `src/` and `run_parity.sh` moved into it; the script paths and hashes in the
   robustness manifests were updated to match. No number, text of the paper or method changes. Earlier entries, the run
   records (`ejecucion.json`) and `V11_RESUMEN.json` keep the old `code/` paths.
